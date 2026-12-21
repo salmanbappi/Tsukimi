@@ -35,6 +35,7 @@ data class VersionId(
 		"a", "alpha" -> 1
 		"b", "beta" -> 2
 		"rc" -> 4
+		"r" -> 6
 		"" -> 8
 		else -> 0
 	}
