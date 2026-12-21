@@ -146,8 +146,8 @@ class AiFeatureManager @Inject constructor(
 				// Sort in Japanese manga reading order (right-to-left columns, top-to-bottom)
 				// so batch translation preserves conversational context.
 				val mergedBlocks = mergeNearbyBlocks(textBlocks).sortedWith(
-					compareByDescending<TextBlock> { (it.boundingBox?.right ?: 0) / 100 }
-						.thenBy { it.boundingBox?.top ?: 0 }
+					compareByDescending { (it.boundingBox.right) / 100 }
+						.thenBy { it.boundingBox.top }
 				)
 
 				val translatedTexts = if (engine == TranslationEngine.GROQ && mergedBlocks.size > 1) {
