@@ -92,6 +92,55 @@
 
 	</com.google.android.material.dockedtoolbar.DockedToolbarLayout>
 
+	<LinearLayout
+		android:id="@+id/layout_upscale_progress"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_gravity="bottom|center_horizontal"
+		android:layout_marginBottom="20dp"
+		android:background="@drawable/bg_reader_indicator"
+		android:elevation="1001dp"
+		android:gravity="center_horizontal"
+		android:orientation="vertical"
+		android:paddingHorizontal="16dp"
+		android:paddingVertical="10dp"
+		android:visibility="gone"
+		app:layout_dodgeInsetEdges="bottom"
+		tools:visibility="visible">
+
+		<LinearLayout
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:gravity="center_vertical"
+			android:orientation="horizontal">
+
+			<ImageView
+				android:layout_width="16dp"
+				android:layout_height="16dp"
+				android:layout_marginEnd="6dp"
+				android:contentDescription="@null"
+				app:srcCompat="@drawable/ic_auto_fix"
+				app:tint="?attr/colorPrimary" />
+
+			<TextView
+				android:id="@+id/textView_upscale_status"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:singleLine="true"
+				android:textAppearance="?attr/textAppearanceLabelMedium"
+				android:textColor="?android:attr/textColorPrimary"
+				tools:text="Upscaling page 4 · 64%" />
+
+		</LinearLayout>
+
+		<org.koitharu.kotatsu.reader.ui.upscale.WavyProgressView
+			android:id="@+id/progress_upscale_wavy"
+			android:layout_width="192dp"
+			android:layout_height="14dp"
+			android:layout_marginTop="4dp" />
+
+	</LinearLayout>
+
 	<org.koitharu.kotatsu.reader.ui.ReaderToastView
 		android:id="@+id/toastView"
 		android:layout_width="wrap_content"

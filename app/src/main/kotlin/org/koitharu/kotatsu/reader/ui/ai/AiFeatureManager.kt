@@ -52,6 +52,7 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import org.koitharu.kotatsu.core.model.TranslationEngine
 import org.koitharu.kotatsu.core.network.BaseHttpClient
 import org.koitharu.kotatsu.core.prefs.AppSettings
+import org.koitharu.kotatsu.reader.ui.upscale.ImageUpscalerEngine
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.sync.Mutex
@@ -66,6 +67,7 @@ import dagger.hilt.components.SingletonComponent
 interface AiEntryPoint {
 	fun aiFeatureManager(): AiFeatureManager
 	fun appSettings(): AppSettings
+	fun imageUpscalerEngine(): ImageUpscalerEngine
 }
 
 @Singleton

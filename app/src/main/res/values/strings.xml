@@ -1360,6 +1360,8 @@ Optional — skip it and you appear as anon.</string>
 	</string-array>
 	<string name="ai_seamless_mode">Seamless Translation Bubbles</string>
 	<string name="ai_upscale">AI Image Upscaling (Anime4K)</string>
+	<string name="ai_upscaling_page">Upscaling page %1$d · %2$d%%</string>
+	<string name="ai_upscaling_saving">Saving page %1$d…</string>
 	<string name="ai_upscale_summary">Upscale anime and manga line art on-device</string>
 	<string name="sharpening">Sharpening</string>
 	<string name="denoising">Denoising</string>

@@ -86,6 +86,7 @@ import org.koitharu.kotatsu.reader.ui.erase.ErasePageTarget
 import org.koitharu.kotatsu.reader.ui.pager.ReaderPage
 import org.koitharu.kotatsu.reader.ui.pager.ReaderUiState
 import org.koitharu.kotatsu.reader.ui.tapgrid.TapGridDispatcher
+import org.koitharu.kotatsu.reader.ui.upscale.ImageUpscalerEngine
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import androidx.appcompat.R as appcompatR
@@ -123,6 +124,9 @@ class ReaderActivity :
 
     @Inject
     lateinit var screenOrientationHelper: ScreenOrientationHelper
+
+    @Inject
+    lateinit var imageUpscalerEngine: ImageUpscalerEngine
 
     private val idlingDetector = IdlingDetector(TimeUnit.SECONDS.toMillis(10), this)
 
@@ -186,6 +190,27 @@ class ReaderActivity :
         idlingDetector.bindToLifecycle(this)
         screenOrientationHelper.applySettings()
         viewModel.isBookmarkAdded.observe(this) { viewBinding.actionsView.isBookmarkAdded = it }
+        imageUpscalerEngine.progress.observe(this) { up ->
+            val container = viewBinding.layoutUpscaleProgress
+            if (up.isActive && settings.aiUpscalingEnabled) {
+                val label = when (up.phase) {
+                    ImageUpscalerEngine.Phase.SAVING -> getString(R.string.ai_upscaling_saving, up.pageIndex + 1)
+                    else -> getString(R.string.ai_upscaling_page, up.pageIndex + 1, up.percent)
+                }
+                viewBinding.textViewUpscaleStatus.text = label
+                viewBinding.progressUpscaleWavy.progress = up.percent / 100f
+                if (!container.isVisible) {
+                    container.alpha = 0f
+                    container.isVisible = true
+                    container.animate().alpha(1f).setDuration(180L).start()
+                }
+            } else if (container.isVisible) {
+                viewBinding.progressUpscaleWavy.progress = 1f
+                container.animate().alpha(0f).setDuration(240L).withEndAction {
+                    container.isVisible = false
+                }.start()
+            }
+        }
         scrollTimer.isActive.observe(this) {
             updateScrollTimerButton()
             viewBinding.actionsView.setTimerActive(it)

@@ -39,9 +39,11 @@ import org.koitharu.kotatsu.parsers.util.ifZero
 import org.koitharu.kotatsu.reader.domain.DecodedPageCache
 import org.koitharu.kotatsu.reader.domain.PageLoader
 import org.koitharu.kotatsu.reader.domain.erase.PageMask
+import com.davemorrissey.labs.subscaleview.ImageSource
 import org.koitharu.kotatsu.reader.ui.ai.AiEntryPoint
 import org.koitharu.kotatsu.reader.ui.ai.AiFeatureManager
 import org.koitharu.kotatsu.reader.ui.ai.AiTranslationOverlayView
+import org.koitharu.kotatsu.reader.ui.upscale.ImageUpscalerEngine
 import org.koitharu.kotatsu.reader.ui.config.ReaderSettings
 import org.koitharu.kotatsu.reader.ui.erase.ErasePageTarget
 import org.koitharu.kotatsu.reader.ui.erase.MaskedRegionDecoder
@@ -76,10 +78,16 @@ abstract class BasePageHolder<B : ViewBinding>(
 	private val appSettings: AppSettings by lazy(LazyThreadSafetyMode.NONE) {
 		aiEntryPoint.appSettings()
 	}
+	private val imageUpscalerEngine: ImageUpscalerEngine by lazy(LazyThreadSafetyMode.NONE) {
+		aiEntryPoint.imageUpscalerEngine()
+	}
 	private val translationOverlay: AiTranslationOverlayView? by lazy(LazyThreadSafetyMode.NONE) {
 		itemView.findViewById(R.id.translation_overlay)
 	}
 	private var translationJob: Job? = null
+	private var upscaleJob: Job? = null
+	private var lastLoadedSourceUri: android.net.Uri? = null
+	private var upscaledPageId: Long = -1L
 
 	/** The page told about being on screen, so that it is told when it no longer is, whatever this holder has moved on to. */
 	private var pageOnScreen: Long? = null
@@ -153,6 +161,11 @@ abstract class BasePageHolder<B : ViewBinding>(
 		boundData = data
 		translationJob?.cancel()
 		translationJob = null
+		upscaleJob?.cancel()
+		upscaleJob = null
+		boundData?.let { imageUpscalerEngine.clearActiveIfMatches(it.id) }
+		lastLoadedSourceUri = null
+		upscaledPageId = -1L
 		val pageKey = "${data.chapterId}_${data.index}"
 		val cached = aiFeatureManager.getFromCache(pageKey)
 		if (appSettings.isAiTranslationEnabled && cached != null) {
@@ -228,6 +241,11 @@ abstract class BasePageHolder<B : ViewBinding>(
 		setPageOnScreen(null)
 		translationJob?.cancel()
 		translationJob = null
+		upscaleJob?.cancel()
+		upscaleJob = null
+		boundData?.let { imageUpscalerEngine.clearActiveIfMatches(it.id) }
+		lastLoadedSourceUri = null
+		upscaledPageId = -1L
 		translationOverlay?.isVisible = false
 		translationOverlay?.clear()
 		viewModel.onRecycle()
@@ -283,7 +301,17 @@ abstract class BasePageHolder<B : ViewBinding>(
 			is PageState.Loaded -> {
 				bindingInfo.textViewStatus.setText(R.string.preparing_)
 				applyMask(state.mask)
-				ssiv.setImage(state.source)
+				val srcUri = state.source.uri
+				lastLoadedSourceUri = srcUri
+				val cachedUpscaled = if (appSettings.aiUpscalingEnabled && srcUri != null) {
+					imageUpscalerEngine.getCachedFile(srcUri)
+				} else null
+				if (cachedUpscaled != null) {
+					upscaledPageId = boundData?.id ?: -1L
+					ssiv.setImage(ImageSource.uri(android.net.Uri.fromFile(cachedUpscaled)))
+				} else {
+					ssiv.setImage(state.source)
+				}
 			}
 
 			is PageState.Loading -> {
@@ -293,18 +321,43 @@ abstract class BasePageHolder<B : ViewBinding>(
 			}
 
 			is PageState.Shown -> {
+				triggerAiUpscaleIfNeeded()
 				triggerAiTranslationIfNeeded()
 			}
 
 			is PageState.Hidden -> {
 				translationJob?.cancel()
 				translationJob = null
+				upscaleJob?.cancel()
+				upscaleJob = null
+				boundData?.let { imageUpscalerEngine.clearActiveIfMatches(it.id) }
 				translationOverlay?.isVisible = false
 				translationOverlay?.clear()
 				ssiv.recycle()
 			}
 		}
 		updateAnimation()
+	}
+
+	private fun triggerAiUpscaleIfNeeded() {
+		if (!appSettings.aiUpscalingEnabled) return
+		val page = boundData ?: return
+		val srcUri = lastLoadedSourceUri ?: return
+		if (upscaledPageId == page.id || upscaleJob?.isActive == true) return
+		upscaleJob = lifecycleScope.launch(Dispatchers.Default) {
+			val enhancedFile = imageUpscalerEngine.upscaleIfNeeded(
+				pageId = page.id,
+				pageIndex = page.index,
+				sourceUri = srcUri,
+			) ?: return@launch
+			withContext(Dispatchers.Main) {
+				if (boundData?.id == page.id && appSettings.aiUpscalingEnabled && ssiv.isReady) {
+					upscaledPageId = page.id
+					val prevState = ssiv.getState()
+					ssiv.setImage(ImageSource.uri(android.net.Uri.fromFile(enhancedFile)), prevState)
+				}
+			}
+		}
 	}
 
 	private fun triggerAiTranslationIfNeeded() {
