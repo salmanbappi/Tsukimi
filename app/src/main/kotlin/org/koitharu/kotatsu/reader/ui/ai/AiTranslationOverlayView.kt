@@ -58,10 +58,12 @@ class AiTranslationOverlayView @JvmOverloads constructor(
 	}
 
 	private data class PreparedBlock(
-		val sourceRect: RectF,
+		val eraseRect: RectF,
+		val bubbleRect: RectF,
 		val picture: Picture,
 		val backgroundColor: Int,
-		val sourceCornerRadius: Float
+		val eraseCornerRadius: Float,
+		val bubbleCornerRadius: Float,
 	)
 	private var preparedBlocks = mutableListOf<PreparedBlock>()
 
@@ -151,14 +153,14 @@ class AiTranslationOverlayView @JvmOverloads constructor(
 					.build()
 			}
 
-			// Compute the tightest actual line width so short phrases ("Oh, true.", "I'm sorry.")
-			// get a compact bubble instead of a giant empty skyscraper.
+			// Compute the tightest actual line width & height so short phrases ("Oh, true.", "I'm sorry.")
+			// sit inside a compact readable pill rather than stretching across an empty box.
 			var maxLineW = 0f
 			for (l in 0 until finalLayout.lineCount) {
 				maxLineW = max(maxLineW, finalLayout.getLineWidth(l))
 			}
-			val tightW = max(sourceW, maxLineW + 2 * padX)
-			val tightH = max(finalLayout.height + 2 * padY, min(sourceH, finalLayout.height + 4 * padY))
+			val tightW = (maxLineW + 2 * padX).coerceAtLeast(24f)
+			val tightH = (finalLayout.height + 2 * padY).coerceAtLeast(20f)
 			val cx = sourceRect.centerX()
 			val cy = sourceRect.centerY()
 			val fittedRect = RectF(
@@ -187,10 +189,12 @@ class AiTranslationOverlayView @JvmOverloads constructor(
 			picture.endRecording()
 
 			preparedBlocks.add(PreparedBlock(
-				sourceRect = fittedRect,
+				eraseRect = sourceRect,
+				bubbleRect = fittedRect,
 				picture = picture,
 				backgroundColor = block.backgroundColor,
-				sourceCornerRadius = min(tightW, tightH) * 0.22f
+				eraseCornerRadius = min(sourceW, sourceH) * 0.12f,
+				bubbleCornerRadius = min(tightW, tightH) * 0.22f,
 			))
 		}
 	}
@@ -220,11 +224,14 @@ class AiTranslationOverlayView @JvmOverloads constructor(
 		for (i in 0 until count) {
 			val prep = preparedBlocks[i]
 			
+			// 1. Minimal erasure rect strictly covering original Japanese strokes
 			seamlessPaint.color = prep.backgroundColor
-			canvas.drawRoundRect(prep.sourceRect, prep.sourceCornerRadius, prep.sourceCornerRadius, seamlessPaint)
+			canvas.drawRoundRect(prep.eraseRect, prep.eraseCornerRadius, prep.eraseCornerRadius, seamlessPaint)
+			// 2. Compact pill fitted tightly to the English text itself
+			canvas.drawRoundRect(prep.bubbleRect, prep.bubbleCornerRadius, prep.bubbleCornerRadius, seamlessPaint)
 
 			canvas.save()
-			canvas.translate(prep.sourceRect.left, prep.sourceRect.top)
+			canvas.translate(prep.bubbleRect.left, prep.bubbleRect.top)
 			canvas.drawPicture(prep.picture)
 			canvas.restore()
 		}

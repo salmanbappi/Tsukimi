@@ -232,7 +232,7 @@ class AiFeatureManager @Inject constructor(
 			try {
 				val textBlocks = visionText.textBlocks
 				val isRtlManga = sourceLang == "ja" || sourceLang == "zh"
-				val mergedBlocks = mergeNearbyBlocks(textBlocks).let { blocks ->
+				val mergedBlocks = mergeNearbyBlocks(textBlocks, cleanOcrSource).let { blocks ->
 					if (isRtlManga) {
 						blocks.sortedWith(
 							compareByDescending<IntermediateBlock> { it.boundingBox.right / 100 }
@@ -304,8 +304,8 @@ class AiFeatureManager @Inject constructor(
 						// Compare in the same view coordinate space so zoom level (viewScale) does not skew results.
 						val viewW = bitmap.width / captureScale
 						val viewH = bitmap.height / captureScale
-						if (rectInView.width() > viewW * 0.65f || 
-							rectInView.height() > viewH * 0.45f) return@async null
+						if (rectInView.width() > viewW * 0.50f || 
+							rectInView.height() > viewH * 0.35f) return@async null
 
 						val bubbleRectInOriginal = Rect(
 							(bubbleRect.left / ocrScale).toInt(),
@@ -522,7 +522,10 @@ class AiFeatureManager @Inject constructor(
 		}
 	}
 
-	private fun mergeNearbyBlocks(blocks: List<com.google.mlkit.vision.text.Text.TextBlock>): List<IntermediateBlock> {
+	private fun mergeNearbyBlocks(
+		blocks: List<com.google.mlkit.vision.text.Text.TextBlock>,
+		bitmap: Bitmap,
+	): List<IntermediateBlock> {
 		if (blocks.isEmpty()) return emptyList()
 
 		// Determine dominant orientation (Vertical vs Horizontal)
@@ -556,7 +559,9 @@ class AiFeatureManager @Inject constructor(
 			var isMerged = false
 			for (i in merged.indices.reversed()) {
 				val m = merged[i]
-				if (areBlocksClose(m.boundingBox, rect, isLikelyVertical)) {
+				if (areBlocksClose(m.boundingBox, rect, isLikelyVertical) &&
+					!hasDarkDividerBetween(m.boundingBox, rect, bitmap, isLikelyVertical)
+				) {
 					if (isLikelyVertical) {
 						m.text.append("\n").append(text)
 					} else {
@@ -575,36 +580,80 @@ class AiFeatureManager @Inject constructor(
 		return merged
 	}
 
+	/**
+	 * Samples pixels along the gap between two candidate text blocks.
+	 * If a dark speech-bubble outline or panel border sits between them, NEVER merge them.
+	 */
+	private fun hasDarkDividerBetween(r1: Rect, r2: Rect, bitmap: Bitmap, isVertical: Boolean): Boolean {
+		val w = bitmap.width
+		val h = bitmap.height
+		if (w <= 0 || h <= 0) return false
+		var darkHits = 0
+		if (isVertical) {
+			val gapLeft = minOf(r1.right, r2.right)
+			val gapRight = maxOf(r1.left, r2.left)
+			if (gapRight <= gapLeft) return false
+			val yStart = maxOf(r1.top, r2.top).coerceIn(0, h - 1)
+			val yEnd = minOf(r1.bottom, r2.bottom).coerceIn(yStart, h - 1)
+			val sampleYs = intArrayOf(yStart + (yEnd - yStart) / 3, (yStart + yEnd) / 2, yEnd - (yEnd - yStart) / 3)
+			for (y in sampleYs) {
+				val py = y.coerceIn(0, h - 1)
+				for (x in gapLeft.coerceIn(0, w - 1)..gapRight.coerceIn(0, w - 1)) {
+					val c = bitmap.getPixel(x, py)
+					val lum = 0.299 * Color.red(c) + 0.587 * Color.green(c) + 0.114 * Color.blue(c)
+					if (lum < 120.0) {
+						darkHits++
+						break
+					}
+				}
+			}
+			return darkHits >= 2
+		} else {
+			val gapTop = minOf(r1.bottom, r2.bottom)
+			val gapBottom = maxOf(r1.top, r2.top)
+			if (gapBottom <= gapTop) return false
+			val xStart = maxOf(r1.left, r2.left).coerceIn(0, w - 1)
+			val xEnd = minOf(r1.right, r2.right).coerceIn(xStart, w - 1)
+			val sampleXs = intArrayOf(xStart + (xEnd - xStart) / 3, (xStart + xEnd) / 2, xEnd - (xEnd - xStart) / 3)
+			for (x in sampleXs) {
+				val px = x.coerceIn(0, w - 1)
+				for (y in gapTop.coerceIn(0, h - 1)..gapBottom.coerceIn(0, h - 1)) {
+					val c = bitmap.getPixel(px, y)
+					val lum = 0.299 * Color.red(c) + 0.587 * Color.green(c) + 0.114 * Color.blue(c)
+					if (lum < 120.0) {
+						darkHits++
+						break
+					}
+				}
+			}
+			return darkHits >= 2
+		}
+	}
+
 	private fun areBlocksClose(r1: Rect, r2: Rect, isVertical: Boolean): Boolean {
-		// Don't merge blocks with no overlap on their shared axis
 		if (isVertical) {
 			val verticalOverlap = minOf(r1.bottom, r2.bottom) - maxOf(r1.top, r2.top)
-			if (verticalOverlap < 0) return false
+			val minH = minOf(r1.height(), r2.height()).coerceAtLeast(1)
+			if (verticalOverlap < minH * 0.25f) return false
 		} else {
 			val horizontalOverlap = minOf(r1.right, r2.right) - maxOf(r1.left, r2.left)
-			if (horizontalOverlap < 0) return false
+			val minW = minOf(r1.width(), r2.width()).coerceAtLeast(1)
+			if (horizontalOverlap < minW * 0.25f) return false
 		}
 
-		val h1 = r1.height()
-		val h2 = r2.height()
-		val w1 = r1.width()
-		val w2 = r2.width()
-		
-		val avgH = (h1 + h2) / 2f
-		val avgW = (w1 + w2) / 2f
+		val avgH = (r1.height() + r2.height()) / 2f
+		val avgW = (r1.width() + r2.width()) / 2f
 		
 		return if (isVertical) {
-			// Manga: Bridge the gap between vertical columns (Horizontal gap)
-			// Character spacing (Vertical) is usually very tight.
-			val thresholdX = (avgH * 0.45f).toInt().coerceIn(10, 45) // Wider to catch nearby columns
-			val thresholdY = (avgH * 0.15f).toInt().coerceIn(2, 12)  // Tighter vertical
+			// Use column width (avgW) instead of tall column height (avgH) so adjacent bubbles never fuse
+			val thresholdX = (avgW * 0.70f).toInt().coerceIn(8, 28)
+			val thresholdY = (avgH * 0.08f).toInt().coerceIn(2, 10)
 			val expanded = Rect(r1)
 			expanded.inset(-thresholdX, -thresholdY)
 			Rect.intersects(expanded, r2)
 		} else {
-			// Webtoon: Bridge the gap between horizontal lines (Vertical gap)
-			val thresholdX = (avgW * 0.15f).toInt().coerceIn(2, 12)
-			val thresholdY = (avgW * 0.45f).toInt().coerceIn(10, 45)
+			val thresholdX = (avgW * 0.08f).toInt().coerceIn(2, 10)
+			val thresholdY = (avgH * 0.70f).toInt().coerceIn(8, 28)
 			val expanded = Rect(r1)
 			expanded.inset(-thresholdX, -thresholdY)
 			Rect.intersects(expanded, r2)
@@ -612,12 +661,12 @@ class AiFeatureManager @Inject constructor(
 	}
 	
 	/**
-	 * Tightly wraps the OCR text bounding box with a small padding strictly to cover original
+	 * Tightly wraps the OCR text bounding box with minimal padding strictly to cover original
 	 * strokes without bleeding across speech bubble borders, faces, or neighboring panels.
 	 */
 	private fun tightTextBounds(textRect: Rect, imgW: Int, imgH: Int): Rect {
-		val padX = (textRect.width() * 0.12f).toInt().coerceIn(6, 16)
-		val padY = (textRect.height() * 0.08f).toInt().coerceIn(6, 14)
+		val padX = (textRect.width() * 0.06f).toInt().coerceIn(3, 8)
+		val padY = (textRect.height() * 0.05f).toInt().coerceIn(3, 8)
 		return Rect(
 			(textRect.left - padX).coerceAtLeast(0),
 			(textRect.top - padY).coerceAtLeast(0),
