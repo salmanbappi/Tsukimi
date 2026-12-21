@@ -2,10 +2,243 @@
 <resources>
     <string name="history">𐍃𐍀𐌹𐌻𐌻</string>
     <string name="error_occurred">𐌰𐌹𐍂𐌶𐌴𐌹 𐍅𐌰𐍂𐌸</string>
-    <string name="remote_sources">𐌼𐌰𐌲𐌲𐌹𐌽𐍃 𐌱𐍂𐌿𐌽𐌽𐌰𐌽𐍃</string>
+    <string name="remote_sources">Brunnans</string>
     <string name="computing_">𐍂𐌰𐌷𐌽𐌾𐌰𐌳𐌰…</string>
     <string name="read">𐌰𐌽𐌰𐌺𐌿𐌽𐌽𐌰𐌽</string>
     <string name="share_s">%s 𐌳𐌰𐌹𐌻𐌾𐌰𐌽</string>
     <string name="search">𐍃𐍉𐌺𐌾𐌰𐌽</string>
     <string name="search_manga">𐌼𐌰𐌲𐌲𐌰 𐍃𐍉𐌺𐌾𐌰𐌽</string>
+
+    <string name="manage_downloaded_content">𐌳𐌰𐌻𐌰𐌸𐌷𐌻𐌰𐌸𐌰𐌽𐍉𐍃 𐍅𐌰𐌹𐌷𐍄𐌹𐌽𐍃 𐍅𐌰𐌻𐌳𐌰𐌽</string>
+    <string name="manage_downloaded_content_summary">𐌳𐌰𐌻𐌰𐌸𐌷𐌻𐌰𐌸𐌰𐌽𐍉𐍃 𐌼𐌰𐌲𐌲𐍉𐍃, 𐌱𐍉𐌺𐍉𐍃 𐌾𐌰𐌷 𐍃𐍀𐌹𐌻𐌻𐌰𐌱𐍉𐌺𐍉𐍃 𐌱𐌹𐍃𐌰𐌹𐍈𐌰𐌽, 𐌲𐌰𐍄𐌴𐍅𐌾𐌰𐌽 𐌾𐌰𐌷 𐌷𐍂𐌰𐌹𐌽𐌾𐌰𐌽</string>
+    <string name="manage_downloads_scanning">𐌳𐌰𐌻𐌰𐌸𐌷𐌻𐌰𐌸𐌰𐌽𐍉𐍃 𐍅𐌰𐌹𐌷𐍄𐌹𐌽𐍃 𐍃𐍉𐌺𐌾𐌰𐌽𐌳𐌰…</string>
+    <string name="manage_downloads_empty_title">𐌽𐌹 𐍃𐌹𐌽𐌳 𐌳𐌰𐌻𐌰𐌸𐌷𐌻𐌰𐌸𐌰𐌽𐍉𐍃 𐍅𐌰𐌹𐌷𐍄𐌹𐌽𐍃</string>
+    <string name="manage_downloads_empty_summary">𐌳𐌰𐌻𐌰𐌸𐌷𐌻𐌰𐌸𐌰𐌽𐍉𐍃 𐌼𐌰𐌲𐌲𐍉𐍃, 𐌱𐍉𐌺𐍉𐍃 𐌾𐌰𐌷 𐍃𐍀𐌹𐌻𐌻𐌰𐌱𐍉𐌺𐍉𐍃 𐌷𐌴𐍂 𐌰𐍄𐌰𐌿𐌲𐌾𐌰𐌽𐌳𐌰, 𐌴𐌹 𐌲𐌰𐍃𐌰𐌹𐍈𐌰𐌹𐍃 𐍈𐌰 𐍂𐌿𐌼 𐌽𐌹𐌼𐌹𐌸 𐌾𐌰𐌷 𐌸𐌰𐍄𐌰 𐍆𐍂𐌹𐌾𐍉𐍃.</string>
+    <string name="manage_downloads_hero_label">𐌳𐌰𐌻𐌰𐌸𐌷𐌻𐌰𐌸𐌰𐌽 𐌰𐌽𐌰 𐌸𐌰𐌼𐌼𐌰 𐍄𐌰𐌿𐌾𐌰</string>
+    <string name="manage_downloads_type_manga">𐌼𐌰𐌲𐌲𐌰</string>
+    <string name="manage_downloads_type_books">𐌱𐍉𐌺𐍉𐍃 𐌾𐌰𐌷 𐍃𐍀𐌹𐌻𐌻𐌰𐌱𐍉𐌺𐍉𐍃</string>
+    <string name="manage_downloads_type_novel">𐍃𐍀𐌹𐌻𐌻𐌰𐌱𐍉𐌺𐌰</string>
+    <string name="manage_downloads_type_book">𐌱𐍉𐌺𐌰</string>
+    <string name="manage_downloads_type_book_format">%1$s 𐌱𐍉𐌺𐌰</string>
+    <string name="manage_downloads_storage_split">𐌷𐌿𐌶𐌳𐌰𐍂𐌿𐌼 𐌱𐍂𐌿𐌺𐌾𐌰𐌽 𐍆𐍂𐌰𐌼 𐌼𐌰𐌲𐌲𐍉𐌼 𐌾𐌰𐌷 𐌱𐍉𐌺𐍉𐌼 𐌾𐌰𐌷 𐍃𐍀𐌹𐌻𐌻𐌰𐌱𐍉𐌺𐍉𐌼</string>
+    <string name="manage_downloads_clean_read">𐌰𐌽𐌰𐌺𐌿𐌽𐌽𐌰𐌽𐌰𐌽𐍃 𐌺𐌰𐍀𐌹𐍄𐌿𐌻𐌿𐌽𐍃 𐌷𐍂𐌰𐌹𐌽𐌾𐌰𐌽</string>
+    <string name="manage_downloads_clean_read_parts">𐌰𐌽𐌰𐌺𐌿𐌽𐌽𐌰𐌽𐌰𐌽𐍃 𐌺𐌰𐍀𐌹𐍄𐌿𐌻𐌿𐌽𐍃 𐌾𐌰𐌷 𐌳𐌰𐌹𐌻𐌹𐌽𐍃 𐌷𐍂𐌰𐌹𐌽𐌾𐌰𐌽</string>
+    <string name="manage_downloads_delete_all">𐌰𐌻𐌻𐌰 𐌿𐍃𐌽𐌹𐌼𐌰𐌽</string>
+    <string name="manage_downloads_search_hint">𐌳𐌰𐌻𐌰𐌸𐌷𐌻𐌰𐌸𐌴𐌹𐌽𐌹𐌽𐍃 𐍃𐍉𐌺𐌾𐌰𐌽</string>
+    <string name="manage_downloads_filter_all">𐌰𐌻𐌻𐌰</string>
+    <string name="manage_downloads_sort_oldest">𐌰𐌻𐌸𐌹𐍃𐍄𐍉𐌽𐍃 𐍆𐍂𐌿𐌼𐌹𐍃𐍄</string>
+    <string name="manage_downloads_sort_largest">𐌼𐌰𐌹𐍃𐍄𐍉𐌽𐍃</string>
+    <string name="manage_downloads_sort_title">𐌰–𐍉</string>
+    <string name="manage_downloads_select">𐌲𐌰𐍅𐌰𐌻𐌾𐌰𐌽</string>
+    <string name="manage_downloads_select_all">𐌰𐌻𐌻𐌰 𐌲𐌰𐍅𐌰𐌻𐌾𐌰𐌽</string>
+    <string name="manage_downloads_deselect_all">𐌰𐌻𐌻𐌰 𐌿𐍃𐍅𐌰𐌻𐌾𐌰𐌽</string>
+    <string name="manage_downloads_select_item">%1$s 𐌲𐌰𐍅𐌰𐌻𐌾𐌰𐌽</string>
+    <string name="manage_downloads_delete_item">%1$s 𐌿𐍃𐌽𐌹𐌼𐌰𐌽</string>
+    <string name="manage_downloads_no_match_title">𐌽𐌹 𐍃𐌹𐌽𐌳 𐌲𐌰𐌻𐌴𐌹𐌺𐍉𐍃 𐌳𐌰𐌻𐌰𐌸𐌷𐌻𐌰𐌸𐌴𐌹𐌽𐍉𐍃</string>
+    <string name="manage_downloads_no_match_summary">𐍃𐍉𐌺𐌴𐌹 𐌰𐌽𐌸𐌰𐍂𐌰 𐍃𐍉𐌺𐌴𐌹𐌽 𐌰𐌹𐌸𐌸𐌰𐌿 𐌷𐌰𐌹𐌳𐌿.</string>
+    <string name="manage_downloads_show_everything">𐌰𐌻𐌻𐍉𐍃 𐌳𐌰𐌻𐌰𐌸𐌷𐌻𐌰𐌸𐌴𐌹𐌽𐌹𐌽𐍃 𐌰𐍄𐌰𐌿𐌲𐌾𐌰𐌽</string>
+    <string name="manage_downloads_full_book_file">𐍆𐌿𐌻𐌻𐌰 𐌱𐍉𐌺𐌰𐌲𐌰𐌼𐌴𐌻𐌴𐌹𐌽𐍃</string>
+    <string name="manage_downloads_read_suffix">%1$s · %2$d 𐌰𐌽𐌰𐌺𐌿𐌽𐌽𐌰𐌽𐌰</string>
+    <string name="manage_downloads_manage_chapters">𐌺𐌰𐍀𐌹𐍄𐌿𐌻𐌿𐌽𐍃 𐍅𐌰𐌻𐌳𐌰𐌽</string>
+    <string name="manage_downloads_manage_parts">𐌳𐌰𐌹𐌻𐌹𐌽𐍃 𐍅𐌰𐌻𐌳𐌰𐌽</string>
+    <string name="manage_downloads_show_book_file">𐌱𐍉𐌺𐌰𐌲𐌰𐌼𐌴𐌻𐌴𐌹𐌽 𐌰𐍄𐌰𐌿𐌲𐌾𐌰𐌽</string>
+    <string name="manage_downloads_to_free">%1$s 𐌳𐌿 𐍆𐍂𐌹𐌾𐍉𐌽</string>
+    <string name="manage_downloads_clear_selection">𐌲𐌰𐍅𐌰𐌻𐌴𐌹𐌽 𐌰𐍆𐌷𐍂𐌰𐌹𐌽𐌾𐌰𐌽</string>
+    <string name="manage_downloads_delete_manga_title">𐌼𐌰𐌲𐌲𐌰 𐌿𐍃𐌽𐌹𐌼𐌰𐌽?</string>
+    <string name="manage_downloads_delete_novel_title">𐍃𐍀𐌹𐌻𐌻𐌰𐌱𐍉𐌺𐌰 𐌿𐍃𐌽𐌹𐌼𐌰𐌽?</string>
+    <string name="manage_downloads_delete_book_title">𐌱𐍉𐌺𐌰 𐌿𐍃𐌽𐌹𐌼𐌰𐌽?</string>
+    <string name="manage_downloads_delete_item_message">“%1$s” 𐌿𐍃𐌽𐌹𐌼𐌰𐌳𐌰 𐌰𐍆 𐌸𐌰𐌼𐌼𐌰 𐍄𐌰𐌿𐌾𐌰, 𐍆𐍂𐌹𐌾𐍉𐌽𐌳𐍉 %2$s. 𐌸𐌰𐍄𐌰 𐌽𐌹 𐌼𐌰𐌲 𐌰𐍆𐍄𐍂𐌰 𐍅𐌰𐌹𐍂𐌸𐌰𐌽.</string>
+    <string name="manage_downloads_delete_all_title">𐌰𐌻𐌻𐍉𐍃 𐌳𐌰𐌻𐌰𐌸𐌷𐌻𐌰𐌸𐌴𐌹𐌽𐌹𐌽𐍃 𐌿𐍃𐌽𐌹𐌼𐌰𐌽?</string>
+    <string name="manage_downloads_delete_all_manga_title">𐌰𐌻𐌻𐍉𐍃 𐌳𐌰𐌻𐌰𐌸𐌷𐌻𐌰𐌸𐌰𐌽𐍉𐍃 𐌼𐌰𐌲𐌲𐍉𐍃 𐌿𐍃𐌽𐌹𐌼𐌰𐌽?</string>
+    <string name="manage_downloads_delete_all_books_title">𐌰𐌻𐌻𐍉𐍃 𐌳𐌰𐌻𐌰𐌸𐌷𐌻𐌰𐌸𐌰𐌽𐍉𐍃 𐌱𐍉𐌺𐍉𐍃 𐌾𐌰𐌷 𐍃𐍀𐌹𐌻𐌻𐌰𐌱𐍉𐌺𐍉𐍃 𐌿𐍃𐌽𐌹𐌼𐌰𐌽?</string>
+    <string name="manage_downloads_select_read">𐌰𐌽𐌰𐌺𐌿𐌽𐌽𐌰𐌽𐍉𐍃 𐌲𐌰𐍅𐌰𐌻𐌾𐌰𐌽</string>
+    <string name="manage_downloads_oldest_half">𐌰𐌻𐌸𐌹𐍃𐍄𐍉 𐌷𐌰𐌻𐌱𐌰</string>
+    <string name="manage_downloads_selected_of">%1$d 𐌿𐍃 %2$d 𐌲𐌰𐍅𐌰𐌻𐌹𐌳𐌰</string>
+    <string name="manage_downloads_no_chapters">𐌽𐌹 𐌱𐌹𐌲𐌹𐍄𐌰𐌽𐌰𐌹 𐍃𐌿𐌽𐌳𐍂𐍉 𐌺𐌰𐍀𐌹𐍄𐌿𐌻𐌾𐌿𐍃 𐌹𐌽 𐌸𐌹𐌶𐌰𐌹 𐌳𐌰𐌻𐌰𐌸𐌷𐌻𐌰𐌸𐌴𐌹𐌽𐌰𐌹.</string>
+    <string name="manage_downloads_no_parts">𐌽𐌹 𐌱𐌹𐌲𐌹𐍄𐌰𐌽𐍉𐍃 𐍃𐌿𐌽𐌳𐍂𐍉 𐌳𐌰𐌹𐌻𐍉𐍃 𐌹𐌽 𐌸𐌹𐌶𐌰𐌹 𐌳𐌰𐌻𐌰𐌸𐌷𐌻𐌰𐌸𐌴𐌹𐌽𐌰𐌹.</string>
+    <string name="manage_downloads_single_file_summary">𐍃𐍉 𐌱𐍉𐌺𐌰 𐌲𐌰𐍆𐌰𐍃𐍄𐌰𐌳𐌰 𐌹𐍃𐍄 𐍃𐍅𐌴 𐌰𐌹𐌽𐌰 𐌲𐌰𐌼𐌴𐌻𐌴𐌹𐌽𐍃, 𐌳𐌿𐌸𐌸𐌴 𐌰𐌻𐌻𐌰 𐌰𐌹𐌽𐌰𐍄𐌰 𐌿𐍃𐌽𐌹𐌼𐌰𐌳𐌰.</string>
+    <string name="manage_downloads_delete_entire_manga">𐌰𐌻𐌻𐌰 𐌼𐌰𐌲𐌲𐌰 𐌿𐍃𐌽𐌹𐌼𐌰𐌽</string>
+    <string name="manage_downloads_delete_entire_novel">𐌰𐌻𐌻𐌰 𐍃𐍀𐌹𐌻𐌻𐌰𐌱𐍉𐌺𐌰 𐌿𐍃𐌽𐌹𐌼𐌰𐌽</string>
+    <string name="manage_downloads_pick_chapters">𐌺𐌰𐍀𐌹𐍄𐌿𐌻𐌿𐌽𐍃 𐌳𐌿 𐌿𐍃𐌽𐌹𐌼𐌰𐌽 𐌲𐌰𐍅𐌰𐌻𐌾𐌰𐌽</string>
+    <string name="manage_downloads_pick_parts">𐌳𐌰𐌹𐌻𐌹𐌽𐍃 𐌳𐌿 𐌿𐍃𐌽𐌹𐌼𐌰𐌽 𐌲𐌰𐍅𐌰𐌻𐌾𐌰𐌽</string>
+    <string name="manage_downloads_deleting">𐌿𐍃𐌽𐌹𐌼𐌰𐌳𐌰…</string>
+    <string name="manage_downloads_delete_failed">𐌽𐌹 𐌼𐌰𐌷𐍄𐌰 𐍅𐌰𐍃 𐌲𐌰𐍅𐌰𐌻𐌹𐌳𐍉𐍃 𐌳𐌰𐌻𐌰𐌸𐌷𐌻𐌰𐌸𐌴𐌹𐌽𐌹𐌽𐍃 𐌿𐍃𐌽𐌹𐌼𐌰𐌽</string>
+    <string name="manage_downloads_deleted_item">𐌿𐍃𐌽𐌿𐌼𐌰𐌽𐌰 “%1$s” · %2$s 𐌲𐌰𐍆𐍂𐌹𐌾𐍉𐌳𐌰</string>
+    <string name="manage_downloads_delete_item_failed">𐌽𐌹 𐌼𐌰𐌷𐍄𐌰 𐍅𐌰𐍃 “%1$s” 𐌿𐍃𐌽𐌹𐌼𐌰𐌽</string>
+    <string name="manage_downloads_nothing_to_clean">𐌽𐌹 𐍅𐌰𐌹𐌷𐍄 𐌰𐌽𐌰𐌺𐌿𐌽𐌽𐌰𐌽 𐌳𐌿 𐌷𐍂𐌰𐌹𐌽𐌾𐌰𐌽</string>
+    <string name="manage_downloads_clean_failed">𐌽𐌹 𐌼𐌰𐌷𐍄𐌰 𐍅𐌰𐍃 𐌰𐌽𐌰𐌺𐌿𐌽𐌽𐌰𐌽𐌰𐌽𐍃 𐌺𐌰𐍀𐌹𐍄𐌿𐌻𐌿𐌽𐍃 𐌷𐍂𐌰𐌹𐌽𐌾𐌰𐌽</string>
+    <string name="manage_downloads_delete_chapters_failed">𐌽𐌹 𐌼𐌰𐌷𐍄𐌰 𐍅𐌰𐍃 𐌲𐌰𐍅𐌰𐌻𐌹𐌳𐌰𐌽𐍃 𐌺𐌰𐍀𐌹𐍄𐌿𐌻𐌿𐌽𐍃 𐌿𐍃𐌽𐌹𐌼𐌰𐌽</string>
+    <string name="manage_downloads_delete_parts_failed">𐌽𐌹 𐌼𐌰𐌷𐍄𐌰 𐍅𐌰𐍃 𐌲𐌰𐍅𐌰𐌻𐌹𐌳𐍉𐍃 𐌳𐌰𐌹𐌻𐌹𐌽𐍃 𐌿𐍃𐌽𐌹𐌼𐌰𐌽</string>
+    <string name="book_parts">𐌳𐌰𐌹𐌻𐍉𐍃</string>
+    <string name="book_format">𐌱𐍉𐌺𐌰</string>
+    <string name="single_book_file">𐍆𐌿𐌻𐌻𐌰 𐌱𐍉𐌺𐌰</string>
+    <string name="part_d_of_d">𐌳𐌰𐌹𐌻𐍃 %1$d 𐌿𐍃 %2$d</string>
+    <string name="no_book_parts">𐌽𐌹 𐍃𐌹𐌽𐌳 𐌳𐌰𐌹𐌻𐍉𐍃</string>
+    <string name="book_parts_all">𐌰𐌻𐌻𐍉𐍃 𐌳𐌰𐌹𐌻𐍉𐍃</string>
+    <string name="delete_book">𐌱𐍉𐌺𐌰 𐌿𐍃𐌽𐌹𐌼𐌰𐌽</string>
+    <string name="save_book">𐌱𐍉𐌺𐌰 / 𐍃𐍀𐌹𐌻𐌻𐌰𐌱𐍉𐌺𐌰 𐌲𐌰𐍆𐌰𐍃𐍄𐌰𐌽</string>
+    <string name="saved_book">𐌲𐌰𐍆𐌰𐍃𐍄𐌰𐌳𐌰 𐌱𐍉𐌺𐌰</string>
+    <string name="this_book">𐍃𐍉 𐌱𐍉𐌺𐌰</string>
+    <string name="download_option_whole_book">𐌰𐌻𐌻𐌰 𐌱𐍉𐌺𐌰 / 𐍃𐍀𐌹𐌻𐌻𐌰𐌱𐍉𐌺𐌰</string>
+    <string name="download_option_all_parts">𐌰𐌻𐌻𐍉𐍃 𐌳𐌰𐌹𐌻𐍉𐍃 (%s)</string>
+    <string name="book_parts_selection_hint">𐌲𐌰𐌷𐌰𐌱𐌰𐌹 𐌳𐌰𐌹𐌻 𐌹𐌽 𐍄𐌰𐌻𐌰𐌹, 𐌴𐌹 𐌲𐌰𐍅𐌰𐌻𐌾𐌰𐌹𐍃 𐌳𐌰𐌹𐌻𐌹𐌽𐍃 𐌳𐌿 𐌳𐌰𐌻𐌰𐌸𐌷𐌻𐌰𐌸𐌰𐌽</string>
+    <string name="delete_read_parts">𐌰𐌽𐌰𐌺𐌿𐌽𐌽𐌰𐌽𐍉𐍃 𐌳𐌰𐌹𐌻𐌹𐌽𐍃 𐌿𐍃𐌽𐌹𐌼𐌰𐌽</string>
+    <string name="no_parts_deleted">𐌽𐌹 𐌰𐌹𐌽𐍉𐌷𐌿𐌽 𐌳𐌰𐌹𐌻𐍉𐍃 𐌿𐍃𐌽𐌿𐌼𐌰𐌽𐍉𐍃</string>
+    <string name="parts_will_removed_background">𐌲𐌰𐍅𐌰𐌻𐌹𐌳𐍉𐍃 𐌳𐌰𐌹𐌻𐍉𐍃 𐌿𐍃𐌽𐌹𐌼𐌰𐌽𐌳𐌰 𐌹𐌽 𐌷𐌹𐌽𐌳𐌰𐍂𐌲𐍂𐌿𐌽𐌳𐌰𐌿</string>
+    <plurals name="manage_downloads_item_count">
+        <item quantity="one">%1$d 𐌳𐌰𐌻𐌰𐌸𐌷𐌻𐌰𐌸𐌴𐌹𐌽𐍃</item>
+        <item quantity="other">%1$d 𐌳𐌰𐌻𐌰𐌸𐌷𐌻𐌰𐌸𐌴𐌹𐌽𐍉𐍃</item>
+    </plurals>
+    <plurals name="manage_downloads_selected_count">
+        <item quantity="one">%1$d 𐌲𐌰𐍅𐌰𐌻𐌹𐌳𐌰</item>
+        <item quantity="other">%1$d 𐌲𐌰𐍅𐌰𐌻𐌹𐌳𐌰</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_manga_count_title">
+        <item quantity="one">%1$d 𐌼𐌰𐌲𐌲𐌰 𐌿𐍃𐌽𐌹𐌼𐌰𐌽?</item>
+        <item quantity="other">%1$d 𐌼𐌰𐌲𐌲𐍉𐍃 𐌿𐍃𐌽𐌹𐌼𐌰𐌽?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_books_count_title">
+        <item quantity="one">%1$d 𐌱𐍉𐌺𐌰 𐌰𐌹𐌸𐌸𐌰𐌿 𐍃𐍀𐌹𐌻𐌻𐌰𐌱𐍉𐌺𐌰 𐌿𐍃𐌽𐌹𐌼𐌰𐌽?</item>
+        <item quantity="other">%1$d 𐌱𐍉𐌺𐍉𐍃 𐌾𐌰𐌷 𐍃𐍀𐌹𐌻𐌻𐌰𐌱𐍉𐌺𐍉𐍃 𐌿𐍃𐌽𐌹𐌼𐌰𐌽?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_mixed_count_title">
+        <item quantity="one">%1$d 𐌳𐌰𐌻𐌰𐌸𐌷𐌻𐌰𐌸𐌴𐌹𐌽 𐌿𐍃𐌽𐌹𐌼𐌰𐌽?</item>
+        <item quantity="other">%1$d 𐌳𐌰𐌻𐌰𐌸𐌷𐌻𐌰𐌸𐌴𐌹𐌽𐌹𐌽𐍃 𐌿𐍃𐌽𐌹𐌼𐌰𐌽?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_message">
+        <item quantity="one">%1$d 𐌳𐌰𐌻𐌰𐌸𐌷𐌻𐌰𐌸𐌴𐌹𐌽𐍃 𐌿𐍃𐌽𐌹𐌼𐌰𐌳𐌰 𐌰𐍆 𐌸𐌰𐌼𐌼𐌰 𐍄𐌰𐌿𐌾𐌰, 𐍆𐍂𐌹𐌾𐍉𐌽𐌳𐍉 %2$s. 𐌸𐌰𐍄𐌰 𐌽𐌹 𐌼𐌰𐌲 𐌰𐍆𐍄𐍂𐌰 𐍅𐌰𐌹𐍂𐌸𐌰𐌽.</item>
+        <item quantity="other">%1$d 𐌳𐌰𐌻𐌰𐌸𐌷𐌻𐌰𐌸𐌴𐌹𐌽𐍉𐍃 𐌿𐍃𐌽𐌹𐌼𐌰𐌽𐌳𐌰 𐌰𐍆 𐌸𐌰𐌼𐌼𐌰 𐍄𐌰𐌿𐌾𐌰, 𐍆𐍂𐌹𐌾𐍉𐌽𐌳𐍉 %2$s. 𐌸𐌰𐍄𐌰 𐌽𐌹 𐌼𐌰𐌲 𐌰𐍆𐍄𐍂𐌰 𐍅𐌰𐌹𐍂𐌸𐌰𐌽.</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_chapters">
+        <item quantity="one">%1$d 𐌺𐌰𐍀𐌹𐍄𐌿𐌻𐌿 𐌿𐍃𐌽𐌹𐌼𐌰𐌽</item>
+        <item quantity="other">%1$d 𐌺𐌰𐍀𐌹𐍄𐌿𐌻𐌿𐌽𐍃 𐌿𐍃𐌽𐌹𐌼𐌰𐌽</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_parts">
+        <item quantity="one">%1$d 𐌳𐌰𐌹𐌻 𐌿𐍃𐌽𐌹𐌼𐌰𐌽</item>
+        <item quantity="other">%1$d 𐌳𐌰𐌹𐌻𐌹𐌽𐍃 𐌿𐍃𐌽𐌹𐌼𐌰𐌽</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_manga">
+        <item quantity="one">𐌿𐍃𐌽𐌿𐌼𐌰𐌽𐌰 %1$d 𐌼𐌰𐌲𐌲𐌰 · %2$s 𐌲𐌰𐍆𐍂𐌹𐌾𐍉𐌳𐌰</item>
+        <item quantity="other">𐌿𐍃𐌽𐌿𐌼𐌰𐌽𐍉𐍃 %1$d 𐌼𐌰𐌲𐌲𐍉𐍃 · %2$s 𐌲𐌰𐍆𐍂𐌹𐌾𐍉𐌳𐌰</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_books">
+        <item quantity="one">𐌿𐍃𐌽𐌿𐌼𐌰𐌽𐌰 %1$d 𐌱𐍉𐌺𐌰 𐌰𐌹𐌸𐌸𐌰𐌿 𐍃𐍀𐌹𐌻𐌻𐌰𐌱𐍉𐌺𐌰 · %2$s 𐌲𐌰𐍆𐍂𐌹𐌾𐍉𐌳𐌰</item>
+        <item quantity="other">𐌿𐍃𐌽𐌿𐌼𐌰𐌽𐍉𐍃 %1$d 𐌱𐍉𐌺𐍉𐍃 𐌾𐌰𐌷 𐍃𐍀𐌹𐌻𐌻𐌰𐌱𐍉𐌺𐍉𐍃 · %2$s 𐌲𐌰𐍆𐍂𐌹𐌾𐍉𐌳𐌰</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_mixed">
+        <item quantity="one">𐌿𐍃𐌽𐌿𐌼𐌰𐌽𐌰 %1$d 𐌳𐌰𐌻𐌰𐌸𐌷𐌻𐌰𐌸𐌴𐌹𐌽𐍃 · %2$s 𐌲𐌰𐍆𐍂𐌹𐌾𐍉𐌳𐌰</item>
+        <item quantity="other">𐌿𐍃𐌽𐌿𐌼𐌰𐌽𐍉𐍃 %1$d 𐌳𐌰𐌻𐌰𐌸𐌷𐌻𐌰𐌸𐌴𐌹𐌽𐍉𐍃 · %2$s 𐌲𐌰𐍆𐍂𐌹𐌾𐍉𐌳𐌰</item>
+    </plurals>
+    <plurals name="manage_downloads_some_failed">
+        <item quantity="one">%1$d 𐌽𐌹 𐌼𐌰𐌷𐍄𐌰 𐍅𐌰𐍃 𐌿𐍃𐌽𐌹𐌼𐌰𐌽</item>
+        <item quantity="other">%1$d 𐌽𐌹 𐌼𐌰𐌷𐍄𐌰 𐍅𐌴𐍃𐌿𐌽 𐌿𐍃𐌽𐌹𐌼𐌰𐌽</item>
+    </plurals>
+    <plurals name="manage_downloads_cleaned_chapters">
+        <item quantity="one">𐌲𐌰𐌷𐍂𐌰𐌹𐌽𐌹𐌳𐌰 %1$d 𐌰𐌽𐌰𐌺𐌿𐌽𐌽𐌰𐌽𐍃 𐌺𐌰𐍀𐌹𐍄𐌿𐌻𐌿𐍃</item>
+        <item quantity="other">𐌲𐌰𐌷𐍂𐌰𐌹𐌽𐌹𐌳𐌰𐌹 %1$d 𐌰𐌽𐌰𐌺𐌿𐌽𐌽𐌰𐌽𐌰𐌹 𐌺𐌰𐍀𐌹𐍄𐌿𐌻𐌾𐌿𐍃</item>
+    </plurals>
+    <plurals name="manage_downloads_cleaned_chapters_parts">
+        <item quantity="one">𐌲𐌰𐌷𐍂𐌰𐌹𐌽𐌹𐌳𐌰 %1$d 𐌰𐌽𐌰𐌺𐌿𐌽𐌽𐌰𐌽𐍃 𐌺𐌰𐍀𐌹𐍄𐌿𐌻𐌿𐍃 𐌰𐌹𐌸𐌸𐌰𐌿 𐌳𐌰𐌹𐌻𐍃</item>
+        <item quantity="other">𐌲𐌰𐌷𐍂𐌰𐌹𐌽𐌹𐌳𐍉𐍃 %1$d 𐌰𐌽𐌰𐌺𐌿𐌽𐌽𐌰𐌽𐌰𐌹 𐌺𐌰𐍀𐌹𐍄𐌿𐌻𐌾𐌿𐍃 𐌾𐌰𐌷 𐌳𐌰𐌹𐌻𐍉𐍃</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_chapters">
+        <item quantity="one">𐌿𐍃𐌽𐌿𐌼𐌰𐌽𐍃 %1$d 𐌺𐌰𐍀𐌹𐍄𐌿𐌻𐌿𐍃 · %2$s 𐌲𐌰𐍆𐍂𐌹𐌾𐍉𐌳𐌰</item>
+        <item quantity="other">𐌿𐍃𐌽𐌿𐌼𐌰𐌽𐌰𐌹 %1$d 𐌺𐌰𐍀𐌹𐍄𐌿𐌻𐌾𐌿𐍃 · %2$s 𐌲𐌰𐍆𐍂𐌹𐌾𐍉𐌳𐌰</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_parts">
+        <item quantity="one">𐌿𐍃𐌽𐌿𐌼𐌰𐌽𐌰 %1$d 𐌳𐌰𐌹𐌻𐍃 · %2$s 𐌲𐌰𐍆𐍂𐌹𐌾𐍉𐌳𐌰</item>
+        <item quantity="other">𐌿𐍃𐌽𐌿𐌼𐌰𐌽𐍉𐍃 %1$d 𐌳𐌰𐌹𐌻𐍉𐍃 · %2$s 𐌲𐌰𐍆𐍂𐌹𐌾𐍉𐌳𐌰</item>
+    </plurals>
+    <plurals name="book_parts">
+        <item quantity="one">%1$d 𐌳𐌰𐌹𐌻𐍃</item>
+        <item quantity="other">%1$d 𐌳𐌰𐌹𐌻𐍉𐍃</item>
+    </plurals>
+
+    <string name="no_manga_sources">Ni brunnans</string>
+    <string name="no_manga_sources_text">Gamahtei brunnans du anakunnan manga, spilla jah bokos ana ganatja</string>
+    <string name="search_hint">Innlegei namo, kuni, haidu aiþþau brunnan</string>
+    <string name="community_avatar">Andwairþjis frisahts</string>
+    <string name="community_avatar_summary">Gaskaþei frisaht þeina ana waurdam</string>
+    <string name="community_avatar_pending">Gafastada ana þamma toja — gaqimiþ silbo biþe þata andbahti manwu ist</string>
+    <string name="community_avatar_pending_summary">%1$s — beidands gaqiman</string>
+    <string name="community_avatar_title">Andwairþjis frisahts</string>
+    <string name="community_avatar_onboarding_title">Walei andwairþjis frisaht þeina</string>
+    <string name="community_avatar_onboarding_body">Gaskaþei frisaht ataugida neƕa waurdam þeinaim. Magt þata inmaidjan sinteino in gamanis garaideinim.</string>
+    <string name="community_avatar_prompt_title">Niuja: Gaskaþidos andwairþjis frisahteis</string>
+    <string name="community_avatar_prompt_body">Gaskaþei ƕaiwa ataugjaza in gamanis waurdam miþ Kototoro, kattum, spillaþiudom jah gahlaibam.</string>
+    <string name="community_avatar_shuffle">Bland</string>
+    <string name="community_avatar_presets">Fauragaraideinos</string>
+    <string name="community_avatar_preview_comment">Nu ustauh þo dail!</string>
+    <string name="community_avatar_supporter_collection">Hilpandane galisa</string>
+    <string name="community_avatar_supporter_colors">Hilpandane hiwos</string>
+    <string name="community_avatar_crown">Waips</string>
+    <string name="community_avatar_crown_off">Af</string>
+    <string name="community_avatar_crown_on">Haubidis waips</string>
+    <string name="community_avatar_frame">Umbigarda</string>
+    <string name="community_avatar_supporter_title">Leitil awiliuþ hilpandam.</string>
+    <string name="community_avatar_supporter_body">Faurasaiƕ freihals, aiþþau hilp þata waurk ei brukeis þizos frisahtais.</string>
+    <string name="community_avatar_use_free">Brukei freihalsa</string>
+    <string name="community_avatar_support_action">Hilp waurk</string>
+    <string name="community_avatar_supporter_removed">Þata waurki ist hilpandam. Þeina freihalsa frisahts nauh manwa ist du brukjan.</string>
+    <string name="community_sponsor_perk">Swa leitil awiliuþ, hilpandans nimand sundrigos frisahtais umbigardos, haubidis waipans, hiwa jah gafeteinins.</string>
+    <string name="community_donation_reminder">Kotatsu-Redo ist freihals jah ni habaiþ merjona. Allos gibos galeiþand du þamma waurka. Swa leitil awiliuþ, hilpandans magun gaskaþjan frisahtins seinos miþ sundrigaim waurkjam.</string>
+    <string name="no_manga_sources_found">Ni ainai manwjai brunnans bigitanai bi soknai þeinai</string>
+    <string name="opds_catalogues_short">OPDS</string>
+    <string name="tracked_series">Allos laistidos reihos</string>
+    <string name="tracked_series_summary">Saiƕ allos gaqimanos meleinons þairh laistjans þeinans</string>
+    <string name="all">Alla</string>
+    <string name="books_and_novels">Bokos jah spilla</string>
+    <string name="comics_and_manga">Manga jah frisahtibokos</string>
+    <string name="content_type_novels_plural">Spilla</string>
+    <string name="content_type_books_plural">Bokos</string>
+    <string name="sources_catalog_show_all_languages">Ataugei allos razdos</string>
+    <string name="opds_browse_online_sources">Sokei ana ganatja boko jah spillo brunnans</string>
+    <string name="cover_background_style">Hulistris bakagrundaus haidus</string>
+    <string name="cover_bg_style_balanced_bleed">Galeikoda ufarflods</string>
+    <string name="cover_bg_style_framed_glow">Umbigardida liuhaþ</string>
+    <string name="cover_bg_style_classic_header">Fairni haubidameleins</string>
+    <string name="cover_background_blur">Hulistris bakagrundaus dimmei</string>
+    <string name="cover_background_brightness">Hulistris bakagrundaus bairhtei</string>
+    <string name="cover_background_bottom_bleed">Undaristos dailais ufarflods</string>
+    <string name="cover_background_bottom_bleed_summary">Let leihtamma hiwja fram hulistra urreisan hindar undaristamma felda</string>
+    <string name="community_my_comments">Meina waurda</string>
+    <string name="community_my_comments_overflow_unread">Meina waurda · %1$d niuja</string>
+    <string name="community_segment_posted">Gamelida</string>
+    <string name="community_mark_all_replies_read">Gataiknei alla andahafja swa anakunnaida</string>
+    <string name="community_mark_as_read">Gataiknei swa anakunnaid</string>
+    <string name="community_all_caught_up">Alla anakunnaida</string>
+    <string name="community_author_you">Þu</string>
+    <string name="community_your_reply">Þein andahafi</string>
+    <string name="community_replied_to_you">Andhof þus</string>
+    <string name="community_new_badge">Niu</string>
+    <string name="community_unread_reply_state">Unanakunnaid andahafi</string>
+    <string name="community_open_thread">Usluk þradu</string>
+    <string name="community_unknown_series">Unkunþa reiha</string>
+    <string name="community_chapter_short">Dail %1$s</string>
+    <string name="community_chapter_generic">Dails</string>
+    <string name="community_show_more">Ataugei mais</string>
+    <string name="community_show_less">Ataugei minz</string>
+    <string name="community_spoiler_hide">Affilh</string>
+    <string name="community_show_reply_preview">Ataugei andahafjis faurasiuni</string>
+    <string name="community_open_thread_to_read">Usluk þradu du anakunnan</string>
+    <string name="community_comment_deleted_snackbar">Waurd usnuman</string>
+    <string name="community_comment_delete_failed">Ni mahta usniman waurd. Sokei aftra.</string>
+    <string name="community_comment_not_found">Þata waurd ni bigitan ist in þamma þrada.</string>
+    <string name="community_offline_banner">Bist utana ganatjis. Ataugjanda gafastada waurda.</string>
+    <string name="community_offline_thread_unavailable">Bist utana ganatjis. Gaqim aftra du uslukan þana þradu.</string>
+    <string name="community_empty_all_title">Þeinos gawahtjos ataugjanda her</string>
+    <string name="community_empty_all_body">Þata toi nu gafastaiþ waurda jah andahafja þeina. Fairnjona waurda magun ataugjan biþe aftra gasokis þraduns ize.</string>
+    <string name="community_empty_posted_title">Ni nauh gafastada waurda</string>
+    <string name="community_empty_posted_body">Waurda jah andahafja þoei gamelis ataugjanda her.</string>
+    <string name="community_empty_replies_title">Ni nauh andahafja</string>
+    <string name="community_empty_replies_body">Biþe ƕas andhafjiþ þus, bigitis þis waurd her.</string>
+    <string name="community_back_to_library">Aftra du bokahusa</string>
+    <plurals name="community_my_comments_unread_desc">
+        <item quantity="one">Meina waurda, %1$d unanakunnaid andahafi</item>
+        <item quantity="other">Meina waurda, %1$d unanakunnaida andahafja</item>
+    </plurals>
+    <plurals name="community_replies_segment_unread_desc">
+        <item quantity="one">Andahafja, %1$d unanakunnaid</item>
+        <item quantity="other">Andahafja, %1$d unanakunnaida</item>
+    </plurals>
 </resources>

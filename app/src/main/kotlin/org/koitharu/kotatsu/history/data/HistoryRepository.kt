@@ -1,16 +1,21 @@
 package org.koitharu.kotatsu.history.data
 
+import android.content.Context
 import androidx.room.withTransaction
 import dagger.Reusable
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import org.koitharu.kotatsu.core.db.MangaDatabase
+import org.koitharu.kotatsu.core.db.entity.MangaState
 import org.koitharu.kotatsu.core.db.entity.toEntity
 import org.koitharu.kotatsu.core.db.entity.toManga
 import org.koitharu.kotatsu.core.db.entity.toMangaList
 import org.koitharu.kotatsu.core.db.entity.toMangaTags
 import org.koitharu.kotatsu.core.db.entity.toMangaTagsList
+import org.koitharu.kotatsu.core.model.LibraryQueryMatcher
+import org.koitharu.kotatsu.core.model.findSameChapter
 import org.koitharu.kotatsu.core.model.getPreferredBranch
 import org.koitharu.kotatsu.core.model.MangaHistory
 import org.koitharu.kotatsu.core.model.isLocal
@@ -21,6 +26,7 @@ import org.koitharu.kotatsu.core.prefs.AppSettings
 import org.koitharu.kotatsu.core.prefs.ProgressIndicatorMode
 import org.koitharu.kotatsu.core.ui.util.ReversibleHandle
 import org.koitharu.kotatsu.core.util.ext.mapItems
+import org.koitharu.kotatsu.history.domain.HistoryWriteLog
 import org.koitharu.kotatsu.history.domain.model.MangaWithHistory
 import org.koitharu.kotatsu.list.domain.ListFilterOption
 import org.koitharu.kotatsu.list.domain.ListSortOrder
@@ -28,16 +34,19 @@ import org.koitharu.kotatsu.list.domain.ReadingProgress
 import org.koitharu.kotatsu.parsers.model.Manga
 import org.koitharu.kotatsu.parsers.model.MangaChapter
 import org.koitharu.kotatsu.parsers.model.MangaSource
+import org.koitharu.kotatsu.parsers.model.MangaState
 import org.koitharu.kotatsu.parsers.model.MangaTag
 import org.koitharu.kotatsu.parsers.util.almostEquals
 import org.koitharu.kotatsu.parsers.util.findById
 import org.koitharu.kotatsu.parsers.util.levenshteinDistance
+import org.koitharu.kotatsu.scrobbling.common.domain.AutoTrackUseCase
 import org.koitharu.kotatsu.scrobbling.common.domain.Scrobbler
 import org.koitharu.kotatsu.scrobbling.common.domain.tryScrobble
 import org.koitharu.kotatsu.search.domain.SearchKind
 import org.koitharu.kotatsu.tracker.domain.CheckNewChaptersUseCase
 import kotlin.math.abs
 import kotlin.math.ceil
+import java.util.EnumSet
 import javax.inject.Inject
 import javax.inject.Provider
 
@@ -49,11 +58,17 @@ class HistoryRepository @Inject constructor(
 	private val mangaRepository: MangaDataRepository,
 	private val localObserver: HistoryLocalObserver,
 	private val newChaptersUseCaseProvider: Provider<CheckNewChaptersUseCase>,
+	private val autoTrackUseCaseProvider: Provider<AutoTrackUseCase>,
+	@ApplicationContext private val context: Context,
 ) {
 
 	suspend fun getList(offset: Int, limit: Int): List<Manga> {
 		val entities = db.getHistoryDao().findAll(offset, limit)
 		return entities.map { it.toManga() }
+	}
+
+	suspend fun getListWithProgress(offset: Int, limit: Int): List<MangaWithHistory> {
+		return db.getHistoryDao().findAll(offset, limit).map { MangaWithHistory(it.toManga(), it.history.toMangaHistory()) }
 	}
 
 	suspend fun search(query: String, kind: SearchKind, limit: Int): List<Manga> {
@@ -96,12 +111,18 @@ class HistoryRepository @Inject constructor(
 	fun observeAllWithHistory(
 		order: ListSortOrder,
 		filterOptions: Set<ListFilterOption>,
-		limit: Int
+		limit: Int,
+		searchQuery: String = "",
 	): Flow<List<MangaWithHistory>> {
 		if (ListFilterOption.Downloaded in filterOptions) {
-			return localObserver.observeAll(order, filterOptions, limit)
+			// The on-device observer reads the filesystem index rather than the history table, so it
+			// cannot apply a SQL predicate; narrow its results in memory instead.
+			val downloaded = localObserver.observeAll(order, filterOptions, limit)
+			return if (searchQuery.isEmpty()) downloaded else downloaded.map { list ->
+				list.filter { LibraryQueryMatcher.matchesManga(it.manga, searchQuery, context) }
+			}
 		}
-		return db.getHistoryDao().observeAll(order, filterOptions, limit).mapItems {
+		return db.getHistoryDao().observeAll(order, filterOptions, limit, searchQuery, context).mapItems {
 			MangaWithHistory(
 				it.toManga(),
 				it.history.toMangaHistory(),
@@ -117,18 +138,24 @@ class HistoryRepository @Inject constructor(
 
 	suspend fun addOrUpdate(manga: Manga, chapterId: Long, page: Int, scroll: Int, percent: Float, force: Boolean) {
 		if (!force && shouldSkip(manga)) {
+			HistoryWriteLog.skipped(manga)
 			return
 		}
 		assert(manga.chapters != null)
+		// A reader opened on an older load can still be on an id that the source has replaced since
+		val currentChapterId = manga.chapters?.takeIf { it.findById(chapterId) == null }
+			?.let { chapters -> mangaRepository.findCachedChapter(manga.id, chapterId)?.let(chapters::findSameChapter) }
+			?.id ?: chapterId
+		HistoryWriteLog.write(manga, currentChapterId, page, percent, force, db.getHistoryDao().find(manga.id) == null)
 		db.withTransaction {
 			mangaRepository.storeManga(manga, replaceExisting = true)
-			val branch = manga.chapters?.findById(chapterId)?.branch
+			val branch = manga.chapters?.findById(currentChapterId)?.branch
 			db.getHistoryDao().upsert(
 				HistoryEntity(
 					mangaId = manga.id,
 					createdAt = System.currentTimeMillis(),
 					updatedAt = System.currentTimeMillis(),
-					chapterId = chapterId,
+					chapterId = currentChapterId,
 					page = page,
 					scroll = scroll.toFloat(), // we migrate to int, but decide to not update database
 					percent = percent,
@@ -136,9 +163,14 @@ class HistoryRepository @Inject constructor(
 					deletedAt = 0L,
 				),
 			)
-			newChaptersUseCaseProvider.get()(manga, chapterId)
-			scrobblers.forEach { it.tryScrobble(manga, chapterId) }
+			newChaptersUseCaseProvider.get()(manga, currentChapterId)
+			scrobblers.forEach {
+				if (it.scrobblerService.supportsManga(manga)) {
+					it.tryScrobble(manga, currentChapterId)
+				}
+			}
 		}
+		autoTrackUseCaseProvider.get().onChapterReadAsync(manga, currentChapterId)
 	}
 
 	suspend fun getOne(manga: Manga): MangaHistory? {
@@ -175,6 +207,7 @@ class HistoryRepository @Inject constructor(
 	}
 
 	suspend fun delete(manga: Manga) = db.withTransaction {
+		HistoryWriteLog.deleted(manga.title, manga.id, "delete(manga)")
 		db.getHistoryDao().delete(manga.id)
 		mangaRepository.gcChaptersCache()
 	}
@@ -192,6 +225,7 @@ class HistoryRepository @Inject constructor(
 	suspend fun delete(ids: Collection<Long>): ReversibleHandle {
 		db.withTransaction {
 			for (id in ids) {
+				HistoryWriteLog.deleted(null, id, "delete(ids), ${ids.size} total")
 				db.getHistoryDao().delete(id)
 			}
 			mangaRepository.gcChaptersCache()
@@ -215,8 +249,17 @@ class HistoryRepository @Inject constructor(
 		return db.getHistoryDao().findPopularTags(limit).toMangaTagsList()
 	}
 
+	suspend fun findPopularTagTitles(limit: Int): List<String> {
+		return db.getHistoryDao().findPopularTagTitles(limit)
+	}
+
 	suspend fun getPopularSources(limit: Int): List<MangaSource> {
 		return db.getHistoryDao().findPopularSources(limit).toMangaSources()
+	}
+
+	suspend fun findStates(): Set<MangaState> {
+		return db.getHistoryDao().findAllStates()
+			.mapNotNullTo(EnumSet.noneOf(MangaState::class.java)) { MangaState(it) }
 	}
 
 	fun shouldSkip(manga: Manga): Boolean = settings.isIncognitoModeEnabled(manga.isNsfw())
@@ -236,8 +279,25 @@ class HistoryRepository @Inject constructor(
 	}
 
 	private suspend fun HistoryEntity.recoverIfNeeded(manga: Manga): HistoryEntity {
-		val chapters = manga.findRecoveryChapters(this)
-		if (manga.isLocal || chapters.isNullOrEmpty() || chapters.findById(chapterId) != null) {
+		val allChapters = manga.chapters
+		// The history chapter can be in any branch: only a chapter gone from the whole list needs recovering.
+		// Looking for it in the recovery branch alone rewrote the history of every reader of another branch
+		// (for sources with branches of equal size, every branch but the first one) to that branch.
+		if (manga.isLocal || allChapters.isNullOrEmpty() || allChapters.findById(chapterId) != null) {
+			return this
+		}
+		// The source gave the chapter a new id: the stored list still says which chapter it was
+		val previous = mangaRepository.findCachedChapter(manga.id, chapterId)
+		val same = previous?.let(allChapters::findSameChapter)
+		if (same != null) {
+			val newEntity = copy(chapterId = same.id)
+			db.getHistoryDao().update(newEntity)
+			return newEntity
+		}
+		// Otherwise guess the position from the percentage, in the branch the chapter was read in if it still exists
+		val chapters = previous?.let { manga.getChapters(it.branch) }?.takeUnless { it.isEmpty() }
+			?: manga.findRecoveryChapters(this)
+		if (chapters.isNullOrEmpty()) {
 			return this
 		}
 		val newChapterIndex = estimateRecoveredChapterIndex(chapters.size) ?: return this

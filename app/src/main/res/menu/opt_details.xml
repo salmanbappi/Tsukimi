@@ -32,6 +32,20 @@
 		app:showAsAction="never" />
 
 	<item
+		android:id="@+id/action_export_epub"
+		android:orderInCategory="41"
+		android:title="@string/export_epub"
+		android:visible="false"
+		app:showAsAction="never" />
+
+	<item
+		android:id="@+id/action_text_copy"
+		android:orderInCategory="41"
+		android:title="@string/text_copy_make"
+		android:visible="false"
+		app:showAsAction="never" />
+
+	<item
 		android:id="@+id/action_scrobbling"
 		android:orderInCategory="50"
 		android:title="@string/tracking"
@@ -56,6 +70,12 @@
 		app:showAsAction="never" />
 
 	<item
+		android:id="@id/action_replace_source"
+		android:orderInCategory="51"
+		android:title="@string/replace_source"
+		app:showAsAction="never" />
+
+	<item
 		android:id="@+id/action_online"
 		android:orderInCategory="50"
 		android:title="@string/online_variant"
@@ -65,6 +85,13 @@
 		android:id="@+id/action_browser"
 		android:orderInCategory="50"
 		android:title="@string/open_in_browser"
+		app:showAsAction="never" />
+
+	<item
+		android:id="@+id/action_not_interested"
+		android:orderInCategory="52"
+		android:title="@string/not_interested"
+		android:visible="false"
 		app:showAsAction="never" />
 
 	<item

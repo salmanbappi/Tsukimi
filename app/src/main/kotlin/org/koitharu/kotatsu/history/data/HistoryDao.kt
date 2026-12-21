@@ -1,5 +1,6 @@
 package org.koitharu.kotatsu.history.data
 
+import android.content.Context
 import android.database.DatabaseUtils.sqlEscapeString
 import androidx.room.Dao
 import androidx.room.Insert
@@ -7,12 +8,15 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.RawQuery
 import androidx.room.Transaction
+import androidx.sqlite.db.SimpleSQLiteQuery
 import androidx.sqlite.db.SupportSQLiteQuery
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.isActive
 import org.koitharu.kotatsu.core.db.MangaQueryBuilder
+import org.koitharu.kotatsu.core.db.contentTypeCondition
+import org.koitharu.kotatsu.core.db.librarySearchCondition
 import org.koitharu.kotatsu.core.db.TABLE_HISTORY
 import org.koitharu.kotatsu.core.db.entity.MangaWithTags
 import org.koitharu.kotatsu.core.db.entity.TagEntity
@@ -27,9 +31,58 @@ abstract class HistoryDao : MangaQueryBuilder.ConditionCallback {
 	@Query("SELECT * FROM history WHERE deleted_at = 0 ORDER BY updated_at DESC LIMIT :limit OFFSET :offset")
 	abstract suspend fun findAll(offset: Int, limit: Int): List<HistoryWithManga>
 
+	/** Changes whenever anything is read, added or removed. */
+	@Query("SELECT count(*) || ':' || ifnull(max(updated_at), 0) FROM history WHERE deleted_at = 0")
+	abstract suspend fun getLibraryVersion(): String
+
+	/** Most recent first. See [LibraryRow]. */
+	@Query(
+		"""SELECT m.manga_id AS id, m.title AS title, m.alt_title AS altTitles, m.source AS source, m.url AS url,
+		h.percent AS percent, h.updated_at AS updatedAt, h.chapters AS chapters,
+		(SELECT group_concat(t.title, '|') FROM manga_tags mt JOIN tags t ON t.tag_id = mt.tag_id WHERE mt.manga_id = m.manga_id) AS tags
+		FROM history h JOIN manga m ON m.manga_id = h.manga_id WHERE h.deleted_at = 0 ORDER BY h.updated_at DESC""",
+	)
+	abstract suspend fun findLibraryRows(): List<LibraryRow>
+
 	@Transaction
 	@Query("SELECT manga.* FROM history LEFT JOIN manga ON manga.manga_id = history.manga_id WHERE history.deleted_at = 0 AND (manga.title LIKE :query OR manga.alt_title LIKE :query) LIMIT :limit")
 	abstract suspend fun searchByTitle(query: String, limit: Int): List<MangaWithTags>
+
+	/**
+	 * Free-text match over everything that identifies an entry on the History screen: title, author,
+	 * genre/tag, status, content type, source, and favourites list.
+	 */
+	suspend fun filter(query: String, limit: Int, context: Context? = null): List<MangaWithTags> {
+		val condition = librarySearchCondition(TABLE_HISTORY, query, context)
+		val sql = "SELECT manga.* FROM history LEFT JOIN manga ON manga.manga_id = history.manga_id " +
+			"WHERE history.deleted_at = 0 AND $condition " +
+			"GROUP BY history.manga_id ORDER BY history.updated_at DESC LIMIT $limit"
+		return filterRaw(SimpleSQLiteQuery(sql))
+	}
+
+	@Transaction
+	@RawQuery
+	protected abstract suspend fun filterRaw(query: SupportSQLiteQuery): List<MangaWithTags>
+
+	@Query(
+		"""SELECT DISTINCT tags.title FROM tags
+		JOIN manga_tags ON tags.tag_id = manga_tags.tag_id
+		JOIN history ON history.manga_id = manga_tags.manga_id
+		WHERE history.deleted_at = 0 AND TRIM(tags.title) != '' AND tags.title LIKE :pattern
+		GROUP BY tags.title COLLATE NOCASE
+		ORDER BY COUNT(DISTINCT manga_tags.manga_id) DESC
+		LIMIT :limit""",
+	)
+	abstract suspend fun findMatchingTagTitles(pattern: String, limit: Int): List<String>
+
+	@Query(
+		"""SELECT DISTINCT manga.author FROM history
+		JOIN manga ON manga.manga_id = history.manga_id
+		WHERE history.deleted_at = 0 AND manga.author IS NOT NULL AND TRIM(manga.author) != '' AND manga.author LIKE :pattern
+		ORDER BY manga.author COLLATE NOCASE
+		LIMIT :limit""",
+	)
+	abstract suspend fun findMatchingAuthors(pattern: String, limit: Int): List<String>
 
 	@Transaction
 	@Query("SELECT manga.* FROM history LEFT JOIN manga ON manga.manga_id = history.manga_id WHERE history.deleted_at = 0 AND (manga.author LIKE :query) LIMIT :limit")
@@ -50,11 +103,14 @@ abstract class HistoryDao : MangaQueryBuilder.ConditionCallback {
 	fun observeAll(
 		order: ListSortOrder,
 		filterOptions: Set<ListFilterOption>,
-		limit: Int
+		limit: Int,
+		searchQuery: String = "",
+		context: Context? = null,
 	): Flow<List<HistoryWithManga>> = observeAllImpl(
 		MangaQueryBuilder(TABLE_HISTORY, this)
 			.join("LEFT JOIN manga ON history.manga_id = manga.manga_id")
 			.where("history.deleted_at = 0")
+			.let { if (searchQuery.isEmpty()) it else it.where(librarySearchCondition(TABLE_HISTORY, searchQuery, context)) }
 			.filters(filterOptions)
 			.orderBy(
 				orderBy = when (order) {
@@ -90,8 +146,28 @@ abstract class HistoryDao : MangaQueryBuilder.ConditionCallback {
 	)
 	abstract suspend fun findPopularTags(limit: Int): List<TagEntity>
 
+	@Query(
+		"""SELECT tags.title FROM tags
+		LEFT JOIN manga_tags ON tags.tag_id = manga_tags.tag_id
+		INNER JOIN history ON history.manga_id = manga_tags.manga_id
+		WHERE history.deleted_at = 0 AND TRIM(tags.title) != ''
+		GROUP BY tags.title COLLATE NOCASE
+		ORDER BY COUNT(DISTINCT manga_tags.manga_id) DESC
+		LIMIT :limit""",
+	)
+	abstract suspend fun findPopularTagTitles(limit: Int): List<String>
+
 	@Query("SELECT manga.source AS count FROM history LEFT JOIN manga ON manga.manga_id = history.manga_id GROUP BY manga.source ORDER BY COUNT(manga.source) DESC LIMIT :limit")
 	abstract suspend fun findPopularSources(limit: Int): List<String>
+
+	@Query("SELECT DISTINCT manga.source FROM history LEFT JOIN manga ON manga.manga_id = history.manga_id WHERE history.deleted_at = 0 AND manga.source IS NOT NULL")
+	abstract suspend fun findAllSources(): List<String>
+
+	@Query("SELECT DISTINCT manga.state FROM history LEFT JOIN manga ON manga.manga_id = history.manga_id WHERE history.deleted_at = 0 AND manga.state IS NOT NULL")
+	abstract suspend fun findAllStates(): List<String>
+
+	@Query("SELECT EXISTS(SELECT 1 FROM history LEFT JOIN manga ON manga.manga_id = history.manga_id WHERE history.deleted_at = 0 AND manga.source = 'LOCAL' AND (lower(manga.url) LIKE '%.epub' OR lower(manga.url) LIKE '%.epub#%' OR lower(manga.url) LIKE '%.epub?%' OR lower(manga.url) LIKE '%.pdf' OR lower(manga.url) LIKE '%.pdf#%' OR lower(manga.url) LIKE '%.pdf?%' OR lower(manga.url) LIKE '%.fb2' OR lower(manga.url) LIKE '%.fb2#%' OR lower(manga.url) LIKE '%.fb2?%'))")
+	abstract suspend fun hasLocalBooks(): Boolean
 
 	@Query("SELECT * FROM history WHERE manga_id = :id AND deleted_at = 0")
 	abstract suspend fun find(id: Long): HistoryEntity?
@@ -180,6 +256,10 @@ abstract class HistoryDao : MangaQueryBuilder.ConditionCallback {
 	@Query("UPDATE history SET deleted_at = :deletedAt WHERE manga_id = :mangaId")
 	protected abstract suspend fun setDeletedAt(mangaId: Long, deletedAt: Long)
 
+	/** For a chapter whose id changed while it stayed the same chapter: see ChapterIdRemap. */
+	@Query("UPDATE history SET chapter_id = :newId WHERE manga_id = :mangaId AND chapter_id = :oldId")
+	abstract suspend fun replaceChapterId(mangaId: Long, oldId: Long, newId: Long): Int
+
 	@Query("UPDATE history SET deleted_at = :deletedAt WHERE created_at >= :minDate AND deleted_at = 0")
 	protected abstract suspend fun setDeletedAtAfter(minDate: Long, deletedAt: Long)
 
@@ -197,8 +277,11 @@ abstract class HistoryDao : MangaQueryBuilder.ConditionCallback {
 		ListFilterOption.Macro.FAVORITE -> "EXISTS(SELECT * FROM favourites WHERE history.manga_id = favourites.manga_id)"
 		ListFilterOption.Macro.NSFW -> "manga.nsfw = 1"
 		is ListFilterOption.Tag -> "EXISTS(SELECT * FROM manga_tags WHERE history.manga_id = manga_tags.manga_id AND tag_id = ${option.tagId})"
+		is ListFilterOption.TagTitle -> "EXISTS(SELECT * FROM manga_tags LEFT JOIN tags ON tags.tag_id = manga_tags.tag_id WHERE history.manga_id = manga_tags.manga_id AND tags.title = ${sqlEscapeString(option.titleText)} COLLATE NOCASE)"
 		ListFilterOption.Downloaded -> "EXISTS(SELECT * FROM local_index WHERE local_index.manga_id = history.manga_id)"
 		is ListFilterOption.Source -> "manga.source = ${sqlEscapeString(option.mangaSource.name)}"
+		is ListFilterOption.ContentType -> contentTypeCondition(option.contentType)
+		is ListFilterOption.State -> "manga.state = ${sqlEscapeString(option.state.name)}"
 		else -> null
 	}
 }

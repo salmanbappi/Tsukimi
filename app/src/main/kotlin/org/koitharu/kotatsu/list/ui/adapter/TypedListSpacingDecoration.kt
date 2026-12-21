@@ -38,6 +38,7 @@ class TypedListSpacingDecoration(
 			ListItemType.HEADER,
 			ListItemType.FEED,
 			ListItemType.EXPLORE_SOURCE_LIST,
+			ListItemType.SOURCE_REPLACEMENT,
 			ListItemType.MANGA_SCROBBLING,
 			ListItemType.MANGA_LIST,
 				-> outRect.set(0)
@@ -50,7 +51,9 @@ class TypedListSpacingDecoration(
 			ListItemType.PAGE_THUMB -> outRect.set(spacingNormal)
 			ListItemType.MANGA_GRID -> outRect.set(0)
 
-			ListItemType.EXPLORE_BUTTONS -> outRect.set(spacingNormal)
+			ListItemType.EXPLORE_BUTTONS,
+			ListItemType.EXPLORE_WRAP,
+				-> outRect.set(spacingNormal)
 
 			ListItemType.FOOTER_LOADING,
 			ListItemType.FOOTER_ERROR,
@@ -65,6 +68,8 @@ class TypedListSpacingDecoration(
 			ListItemType.NAV_ITEM,
 			ListItemType.CHAPTER_LIST,
 			ListItemType.INFO,
+			ListItemType.DISCOVER_RANKED,
+			ListItemType.DISCOVER_ROW,
 			null,
 				-> outRect.set(0)
 

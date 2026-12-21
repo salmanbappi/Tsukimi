@@ -14,6 +14,7 @@ import org.koitharu.kotatsu.parsers.util.ifNullOrEmpty
 import org.koitharu.kotatsu.parsers.util.nullIfEmpty
 import org.koitharu.kotatsu.settings.utils.validation.DomainValidator
 import java.io.File
+import java.net.IDN
 
 class SourceSettings(context: Context, source: MangaSource) : MangaSourceConfig {
 
@@ -21,6 +22,9 @@ class SourceSettings(context: Context, source: MangaSource) : MangaSourceConfig 
         source.name.replace(File.separatorChar, '$'),
         Context.MODE_PRIVATE,
     )
+
+	@Volatile
+	private var cachedDomain: Pair<String, String?>? = null
 
 	var defaultSortOrder: SortOrder?
 		get() = prefs.getEnumValue(KEY_SORT_ORDER, SortOrder::class.java)
@@ -56,10 +60,25 @@ class SourceSettings(context: Context, source: MangaSource) : MangaSourceConfig 
 				.ifNullOrEmpty { key.defaultValue }
 				.sanitizeHeaderValue()
 
-			is ConfigKey.Domain -> prefs.getString(key.key, key.defaultValue)
-				?.trim()
-				?.takeIf { DomainValidator.isValidDomain(it) }
-				?: key.defaultValue
+			// In the form that goes over the wire: parsers put it into headers as it is, and a header can not
+			// hold other letters
+			is ConfigKey.Domain -> {
+				val raw = prefs.getString(key.key, key.defaultValue)?.trim()
+				if (raw.isNullOrEmpty()) {
+					key.defaultValue
+				} else {
+					val cached = cachedDomain
+					val resolved = if (cached != null && cached.first == raw) {
+						cached.second
+					} else {
+						raw.takeIf { DomainValidator.isValidDomain(it) }
+							?.let { runCatching { IDN.toASCII(it) }.getOrNull() }
+							?.nullIfEmpty()
+							.also { cachedDomain = raw to it }
+					}
+					resolved ?: key.defaultValue
+				}
+			}
 
 			is ConfigKey.ShowSuspiciousContent -> prefs.getBoolean(key.key, key.defaultValue)
 			is ConfigKey.SplitByTranslations -> prefs.getBoolean(key.key, key.defaultValue)

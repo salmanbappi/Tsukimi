@@ -25,6 +25,7 @@ import dagger.hilt.android.EntryPointAccessors
 import org.koitharu.kotatsu.BuildConfig
 import org.koitharu.kotatsu.R
 import org.koitharu.kotatsu.alternatives.ui.AlternativesActivity
+import org.koitharu.kotatsu.alternatives.ui.SourceReplacementActivity
 import org.koitharu.kotatsu.backups.ui.backup.BackupDialogFragment
 import org.koitharu.kotatsu.backups.ui.restore.RestoreDialogFragment
 import org.koitharu.kotatsu.bookmarks.ui.AllBookmarksActivity
@@ -90,12 +91,19 @@ import org.koitharu.kotatsu.parsers.util.mapToArray
 import org.koitharu.kotatsu.reader.ui.colorfilter.ColorFilterConfigActivity
 import org.koitharu.kotatsu.reader.ui.config.ReaderConfigSheet
 import org.koitharu.kotatsu.scrobbling.common.domain.model.ScrobblerService
+import org.koitharu.kotatsu.scrobbling.common.ui.backfill.TrackerBackfillActivity
 import org.koitharu.kotatsu.scrobbling.common.ui.config.ScrobblerConfigActivity
+import org.koitharu.kotatsu.scrobbling.common.ui.unified.UnifiedScrobblingActivity
+import org.koitharu.kotatsu.scrobbling.common.ui.importer.TrackerImportActivity
 import org.koitharu.kotatsu.scrobbling.common.ui.selector.ScrobblingSelectorSheet
+import org.koitharu.kotatsu.search.domain.SearchContentFilter
 import org.koitharu.kotatsu.search.domain.SearchKind
+import org.koitharu.kotatsu.settings.sources.catalog.SourcesCatalogSection
+import org.koitharu.kotatsu.sourcescore.ui.history.MyCommentsActivity
 import org.koitharu.kotatsu.search.ui.MangaListActivity
 import org.koitharu.kotatsu.search.ui.multi.SearchActivity
 import org.koitharu.kotatsu.settings.SettingsActivity
+import org.koitharu.kotatsu.opds.ui.OpdsCataloguesActivity
 import org.koitharu.kotatsu.settings.about.AppUpdateActivity
 import org.koitharu.kotatsu.settings.override.OverrideConfigActivity
 import org.koitharu.kotatsu.settings.reader.ReaderTapGridConfigActivity
@@ -104,7 +112,9 @@ import org.koitharu.kotatsu.settings.sources.catalog.SourcesCatalogActivity
 import org.koitharu.kotatsu.settings.storage.MangaDirectorySelectDialog
 import org.koitharu.kotatsu.settings.storage.directories.MangaDirectoriesActivity
 import org.koitharu.kotatsu.settings.tracker.categories.TrackerCategoriesConfigSheet
+import org.koitharu.kotatsu.settings.userdata.storage.ManageDownloadsActivity
 import org.koitharu.kotatsu.stats.ui.StatsActivity
+import org.koitharu.kotatsu.wrap.ui.WrapActivity
 import org.koitharu.kotatsu.stats.ui.sheet.MangaStatsSheet
 import org.koitharu.kotatsu.suggestions.ui.SuggestionsActivity
 import org.koitharu.kotatsu.tracker.ui.updates.UpdatesActivity
@@ -132,11 +142,16 @@ class AppRouter private constructor(
 
     fun openList(tag: MangaTag) = openList(tag.source, MangaListFilter(tags = setOf(tag)), null)
 
-    fun openSearch(query: String, kind: SearchKind = SearchKind.SIMPLE) {
+    fun openSearch(
+        query: String,
+        kind: SearchKind = SearchKind.SIMPLE,
+        contentFilter: SearchContentFilter = SearchContentFilter.ALL,
+    ) {
         startActivity(
             Intent(contextOrNull() ?: return, SearchActivity::class.java)
                 .putExtra(KEY_QUERY, query)
-                .putExtra(KEY_KIND, kind),
+                .putExtra(KEY_KIND, kind)
+                .putExtra(KEY_CONTENT_FILTER, contentFilter.name),
         )
     }
 
@@ -176,9 +191,22 @@ class AppRouter private constructor(
     }
 
     fun openAlternatives(manga: Manga) {
+		startActivity(
+			Intent(contextOrNull() ?: return, AlternativesActivity::class.java)
+				.putExtra(KEY_MANGA, ParcelableManga(manga, withDescription = false)),
+		)
+	}
+
+	fun openSourceReplacement(manga: Collection<Manga>) {
+		if (manga.isEmpty()) {
+			return
+		}
         startActivity(
-            Intent(contextOrNull() ?: return, AlternativesActivity::class.java)
-                .putExtra(KEY_MANGA, ParcelableManga(manga)),
+			Intent(contextOrNull() ?: return, SourceReplacementActivity::class.java)
+				.putParcelableArrayListExtra(
+					KEY_MANGA_LIST,
+					manga.mapTo(ArrayList(manga.size)) { ParcelableManga(it, withDescription = false) },
+				),
         )
     }
 
@@ -207,11 +235,20 @@ class AppRouter private constructor(
         startActivity(suggestionsIntent(contextOrNull() ?: return))
     }
 
-    fun openSourcesCatalog() = startActivity(SourcesCatalogActivity::class.java)
+    fun openSourcesCatalog(section: SourcesCatalogSection = SourcesCatalogSection.ALL) {
+        startActivity(
+            Intent(contextOrNull() ?: return, SourcesCatalogActivity::class.java)
+                .putExtra(KEY_SECTION, section.name),
+        )
+    }
 
     fun openDownloads() = startActivity(DownloadsActivity::class.java)
 
+    fun openMyComments() = startActivity(MyCommentsActivity::class.java)
+
     fun openDirectoriesSettings() = startActivity(MangaDirectoriesActivity::class.java)
+
+    fun openOpdsCatalogues() = startActivity(OpdsCataloguesActivity::class.java)
 
     fun openBrowser(url: String, source: MangaSource?, title: String?) {
         startActivity(browserIntent(contextOrNull() ?: return, url, source, title))
@@ -269,6 +306,12 @@ class AppRouter private constructor(
         startActivity(readerSettingsIntent(contextOrNull() ?: return))
     }
 
+    fun openHiddenImages() {
+        startActivity(
+            Intent(contextOrNull() ?: return, SettingsActivity::class.java).setAction(ACTION_HIDDEN_IMAGES),
+        )
+    }
+
     fun openProxySettings() {
         startActivity(proxySettingsIntent(contextOrNull() ?: return))
     }
@@ -293,6 +336,10 @@ class AppRouter private constructor(
         startActivity(discordSettingsIntent(contextOrNull() ?: return))
     }
 
+    fun openAccountsSettings() {
+        startActivity(accountsSettingsIntent(contextOrNull() ?: return))
+    }
+
     fun openReaderTapGridSettings() = startActivity(ReaderTapGridConfigActivity::class.java)
 
     fun openScrobblerSettings(scrobbler: ScrobblerService) {
@@ -300,6 +347,24 @@ class AppRouter private constructor(
             Intent(contextOrNull() ?: return, ScrobblerConfigActivity::class.java)
                 .putExtra(KEY_ID, scrobbler.id),
         )
+    }
+
+    fun openUnifiedScrobblerList() {
+        startActivity(
+            Intent(contextOrNull() ?: return, UnifiedScrobblingActivity::class.java),
+        )
+    }
+
+    fun openTrackerBackfill(scrobbler: ScrobblerService? = null) {
+        startActivity(TrackerBackfillActivity.newIntent(contextOrNull() ?: return, scrobbler))
+    }
+
+    fun openTrackerImport(scrobbler: ScrobblerService? = null) {
+        startActivity(TrackerImportActivity.newIntent(contextOrNull() ?: return, scrobbler))
+    }
+
+    fun openManageDownloads() {
+        startActivity(ManageDownloadsActivity.newIntent(contextOrNull() ?: return))
     }
 
     fun openSourceAuth(source: MangaSource) {
@@ -313,6 +378,11 @@ class AppRouter private constructor(
     }
 
     fun openStatistic() = startActivity(StatsActivity::class.java)
+
+    /** The Wrap announcement sheet over the current screen; it opens the story. */
+    fun showWrapAnnouncement(skipAnnouncement: Boolean = false) {
+        startActivity(WrapActivity.newIntent(contextOrNull() ?: return, skipAnnouncement = skipAnnouncement))
+    }
 
     @CheckResult
     fun openExternalBrowser(url: String, chooserTitle: CharSequence? = null): Boolean {
@@ -767,6 +837,10 @@ class AppRouter private constructor(
             Intent(context, SettingsActivity::class.java)
                 .setAction(ACTION_MANAGE_DISCORD)
 
+        fun accountsSettingsIntent(context: Context) =
+            Intent(context, SettingsActivity::class.java)
+                .setAction(ACTION_MANAGE_ACCOUNTS)
+
         fun proxySettingsIntent(context: Context) =
             Intent(context, SettingsActivity::class.java)
                 .setAction(ACTION_PROXY)
@@ -818,6 +892,7 @@ class AppRouter private constructor(
             .appendQueryParameter("id", mangaId.toString())
             .build()
 
+        const val KEY_CONTENT_FILTER = "content_filter"
         const val KEY_DATA = "data"
         const val KEY_ENTRIES = "entries"
         const val KEY_ERROR = "error"
@@ -835,6 +910,7 @@ class AppRouter private constructor(
         const val KEY_PREVIEW = "preview"
         const val KEY_QUERY = "query"
         const val KEY_READER_MODE = "reader_mode"
+        const val KEY_SECTION = "section"
         const val KEY_SORT_ORDER = "sort_order"
         const val KEY_SOURCE = "source"
         const val KEY_TAB = "tab"
@@ -848,9 +924,11 @@ class AppRouter private constructor(
         const val ACTION_MANGA_EXPLORE = "${BuildConfig.APPLICATION_ID}.action.EXPLORE_MANGA"
         const val ACTION_PROXY = "${BuildConfig.APPLICATION_ID}.action.MANAGE_PROXY"
         const val ACTION_READER = "${BuildConfig.APPLICATION_ID}.action.MANAGE_READER_SETTINGS"
+        const val ACTION_HIDDEN_IMAGES = "${BuildConfig.APPLICATION_ID}.action.MANAGE_HIDDEN_IMAGES"
         const val ACTION_SOURCE = "${BuildConfig.APPLICATION_ID}.action.MANAGE_SOURCE_SETTINGS"
         const val ACTION_SOURCES = "${BuildConfig.APPLICATION_ID}.action.MANAGE_SOURCES"
         const val ACTION_MANAGE_DISCORD = "${BuildConfig.APPLICATION_ID}.action.MANAGE_DISCORD"
+        const val ACTION_MANAGE_ACCOUNTS = "${BuildConfig.APPLICATION_ID}.action.MANAGE_ACCOUNTS"
         const val ACTION_SUGGESTIONS = "${BuildConfig.APPLICATION_ID}.action.MANAGE_SUGGESTIONS"
         const val ACTION_TRACKER = "${BuildConfig.APPLICATION_ID}.action.MANAGE_TRACKER"
         const val ACTION_PERIODIC_BACKUP = "${BuildConfig.APPLICATION_ID}.action.MANAGE_PERIODIC_BACKUP"

@@ -4,6 +4,8 @@ import android.app.assist.AssistContent
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.res.Configuration
+import android.graphics.Color
+import android.net.Uri
 import android.os.Bundle
 import android.view.Gravity
 import android.view.KeyEvent
@@ -12,6 +14,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
 import androidx.annotation.MainThread
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.graphics.Insets
@@ -22,6 +25,8 @@ import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.withResumed
 import androidx.transition.Fade
 import androidx.transition.Slide
 import androidx.transition.TransitionManager
@@ -31,19 +36,23 @@ import androidx.window.layout.WindowInfoTracker
 import com.google.android.material.snackbar.Snackbar
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
-import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.koitharu.kotatsu.R
+import org.koitharu.kotatsu.sourcescore.ui.CommunityRatingDelegate
+import org.koitharu.kotatsu.sourcescore.ui.CommunityCommentsSheet
 import org.koitharu.kotatsu.core.exceptions.resolve.DialogErrorObserver
 import org.koitharu.kotatsu.core.exceptions.resolve.SnackbarErrorObserver
 import org.koitharu.kotatsu.core.nav.AppRouter
+import org.koitharu.kotatsu.core.nav.MangaIntent
+import org.koitharu.kotatsu.core.nav.ReaderIntent
 import org.koitharu.kotatsu.core.nav.router
 import org.koitharu.kotatsu.core.prefs.AppSettings
 import org.koitharu.kotatsu.core.prefs.ReaderMode
@@ -66,7 +75,14 @@ import org.koitharu.kotatsu.details.ui.pager.pages.PagesSavedObserver
 import org.koitharu.kotatsu.parsers.model.MangaChapter
 import org.koitharu.kotatsu.reader.data.TapGridSettings
 import org.koitharu.kotatsu.reader.domain.TapGridArea
+import org.koitharu.kotatsu.reader.domain.erase.ImageHider
+import org.koitharu.kotatsu.reader.domain.indexOfPosition
+import org.koitharu.kotatsu.reader.text.TextReaderActivity
+import org.koitharu.kotatsu.reader.text.isTextBook
+import org.koitharu.kotatsu.reader.domain.pace.PaceStore
 import org.koitharu.kotatsu.reader.ui.config.ReaderConfigSheet
+import org.koitharu.kotatsu.reader.ui.erase.EraseController
+import org.koitharu.kotatsu.reader.ui.erase.ErasePageTarget
 import org.koitharu.kotatsu.reader.ui.pager.ReaderPage
 import org.koitharu.kotatsu.reader.ui.pager.ReaderUiState
 import org.koitharu.kotatsu.reader.ui.tapgrid.TapGridDispatcher
@@ -84,7 +100,14 @@ class ReaderActivity :
     IdlingDetector.Callback,
     ZoomControl.ZoomControlListener,
     View.OnClickListener,
-    ScrollTimerControlView.OnVisibilityChangeListener {
+    ScrollTimerControlView.OnVisibilityChangeListener,
+    ReadingPaceHost {
+
+    @Inject
+    lateinit var communityRating: CommunityRatingDelegate
+
+    @Inject
+    lateinit var imageHider: ImageHider
 
     @Inject
     lateinit var settings: AppSettings
@@ -109,8 +132,12 @@ class ReaderActivity :
         get() = readerManager.currentMode
 
     private lateinit var scrollTimer: ScrollTimer
+    internal var refreshRateController: ReaderRefreshRateController? = null
+        private set
+    override val paceTracker: ReadingPaceTracker by lazy { ReadingPaceTracker(PaceStore(settings), ::isReaderResumed) }
     private lateinit var pageSaveHelper: PageSaveHelper
     private lateinit var touchHelper: TapGridDispatcher
+    private lateinit var eraseController: EraseController
     private lateinit var controlDelegate: ReaderControlDelegate
     private var gestureInsets: Insets = Insets.NONE
     private lateinit var readerManager: ReaderManager
@@ -122,16 +149,37 @@ class ReaderActivity :
     // Tracks whether the foldable device is in an unfolded state (half-opened or flat)
     private var isFoldUnfolded: Boolean = false
 
+    /** Set once a book has been passed to the text reader: this screen is then on its way out and does nothing. */
+    private var isHandedOver = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // When the intent carries the manga, books are recognised before anything is built or shown
+        if (MangaIntent(intent).manga?.isTextBook() == true) {
+            openTextReader()
+            return
+        }
         setContentView(ActivityReaderBinding.inflate(layoutInflater))
         readerManager = ReaderManager(supportFragmentManager, viewBinding.container, settings)
         einkFlashView = createEInkFlashView()
         setDisplayHomeAsUp(isEnabled = true, showUpAsClose = false)
         touchHelper = TapGridDispatcher(viewBinding.root, this)
-        scrollTimer = scrollTimerFactory.create(resources, this, this)
+        // The width is read each time it is asked for, so that turning the phone is followed
+        scrollTimer = scrollTimerFactory.create(resources, this, this, paceTracker) { viewBinding.container.width }
+        refreshRateController = ReaderRefreshRateController(this, viewBinding.root).also { controller ->
+            lifecycle.addObserver(controller)
+            scrollTimer.onAutoscrollRateChanged = controller::onAutoscrollChanged
+            scrollTimer.targetHzProvider = controller::targetAutoscrollHz
+        }
         pageSaveHelper = pageSaveHelperFactory.create(this)
         controlDelegate = ReaderControlDelegate(resources, settings, tapGridSettings, this)
+        eraseController = EraseController(viewBinding.eraseOverlay, imageHider, lifecycleScope, EraseHost())
+        val eraseBackCallback = object : OnBackPressedCallback(false) {
+            override fun handleOnBackPressed() = eraseController.onBackPressed()
+        }
+        onBackPressedDispatcher.addCallback(this, eraseBackCallback)
+        viewBinding.eraseOverlay.onActiveChanged = { eraseBackCallback.isEnabled = it }
+        offerEraseTutorial()
         viewBinding.zoomControl.listener = this
         viewBinding.actionsView.listener = this
         viewBinding.buttonTimer?.setOnClickListener(this)
@@ -141,9 +189,11 @@ class ReaderActivity :
         scrollTimer.isActive.observe(this) {
             updateScrollTimerButton()
             viewBinding.actionsView.setTimerActive(it)
+            paceTracker.setAutoscrolling(it)
         }
         viewBinding.timerControl.onVisibilityChangeListener = this
         viewBinding.timerControl.attach(scrollTimer, this)
+        paceTracker.setUiVisible(viewBinding.appbarTop.isVisible)
         if (resources.getBoolean(R.bool.is_tablet)) {
             viewBinding.timerControl.updateLayoutParams<CoordinatorLayout.LayoutParams> {
                 topMargin = marginEnd + getThemeDimensionPixelOffset(appcompatR.attr.actionBarSize)
@@ -188,6 +238,8 @@ class ReaderActivity :
         viewModel.isInfoBarEnabled.observe(this, ::onReaderBarChanged)
         viewModel.isBookmarkAdded.observe(this, MenuInvalidator(this))
         viewModel.onAskNsfwIncognito.observeEvent(this) { askForIncognitoMode() }
+        // Intents that carry only an id are found out to be books once the manga is loaded
+        viewModel.onOpenTextReader.observeEvent(this) { openTextReader() }
         viewModel.onShowToast.observeEvent(this) { msgId ->
             Snackbar.make(viewBinding.container, msgId, Snackbar.LENGTH_SHORT)
                 .setAnchorView(viewBinding.toolbarDocked)
@@ -199,7 +251,7 @@ class ReaderActivity :
         viewModel.isZoomControlsEnabled.observe(this) {
             viewBinding.zoomControl.isVisible = it
         }
-        addMenuProvider(ReaderMenuProvider(viewModel))
+        addMenuProvider(ReaderMenuProvider(viewModel) { router.openHiddenImages() })
 
         observeWindowLayout()
 
@@ -214,20 +266,54 @@ class ReaderActivity :
 
     override fun onUserInteraction() {
         super.onUserInteraction()
+        if (isHandedOver) {
+            return
+        }
         if (!viewBinding.timerControl.isVisible) {
             scrollTimer.onUserInteraction()
         }
         idlingDetector.onUserInteraction()
     }
 
+    override fun onResume() {
+        super.onResume()
+        if (isHandedOver) {
+            return
+        }
+        paceTracker.refresh()
+    }
+
     override fun onPause() {
         super.onPause()
+        if (isHandedOver) {
+            return
+        }
+        paceTracker.refresh()
+        paceTracker.persist()
         viewModel.onPause()
     }
 
     override fun onStop() {
         super.onStop()
-        viewModel.onStop()
+        if (!isHandedOver) {
+            viewModel.onStop()
+        }
+    }
+
+    private fun openTextReader() {
+        if (isHandedOver) {
+            return
+        }
+        isHandedOver = true
+        // Same extras (manga, state, branch, incognito); the new screen joins this task, which is about to be left
+        val handOver = Intent(intent)
+            .setClass(this, TextReaderActivity::class.java)
+            .setAction(ReaderIntent.ACTION_MANGA_READ)
+            .addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
+        // Intent.removeFlags(int) was added in API 26; mask directly for API 24-25 compatibility.
+        handOver.flags = handOver.flags and Intent.FLAG_ACTIVITY_NEW_DOCUMENT.inv()
+        startActivity(handOver)
+        finish()
     }
 
     override fun onProvideAssistContent(outContent: AssistContent) {
@@ -239,10 +325,10 @@ class ReaderActivity :
 
     override fun onIdle() {
         viewModel.saveCurrentState(readerManager.currentReader?.getCurrentState())
-        viewModel.onIdle()
     }
 
     override fun onVisibilityChanged(v: View, visibility: Int) {
+        paceTracker.setTimerPanelVisible(visibility == View.VISIBLE)
         updateScrollTimerButton()
     }
 
@@ -260,9 +346,39 @@ class ReaderActivity :
         }
     }
 
+    /** Once, the first time a chapter is on screen in webtoon mode. Leaving halfway offers it again next time. */
+    private fun offerEraseTutorial() {
+        if (!settings.isReaderEraseGestureEnabled || !settings.isTipEnabled(AppSettings.TIP_ERASE_TUTORIAL)) {
+            return
+        }
+        lifecycleScope.launch {
+            combine(viewModel.readerMode, viewModel.content) { mode, content ->
+                mode == ReaderMode.WEBTOON && content.pages.isNotEmpty()
+            }.first { it }
+            // The first page needs a moment to be there to practise on
+            delay(ERASE_TUTORIAL_DELAY_MS)
+            withResumed { startEraseTutorial() }
+        }
+    }
+
+    private fun startEraseTutorial() {
+        val tutorial = viewBinding.eraseTutorial
+        tutorial.onFinished = {
+            eraseController.practice = null
+            viewBinding.eraseOverlay.cancel()
+            settings.closeTip(AppSettings.TIP_ERASE_TUTORIAL)
+        }
+        eraseController.practice = tutorial
+        tutorial.start()
+    }
+
     private fun onInitReader(mode: ReaderMode?) {
         if (mode == null) {
             return
+        }
+        if (mode != ReaderMode.WEBTOON && eraseController.practice != null) {
+            eraseController.practice = null
+            viewBinding.eraseTutorial.stop()
         }
         if (readerManager.currentMode != mode) {
             readerManager.replace(mode)
@@ -276,6 +392,7 @@ class ReaderActivity :
 
     private fun onLoadingStateChanged(value: Pair<Boolean, Boolean>) {
         val (isLoading, hasPages) = value
+        paceTracker.setLoading(isLoading)
         val showLoadingLayout = isLoading && !hasPages
         if (viewBinding.layoutLoading.isVisible != showLoadingLayout) {
             val transition = Fade().addTarget(viewBinding.layoutLoading)
@@ -317,6 +434,16 @@ class ReaderActivity :
     }
 
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        if (isHandedOver) {
+            // The finger that opened a book can still be on the screen of this one, which was never built
+            return true
+        }
+        refreshRateController?.onTouchEvent(ev)
+        when (eraseController.onTouchEvent(ev)) {
+            EraseController.TouchResult.NOT_CLAIMED -> Unit
+            EraseController.TouchResult.CONSUMED -> return true
+            EraseController.TouchResult.TO_OVERLAY -> return super.dispatchTouchEvent(ev)
+        }
         touchHelper.dispatchTouchEvent(ev)
         if (!viewBinding.timerControl.hasGlobalPoint(ev.rawX.toInt(), ev.rawY.toInt())) {
             scrollTimer.onTouchEvent(ev)
@@ -325,10 +452,16 @@ class ReaderActivity :
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+        if (isHandedOver) {
+            return super.onKeyDown(keyCode, event)
+        }
         return controlDelegate.onKeyDown(keyCode, event) || super.onKeyDown(keyCode, event)
     }
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent?): Boolean {
+        if (isHandedOver) {
+            return super.onKeyUp(keyCode, event)
+        }
         return controlDelegate.onKeyUp(keyCode, event) || super.onKeyUp(keyCode, event)
     }
 
@@ -340,7 +473,11 @@ class ReaderActivity :
     override fun onPageSelected(page: ReaderPage): Boolean {
         lifecycleScope.launch(Dispatchers.Default) {
             val pages = viewModel.content.value.pages
-            val index = pages.indexOfFirst { it.chapterId == page.chapterId && it.id == page.id }
+            var index = pages.indexOfFirst { it.chapterId == page.chapterId && it.id == page.id }
+            if (index == -1) {
+                // The page slider counts every page of the chapter, including those since hidden
+                index = pages.indexOfPosition(page.chapterId, page.index) ?: -1
+            }
             if (index != -1) {
                 withContext(Dispatchers.Main) {
                     readerManager.currentReader?.switchPageTo(index, true)
@@ -397,6 +534,7 @@ class ReaderActivity :
             viewBinding.toolbarDocked?.isVisible = isUiVisible
             viewBinding.infoBar.isGone = isUiVisible || (!viewModel.isInfoBarEnabled.value)
             viewBinding.infoBar.isTimeVisible = isFullscreen
+            paceTracker.setUiVisible(isUiVisible)
             updateScrollTimerButton()
             systemUiController.setSystemUiVisible(isUiVisible || !isFullscreen)
             viewBinding.root.requestApplyInsets()
@@ -463,6 +601,49 @@ class ReaderActivity :
         viewModel.toggleBookmark()
     }
 
+    /**
+     * The one place the reader touches the community feature, mirroring the details screen: this file
+     * is upstream Kotatsu's and the fork has to keep rebasing onto it.
+     *
+     * Scoped to the chapter rather than the work - the comments worth reading while you are three
+     * pages into chapter 40 are the ones about chapter 40.
+     */
+    override fun onCommentsClick() {
+        if (!communityRating.isAvailable) {
+            Snackbar.make(viewBinding.root, R.string.community_comments_unavailable, Snackbar.LENGTH_SHORT).show()
+            return
+        }
+        val manga = viewModel.getMangaOrNull() ?: return
+        // The chapter *number*, resolved through the same key the details screen would use. The
+        // reading state carries Kotatsu's local chapter id, which is a hash of the source's url and
+        // so is unique to this source and this install - scoping a thread to it would have given
+        // every reader a private thread and called it a community.
+        val localId = viewModel.getCurrentState()?.chapterId
+        val chapter = manga.chapters?.firstOrNull { it.id == localId }
+        val chapterId = chapter?.number?.let { communityRating.chapterKey(it) }
+        val chapterLabel = chapter?.let { ch ->
+            if (ch.number > 0f) {
+                val formatted = org.koitharu.kotatsu.sourcescore.domain.CommunityCommentHistoryRepository.formatChapterNumber(chapterId)
+                formatted?.let { getString(R.string.community_chapter_short, it) }
+            } else {
+                ch.title?.takeIf { it.isNotBlank() }
+            }
+        }
+        lifecycleScope.launch {
+            val workId = communityRating.workId(manga)
+            if (workId == null) {
+                Snackbar.make(viewBinding.root, R.string.community_comments_unavailable, Snackbar.LENGTH_SHORT).show()
+            } else {
+                CommunityCommentsSheet.show(
+                    fm = supportFragmentManager,
+                    workId = workId,
+                    chapterId = chapterId,
+                    chapterLabel = chapterLabel,
+                )
+            }
+        }
+    }
+
     override fun onSavePageClick() {
         viewModel.saveCurrentPage(pageSaveHelper)
     }
@@ -497,6 +678,55 @@ class ReaderActivity :
         onPageSelected(ReaderPage(page, index, chapterId))
     }
 
+    private inner class EraseHost : EraseController.Host {
+
+        override val isEraseGestureEnabled: Boolean
+            get() = settings.isReaderEraseGestureEnabled
+
+        override val mangaTitle: String?
+            get() = viewModel.getMangaOrNull()?.title
+
+        override val pageBackgroundColor: Int
+            get() = if (viewModel.readerSettingsProducer.value.background.isLight(this@ReaderActivity)) {
+                Color.WHITE
+            } else {
+                Color.BLACK
+            }
+
+        override fun canStartEraseAt(rawX: Int, rawY: Int): Boolean = onProcessTouch(rawX, rawY)
+
+        override fun findEraseTarget(rawX: Float, rawY: Float): ErasePageTarget? =
+            readerManager.currentReader?.findPageHolderAt(rawX.toInt(), rawY.toInt())?.createEraseTarget()
+
+        override suspend fun findNeighbourImages(page: ReaderPage): List<Uri> = viewModel.loadNeighbourImages(page)
+
+        override fun cancelTouchFor(event: MotionEvent) {
+            val cancel = MotionEvent.obtain(event)
+            cancel.action = MotionEvent.ACTION_CANCEL
+            touchHelper.dispatchTouchEvent(cancel)
+            scrollTimer.onTouchEvent(cancel)
+            super@ReaderActivity.dispatchTouchEvent(cancel)
+            cancel.recycle()
+        }
+
+        override fun onEraseGestureRecognized() = setUiIsVisible(false)
+
+        override fun onImageErased(ruleIds: List<Long>) {
+            Snackbar.make(viewBinding.container, R.string.erase_done, Snackbar.LENGTH_LONG)
+                .setAnchorView(viewBinding.toolbarDocked)
+                .setAction(R.string.undo) {
+                    lifecycleScope.launch { ruleIds.forEach { imageHider.forget(it) } }
+                }
+                .show()
+        }
+
+        override fun showEraseMessage(message: Int) {
+            Snackbar.make(viewBinding.container, message, Snackbar.LENGTH_SHORT)
+                .setAnchorView(viewBinding.toolbarDocked)
+                .show()
+        }
+    }
+
     private fun onReaderBarChanged(isBarEnabled: Boolean) {
         viewBinding.infoBar.isVisible = isBarEnabled && viewBinding.appbarTop.isGone
     }
@@ -510,6 +740,11 @@ class ReaderActivity :
             viewBinding.actionsView.setSliderValue(0, 1)
             viewBinding.actionsView.isSliderEnabled = false
             return
+        }
+        paceTracker.setIncognito(uiState.incognito)
+        paceTracker.onChapterChanged(uiState.chapter.id)
+        if (readerManager.currentMode != ReaderMode.WEBTOON) {
+            paceTracker.onPageShown(uiState.chapter.id, uiState.currentPage)
         }
         val chapterTitle = uiState.getChapterTitle(resources)
         supportActionBar?.subtitle = when {
@@ -595,20 +830,23 @@ class ReaderActivity :
 
     // Observe foldable window layout to auto-enable double-page if configured
     private fun observeWindowLayout() {
-        WindowInfoTracker.getOrCreate(this)
-            .windowLayoutInfo(this)
-            .onEach { info ->
-                val fold = info.displayFeatures.filterIsInstance<FoldingFeature>().firstOrNull()
-                val unfolded = when (fold?.state) {
-                    FoldingFeature.State.HALF_OPENED, FoldingFeature.State.FLAT -> true
-                    else -> false
-                }
-                if (unfolded != isFoldUnfolded) {
-                    isFoldUnfolded = unfolded
-                    applyDoubleModeAuto()
-                }
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                WindowInfoTracker.getOrCreate(this@ReaderActivity)
+                    .windowLayoutInfo(this@ReaderActivity)
+                    .collect { info ->
+                        val fold = info.displayFeatures.filterIsInstance<FoldingFeature>().firstOrNull()
+                        val unfolded = when (fold?.state) {
+                            FoldingFeature.State.HALF_OPENED, FoldingFeature.State.FLAT -> true
+                            else -> false
+                        }
+                        if (unfolded != isFoldUnfolded) {
+                            isFoldUnfolded = unfolded
+                            applyDoubleModeAuto()
+                        }
+                    }
             }
-            .launchIn(lifecycleScope)
+        }
     }
 
     private fun askForIncognitoMode() {
@@ -638,5 +876,7 @@ class ReaderActivity :
     companion object {
 
         private const val TOAST_DURATION = 2000L
+
+        private const val ERASE_TUTORIAL_DELAY_MS = 1_200L
     }
 }

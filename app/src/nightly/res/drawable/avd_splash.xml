@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:aapt="http://schemas.android.com/aapt">
+	<aapt:attr name="android:drawable">
+		<vector
+			android:name="tsukimi_splash_preview"
+			android:width="320dp"
+			android:height="320dp"
+			android:viewportWidth="320"
+			android:viewportHeight="320">
+			<group
+				android:name="bg_group"
+				android:pivotX="160"
+				android:pivotY="160"
+				android:scaleX="0.85"
+				android:scaleY="0.85">
+				<path
+					android:name="circle"
+					android:pathData="M 160 66 A 94 94 0 1 0 160 254 A 94 94 0 1 0 160 66 Z"
+					android:fillColor="#0E1E26"
+					android:fillAlpha="0" />
+			</group>
+
+			<group
+				android:name="moon_group"
+				android:pivotX="160"
+				android:pivotY="160"
+				android:scaleX="0.92"
+				android:scaleY="0.92">
+				<path
+					android:name="moon_arc"
+					android:pathData="M 186 102 A 64 64 0 1 0 218 192"
+					android:strokeColor="#F4F6FA"
+					android:strokeWidth="12"
+					android:strokeLineCap="round"
+					android:trimPathStart="0"
+					android:trimPathEnd="0" />
+			</group>
+
+			<group
+				android:name="kanji_group"
+				android:pivotX="168"
+				android:pivotY="162"
+				android:scaleX="0.88"
+				android:scaleY="0.88"
+				android:translateY="10">
+				<path
+					android:name="kanji_moon"
+					android:pathData="M 150 124 L 150 170 C 150 184 144 192 136 198 M 150 124 L 188 124 L 188 190 C 188 196 184 198 176 195 M 150 148 L 186 148 M 150 170 L 186 170"
+					android:strokeColor="#F4F6FA"
+					android:strokeWidth="8.5"
+					android:strokeLineCap="round"
+					android:strokeLineJoin="round"
+					android:strokeAlpha="0" />
+			</group>
+
+			<group
+				android:name="seal_group"
+				android:pivotX="212"
+				android:pivotY="198"
+				android:scaleX="0"
+				android:scaleY="0">
+				<!-- Warm amber-gold hanko seal accent (Preview / Nightly build) -->
+				<path
+					android:name="hanko_seal"
+					android:pathData="M 204 188 L 220 188 C 222.2 188 224 189.8 224 192 L 224 204 C 224 206.2 222.2 208 220 208 L 204 208 C 201.8 208 200 206.2 200 204 L 200 192 C 200 189.8 201.8 188 204 188 Z"
+					android:fillColor="#E6A82E" />
+			</group>
+		</vector>
+	</aapt:attr>
+
+	<target android:name="circle">
+		<aapt:attr name="android:animation">
+			<objectAnimator
+				android:propertyName="fillAlpha"
+				android:startOffset="40"
+				android:duration="180"
+				android:valueFrom="0"
+				android:valueTo="1"
+				android:valueType="floatType"
+				android:interpolator="@android:interpolator/fast_out_slow_in" />
+		</aapt:attr>
+	</target>
+
+	<target android:name="bg_group">
+		<aapt:attr name="android:animation">
+			<set>
+				<objectAnimator
+					android:propertyName="scaleX"
+					android:startOffset="40"
+					android:duration="340"
+					android:valueFrom="0.82"
+					android:valueTo="1"
+					android:valueType="floatType"
+					android:interpolator="@android:anim/overshoot_interpolator" />
+				<objectAnimator
+					android:propertyName="scaleY"
+					android:startOffset="40"
+					android:duration="340"
+					android:valueFrom="0.82"
+					android:valueTo="1"
+					android:valueType="floatType"
+					android:interpolator="@android:anim/overshoot_interpolator" />
+			</set>
+		</aapt:attr>
+	</target>
+
+	<target android:name="moon_arc">
+		<aapt:attr name="android:animation">
+			<objectAnimator
+				android:propertyName="trimPathEnd"
+				android:startOffset="100"
+				android:duration="420"
+				android:valueFrom="0"
+				android:valueTo="1"
+				android:valueType="floatType"
+				android:interpolator="@android:interpolator/fast_out_slow_in" />
+		</aapt:attr>
+	</target>
+
+	<target android:name="moon_group">
+		<aapt:attr name="android:animation">
+			<set>
+				<objectAnimator
+					android:propertyName="scaleX"
+					android:startOffset="100"
+					android:duration="460"
+					android:valueFrom="0.9"
+					android:valueTo="1"
+					android:valueType="floatType"
+					android:interpolator="@android:anim/overshoot_interpolator" />
+				<objectAnimator
+					android:propertyName="scaleY"
+					android:startOffset="100"
+					android:duration="460"
+					android:valueFrom="0.9"
+					android:valueTo="1"
+					android:valueType="floatType"
+					android:interpolator="@android:anim/overshoot_interpolator" />
+			</set>
+		</aapt:attr>
+	</target>
+
+	<target android:name="kanji_moon">
+		<aapt:attr name="android:animation">
+			<objectAnimator
+				android:propertyName="strokeAlpha"
+				android:startOffset="240"
+				android:duration="260"
+				android:valueFrom="0"
+				android:valueTo="1"
+				android:valueType="floatType"
+				android:interpolator="@android:interpolator/fast_out_slow_in" />
+		</aapt:attr>
+	</target>
+
+	<target android:name="kanji_group">
+		<aapt:attr name="android:animation">
+			<set>
+				<objectAnimator
+					android:propertyName="translateY"
+					android:startOffset="240"
+					android:duration="300"
+					android:valueFrom="10"
+					android:valueTo="0"
+					android:valueType="floatType"
+					android:interpolator="@android:interpolator/fast_out_slow_in" />
+				<objectAnimator
+					android:propertyName="scaleX"
+					android:startOffset="240"
+					android:duration="320"
+					android:valueFrom="0.88"
+					android:valueTo="1"
+					android:valueType="floatType"
+					android:interpolator="@android:anim/overshoot_interpolator" />
+				<objectAnimator
+					android:propertyName="scaleY"
+					android:startOffset="240"
+					android:duration="320"
+					android:valueFrom="0.88"
+					android:valueTo="1"
+					android:valueType="floatType"
+					android:interpolator="@android:anim/overshoot_interpolator" />
+			</set>
+		</aapt:attr>
+	</target>
+
+	<target android:name="seal_group">
+		<aapt:attr name="android:animation">
+			<set>
+				<objectAnimator
+					android:propertyName="scaleX"
+					android:startOffset="420"
+					android:duration="240"
+					android:valueFrom="0"
+					android:valueTo="1"
+					android:valueType="floatType"
+					android:interpolator="@android:anim/overshoot_interpolator" />
+				<objectAnimator
+					android:propertyName="scaleY"
+					android:startOffset="420"
+					android:duration="240"
+					android:valueFrom="0"
+					android:valueTo="1"
+					android:valueType="floatType"
+					android:interpolator="@android:anim/overshoot_interpolator" />
+			</set>
+		</aapt:attr>
+	</target>
+</animated-vector>

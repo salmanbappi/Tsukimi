@@ -8,7 +8,7 @@
     <string name="grid">Mřížka</string>
     <string name="list_mode">Režim seznamu</string>
     <string name="settings">Nastavení</string>
-    <string name="remote_sources">Zdroje mang</string>
+    <string name="remote_sources">Zdroje</string>
     <string name="loading_">Načítání…</string>
     <string name="computing_">Vypočítávání…</string>
     <string name="chapter_d_of_d">Kapitola %1$d z %2$d</string>
@@ -219,8 +219,8 @@
     <string name="manage">Spravovat</string>
     <string name="no_bookmarks_yet">Zatím žádné záložky</string>
     <string name="bookmarks_removed">Záložky odstraněny</string>
-    <string name="no_manga_sources">Žádné zdroje mang</string>
-    <string name="no_manga_sources_text">Zapnout zdroje mang pro čtení online</string>
+    <string name="no_manga_sources">Žádné zdroje</string>
+    <string name="no_manga_sources_text">Povolte zdroje pro čtení mangy, novel a knih online</string>
     <string name="categories_delete_confirm">Jste si jisti že chcete smazat zvolené oblíbené kategorie? \nVšechny mangy v ní budou ztraceny a nelze jej vrátit zpět.</string>
     <string name="reorder">Přeskupit</string>
     <string name="empty">Prázdné</string>
@@ -425,7 +425,7 @@
     <string name="download_option_manual_selection">Vyberte kapitoly manuálně</string>
     <string name="description">Popis</string>
     <string name="state_upcoming">Již brzy</string>
-    <string name="no_manga_sources_found">Na Váš dotaz nebyly nalezeny žádné zdroje mang</string>
+    <string name="no_manga_sources_found">Pro váš dotaz nebyly nalezeny žádné dostupné zdroje</string>
     <string name="downloads_settings_info">Pokud máte problémy s blokováním ze strany serveru, můžete v nastavení zdrojů povolit zpomalení stahování pro jednotlivé zdroje mang</string>
     <string name="content_rating">Klasifikace obsahu</string>
     <string name="rating_safe">Bezpečný</string>
@@ -496,7 +496,7 @@
     <string name="show">Ukázat</string>
     <string name="apply">Použít</string>
     <string name="speed_value">x%.1f</string>
-    <string name="search_hint">Zadejte název mangy, žánr nebo název zdroje</string>
+    <string name="search_hint">Zadejte název, žánr, typ nebo zdroj</string>
     <string name="progress">Pokrok</string>
     <string name="order_added">Přidáno</string>
     <string name="error_corrupted_file">Vrácená data jsou neplatná nebo je soubor poškozen</string>
@@ -879,4 +879,233 @@
     <string name="download_default_directory">Výchozí adresář pro stahování mangy</string>
     <string name="private_app_directory_warning">Tento adresář a všechna data v něm budou smazána, pokud odinstalujete aplikaci</string>
     <string name="available_pattern">%1$s dostupný</string>
+
+    <string name="manage_downloaded_content">Správa staženého obsahu</string>
+    <string name="manage_downloaded_content_summary">Procházejte, řaďte a čistěte stažené mangy, knihy a romány</string>
+    <string name="manage_downloads_scanning">Prohledávání staženého obsahu…</string>
+    <string name="manage_downloads_empty_title">Žádný stažený obsah</string>
+    <string name="manage_downloads_empty_summary">Stažené mangy, knihy a romány se zobrazí zde, abyste viděli, co zabírá místo, a mohli ho uvolnit.</string>
+    <string name="manage_downloads_hero_label">Staženo v tomto zařízení</string>
+    <string name="manage_downloads_type_manga">Manga</string>
+    <string name="manage_downloads_type_books">Knihy a romány</string>
+    <string name="manage_downloads_type_novel">Román</string>
+    <string name="manage_downloads_type_book">Kniha</string>
+    <string name="manage_downloads_type_book_format">Kniha %1$s</string>
+    <string name="manage_downloads_storage_split">Úložiště využité mangou a knihami a romány</string>
+    <string name="manage_downloads_clean_read">Vyčistit přečtené kapitoly</string>
+    <string name="manage_downloads_clean_read_parts">Vyčistit přečtené kapitoly a části</string>
+    <string name="manage_downloads_delete_all">Smazat vše</string>
+    <string name="manage_downloads_search_hint">Hledat ve stažených</string>
+    <string name="manage_downloads_filter_all">Vše</string>
+    <string name="manage_downloads_sort_oldest">Od nejstarších</string>
+    <string name="manage_downloads_sort_largest">Největší</string>
+    <string name="manage_downloads_sort_title">A–Z</string>
+    <string name="manage_downloads_select">Vybrat</string>
+    <string name="manage_downloads_select_all">Vybrat vše</string>
+    <string name="manage_downloads_deselect_all">Zrušit výběr</string>
+    <string name="manage_downloads_select_item">Vybrat %1$s</string>
+    <string name="manage_downloads_delete_item">Smazat %1$s</string>
+    <string name="manage_downloads_no_match_title">Žádná odpovídající stažení</string>
+    <string name="manage_downloads_no_match_summary">Zkuste jiné hledání nebo typ.</string>
+    <string name="manage_downloads_show_everything">Zobrazit všechna stažení</string>
+    <string name="manage_downloads_full_book_file">Celý soubor knihy</string>
+    <string name="manage_downloads_read_suffix">%1$s · %2$d přečteno</string>
+    <string name="manage_downloads_manage_chapters">Spravovat kapitoly</string>
+    <string name="manage_downloads_manage_parts">Spravovat části</string>
+    <string name="manage_downloads_show_book_file">Zobrazit soubor knihy</string>
+    <string name="manage_downloads_to_free">K uvolnění %1$s</string>
+    <string name="manage_downloads_clear_selection">Zrušit výběr</string>
+    <string name="manage_downloads_delete_manga_title">Smazat mangu?</string>
+    <string name="manage_downloads_delete_novel_title">Smazat román?</string>
+    <string name="manage_downloads_delete_book_title">Smazat knihu?</string>
+    <string name="manage_downloads_delete_item_message">„%1$s“ bude z tohoto zařízení odstraněno, čímž se uvolní %2$s. Tuto akci nelze vrátit zpět.</string>
+    <string name="manage_downloads_delete_all_title">Smazat všechna stažení?</string>
+    <string name="manage_downloads_delete_all_manga_title">Smazat všechny stažené mangy?</string>
+    <string name="manage_downloads_delete_all_books_title">Smazat všechny stažené knihy a romány?</string>
+    <string name="manage_downloads_select_read">Vybrat přečtené</string>
+    <string name="manage_downloads_oldest_half">Nejstarší polovina</string>
+    <string name="manage_downloads_selected_of">Vybráno %1$d z %2$d</string>
+    <string name="manage_downloads_no_chapters">V tomto stažení nebyly nalezeny žádné samostatné kapitoly.</string>
+    <string name="manage_downloads_no_parts">V tomto stažení nebyly nalezeny žádné samostatné části.</string>
+    <string name="manage_downloads_single_file_summary">Tato kniha je uložena jako jeden soubor, takže ji lze smazat pouze celou.</string>
+    <string name="manage_downloads_delete_entire_manga">Smazat celou mangu</string>
+    <string name="manage_downloads_delete_entire_novel">Smazat celý román</string>
+    <string name="manage_downloads_pick_chapters">Vyberte kapitoly ke smazání</string>
+    <string name="manage_downloads_pick_parts">Vyberte části ke smazání</string>
+    <string name="manage_downloads_deleting">Mazání…</string>
+    <string name="manage_downloads_delete_failed">Vybraná stažení se nepodařilo smazat</string>
+    <string name="manage_downloads_deleted_item">Smazáno „%1$s“ · uvolněno %2$s</string>
+    <string name="manage_downloads_delete_item_failed">Nepodařilo se smazat „%1$s“</string>
+    <string name="manage_downloads_nothing_to_clean">Nic přečteného k vyčištění</string>
+    <string name="manage_downloads_clean_failed">Nepodařilo se vyčistit přečtené kapitoly</string>
+    <string name="manage_downloads_delete_chapters_failed">Vybrané kapitoly se nepodařilo smazat</string>
+    <string name="manage_downloads_delete_parts_failed">Vybrané části se nepodařilo smazat</string>
+    <string name="book_parts">Části</string>
+    <string name="book_format">Kniha</string>
+    <string name="single_book_file">Celá kniha</string>
+    <string name="part_d_of_d">Část %1$d z %2$d</string>
+    <string name="no_book_parts">Žádné části</string>
+    <string name="book_parts_all">Všechny části</string>
+    <string name="delete_book">Smazat knihu</string>
+    <string name="save_book">Uložit knihu / román</string>
+    <string name="saved_book">Uložená kniha</string>
+    <string name="this_book">Tato kniha</string>
+    <string name="download_option_whole_book">Celá kniha / román</string>
+    <string name="download_option_all_parts">Všechny části (%s)</string>
+    <string name="book_parts_selection_hint">Podržením části v seznamu vyberete konkrétní části ke stažení</string>
+    <string name="delete_read_parts">Smazat přečtené části</string>
+    <string name="no_parts_deleted">Žádné části nebyly smazány</string>
+    <string name="parts_will_removed_background">Vybrané části budou odstraněny na pozadí</string>
+    <plurals name="manage_downloads_item_count">
+        <item quantity="one">%1$d stažení</item>
+        <item quantity="other">%1$d stažení</item>
+    </plurals>
+    <plurals name="manage_downloads_selected_count">
+        <item quantity="one">Vybráno %1$d</item>
+        <item quantity="other">Vybráno %1$d</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_manga_count_title">
+        <item quantity="one">Smazat %1$d mangu?</item>
+        <item quantity="other">Smazat %1$d mang?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_books_count_title">
+        <item quantity="one">Smazat %1$d knihu nebo román?</item>
+        <item quantity="other">Smazat %1$d knih a románů?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_mixed_count_title">
+        <item quantity="one">Smazat %1$d stažení?</item>
+        <item quantity="other">Smazat %1$d stažení?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_message">
+        <item quantity="one">%1$d stažení bude z tohoto zařízení odstraněno, čímž se uvolní %2$s. Tuto akci nelze vrátit zpět.</item>
+        <item quantity="other">%1$d stažení bude z tohoto zařízení odstraněno, čímž se uvolní %2$s. Tuto akci nelze vrátit zpět.</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_chapters">
+        <item quantity="one">Smazat %1$d kapitolu</item>
+        <item quantity="other">Smazat %1$d kapitol</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_parts">
+        <item quantity="one">Smazat %1$d část</item>
+        <item quantity="other">Smazat %1$d částí</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_manga">
+        <item quantity="one">Smazána %1$d manga · uvolněno %2$s</item>
+        <item quantity="other">Smazáno %1$d mang · uvolněno %2$s</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_books">
+        <item quantity="one">Smazána %1$d kniha nebo román · uvolněno %2$s</item>
+        <item quantity="other">Smazáno %1$d knih a románů · uvolněno %2$s</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_mixed">
+        <item quantity="one">Smazáno %1$d stažení · uvolněno %2$s</item>
+        <item quantity="other">Smazáno %1$d stažení · uvolněno %2$s</item>
+    </plurals>
+    <plurals name="manage_downloads_some_failed">
+        <item quantity="one">%1$d se nepodařilo smazat</item>
+        <item quantity="other">%1$d se nepodařilo smazat</item>
+    </plurals>
+    <plurals name="manage_downloads_cleaned_chapters">
+        <item quantity="one">Vyčištěna %1$d přečtená kapitola</item>
+        <item quantity="other">Vyčištěno %1$d přečtených kapitol</item>
+    </plurals>
+    <plurals name="manage_downloads_cleaned_chapters_parts">
+        <item quantity="one">Vyčištěna %1$d přečtená kapitola nebo část</item>
+        <item quantity="other">Vyčištěno %1$d přečtených kapitol a částí</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_chapters">
+        <item quantity="one">Smazána %1$d kapitola · uvolněno %2$s</item>
+        <item quantity="other">Smazáno %1$d kapitol · uvolněno %2$s</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_parts">
+        <item quantity="one">Smazána %1$d část · uvolněno %2$s</item>
+        <item quantity="other">Smazáno %1$d částí · uvolněno %2$s</item>
+    </plurals>
+    <plurals name="book_parts">
+        <item quantity="one">%1$d část</item>
+        <item quantity="other">%1$d částí</item>
+    </plurals>
+
+    <string name="community_avatar">Profilový obrázek</string>
+    <string name="community_avatar_summary">Přizpůsobte si avatar u komentářů</string>
+    <string name="community_avatar_pending">Uloženo v tomto zařízení — automaticky se synchronizuje, až bude server připraven</string>
+    <string name="community_avatar_pending_summary">%1$s — čeká na synchronizaci</string>
+    <string name="community_avatar_title">Profilový obrázek</string>
+    <string name="community_avatar_onboarding_title">Vyberte si profilový obrázek</string>
+    <string name="community_avatar_onboarding_body">Přizpůsobte si avatar zobrazovaný u vašich komentářů. Kdykoli ho můžete změnit v nastavení komunity.</string>
+    <string name="community_avatar_prompt_title">Novinka: Vlastní profilové obrázky</string>
+    <string name="community_avatar_prompt_body">Přizpůsobte si svůj vzhled v komunitních komentářích pomocí Kototoro, koček, fantasy postav a familiárů.</string>
+    <string name="community_avatar_shuffle">Náhodně</string>
+    <string name="community_avatar_presets">Předvolby</string>
+    <string name="community_avatar_preview_comment">Právě jsem dočetl tuhle kapitolu!</string>
+    <string name="community_avatar_supporter_collection">Kolekce pro podporovatele</string>
+    <string name="community_avatar_supporter_colors">Barvy pro podporovatele</string>
+    <string name="community_avatar_crown">Korunka</string>
+    <string name="community_avatar_crown_off">Vypnuto</string>
+    <string name="community_avatar_crown_on">Korunka na hlavě</string>
+    <string name="community_avatar_frame">Rámeček</string>
+    <string name="community_avatar_supporter_title">Malé poděkování pro podporovatele.</string>
+    <string name="community_avatar_supporter_body">Prohlédněte si ho volně, nebo podpořte projekt a používejte tento avatar.</string>
+    <string name="community_avatar_use_free">Použít bezplatnou verzi</string>
+    <string name="community_avatar_support_action">Podpořit projekt</string>
+    <string name="community_avatar_supporter_removed">Tento vzhled je dostupný pro podporovatele. Váš bezplatný avatar je stále připraven k použití.</string>
+    <string name="community_sponsor_perk">Jako malé poděkování získají podporovatelé exkluzivní rámečky avatarů, korunky na hlavu, barvy a doplňky.</string>
+    <string name="community_donation_reminder">Kotatsu-Redo je zdarma a bez reklam. Všechny dary jdou na podporu projektu. Jako malé poděkování si podporovatelé mohou přizpůsobit své avatary exkluzivními motivy.</string>
+    <string name="opds_catalogues_short">OPDS</string>
+    <string name="tracked_series">Všechny sledované série</string>
+    <string name="tracked_series_summary">Zobrazit všechny synchronizované položky napříč trackery</string>
+    <string name="all">Vše</string>
+    <string name="books_and_novels">Knihy a novely</string>
+    <string name="comics_and_manga">Manga a komiksy</string>
+    <string name="content_type_novels_plural">Novely</string>
+    <string name="content_type_books_plural">Knihy</string>
+    <string name="sources_catalog_show_all_languages">Zobrazit všechny jazyky</string>
+    <string name="opds_browse_online_sources">Procházet online zdroje knih a novel</string>
+    <string name="cover_background_style">Styl pozadí obálky</string>
+    <string name="cover_bg_style_balanced_bleed">Vyvážený přesah</string>
+    <string name="cover_bg_style_framed_glow">Zarámovaná záře</string>
+    <string name="cover_bg_style_classic_header">Klasická hlavička</string>
+    <string name="cover_background_blur">Rozmazání pozadí obálky</string>
+    <string name="cover_background_brightness">Jas pozadí obálky</string>
+    <string name="cover_background_bottom_bleed">Přesah spodní části</string>
+    <string name="cover_background_bottom_bleed_summary">Nechat jemný odstín z obálky vystoupit za spodní panel</string>
+    <string name="community_my_comments">Moje komentáře</string>
+    <string name="community_my_comments_overflow_unread">Moje komentáře · %1$d nových</string>
+    <string name="community_segment_posted">Odeslané</string>
+    <string name="community_mark_all_replies_read">Označit všechny odpovědi jako přečtené</string>
+    <string name="community_mark_as_read">Označit jako přečtené</string>
+    <string name="community_all_caught_up">Vše přečteno</string>
+    <string name="community_author_you">Vy</string>
+    <string name="community_your_reply">Vaše odpověď</string>
+    <string name="community_replied_to_you">Odpověděl(a) vám</string>
+    <string name="community_new_badge">Nové</string>
+    <string name="community_unread_reply_state">Nepřečtená odpověď</string>
+    <string name="community_open_thread">Otevřít vlákno</string>
+    <string name="community_unknown_series">Neznámá série</string>
+    <string name="community_chapter_short">Kap. %1$s</string>
+    <string name="community_chapter_generic">Kapitola</string>
+    <string name="community_show_more">Zobrazit více</string>
+    <string name="community_show_less">Zobrazit méně</string>
+    <string name="community_spoiler_hide">Skrýt</string>
+    <string name="community_show_reply_preview">Zobrazit náhled odpovědi</string>
+    <string name="community_open_thread_to_read">Otevřít vlákno ke čtení</string>
+    <string name="community_comment_deleted_snackbar">Komentář smazán</string>
+    <string name="community_comment_delete_failed">Komentář se nepodařilo smazat. Zkuste to znovu.</string>
+    <string name="community_comment_not_found">Tento komentář se nepodařilo ve vlákně najít.</string>
+    <string name="community_offline_banner">Jste offline. Zobrazují se uložené komentáře.</string>
+    <string name="community_offline_thread_unavailable">Jste offline. Pro otevření tohoto vlákna se znovu připojte.</string>
+    <string name="community_empty_all_title">Vaše konverzace se zobrazí zde</string>
+    <string name="community_empty_all_body">Toto zařízení nyní ukládá vaše komentáře a odpovědi. Starší komentáře se mohou zobrazit, když znovu navštívíte jejich vlákna.</string>
+    <string name="community_empty_posted_title">Zatím nejsou uloženy žádné komentáře</string>
+    <string name="community_empty_posted_body">Komentáře a odpovědi, které odešlete, se zobrazí zde.</string>
+    <string name="community_empty_replies_title">Zatím žádné odpovědi</string>
+    <string name="community_empty_replies_body">Až vám někdo odpoví, jeho zprávu najdete zde.</string>
+    <string name="community_back_to_library">Zpět do knihovny</string>
+    <plurals name="community_my_comments_unread_desc">
+        <item quantity="one">Moje komentáře, %1$d nepřečtená odpověď</item>
+        <item quantity="other">Moje komentáře, %1$d nepřečtených odpovědí</item>
+    </plurals>
+    <plurals name="community_replies_segment_unread_desc">
+        <item quantity="one">Odpovědi, %1$d nepřečtená</item>
+        <item quantity="other">Odpovědi, %1$d nepřečtených</item>
+    </plurals>
 </resources>

@@ -1,3 +1,237 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <string name="manage_downloaded_content">管理已下載內容</string>
+    <string name="manage_downloaded_content_summary">瀏覽、排序同清理已下載嘅漫畫、書籍同小說</string>
+    <string name="manage_downloads_scanning">正在掃描已下載內容…</string>
+    <string name="manage_downloads_empty_title">冇已下載內容</string>
+    <string name="manage_downloads_empty_summary">已下載嘅漫畫、書籍同小說會顯示喺度，方便你睇到邊啲佔用空間並釋放佢。</string>
+    <string name="manage_downloads_hero_label">已下載到此裝置</string>
+    <string name="manage_downloads_type_manga">漫畫</string>
+    <string name="manage_downloads_type_books">書籍及小說</string>
+    <string name="manage_downloads_type_novel">小說</string>
+    <string name="manage_downloads_type_book">書籍</string>
+    <string name="manage_downloads_type_book_format">%1$s 書籍</string>
+    <string name="manage_downloads_storage_split">漫畫與書籍及小說嘅儲存空間用量</string>
+    <string name="manage_downloads_clean_read">清理已讀章節</string>
+    <string name="manage_downloads_clean_read_parts">清理已讀章節及部分</string>
+    <string name="manage_downloads_delete_all">全部刪除</string>
+    <string name="manage_downloads_search_hint">搜尋下載項目</string>
+    <string name="manage_downloads_filter_all">全部</string>
+    <string name="manage_downloads_sort_oldest">最舊優先</string>
+    <string name="manage_downloads_sort_largest">最大</string>
+    <string name="manage_downloads_sort_title">A–Z</string>
+    <string name="manage_downloads_select">選擇</string>
+    <string name="manage_downloads_select_all">全選</string>
+    <string name="manage_downloads_deselect_all">取消全選</string>
+    <string name="manage_downloads_select_item">選擇 %1$s</string>
+    <string name="manage_downloads_delete_item">刪除 %1$s</string>
+    <string name="manage_downloads_no_match_title">冇符合嘅下載項目</string>
+    <string name="manage_downloads_no_match_summary">試下其他搜尋字詞或類型。</string>
+    <string name="manage_downloads_show_everything">顯示全部下載項目</string>
+    <string name="manage_downloads_full_book_file">完整書籍檔案</string>
+    <string name="manage_downloads_read_suffix">%1$s · 已讀 %2$d</string>
+    <string name="manage_downloads_manage_chapters">管理章節</string>
+    <string name="manage_downloads_manage_parts">管理部分</string>
+    <string name="manage_downloads_show_book_file">顯示書籍檔案</string>
+    <string name="manage_downloads_to_free">可釋放 %1$s</string>
+    <string name="manage_downloads_clear_selection">清除選擇</string>
+    <string name="manage_downloads_delete_manga_title">刪除漫畫？</string>
+    <string name="manage_downloads_delete_novel_title">刪除小說？</string>
+    <string name="manage_downloads_delete_book_title">刪除書籍？</string>
+    <string name="manage_downloads_delete_item_message">「%1$s」將會從呢部裝置移除，並釋放 %2$s。此操作無法復原。</string>
+    <string name="manage_downloads_delete_all_title">刪除全部下載項目？</string>
+    <string name="manage_downloads_delete_all_manga_title">刪除全部已下載漫畫？</string>
+    <string name="manage_downloads_delete_all_books_title">刪除全部已下載書籍及小說？</string>
+    <string name="manage_downloads_select_read">選擇已讀項目</string>
+    <string name="manage_downloads_oldest_half">較舊嘅一半</string>
+    <string name="manage_downloads_selected_of">已選擇 %1$d / %2$d</string>
+    <string name="manage_downloads_no_chapters">喺呢個下載項目入面搵唔到獨立章節。</string>
+    <string name="manage_downloads_no_parts">喺呢個下載項目入面搵唔到獨立部分。</string>
+    <string name="manage_downloads_single_file_summary">呢本書儲存為單一檔案，因此只可以成個刪除。</string>
+    <string name="manage_downloads_delete_entire_manga">刪除整部漫畫</string>
+    <string name="manage_downloads_delete_entire_novel">刪除整部小說</string>
+    <string name="manage_downloads_pick_chapters">選擇要刪除嘅章節</string>
+    <string name="manage_downloads_pick_parts">選擇要刪除嘅部分</string>
+    <string name="manage_downloads_deleting">正在刪除…</string>
+    <string name="manage_downloads_delete_failed">無法刪除已選擇嘅下載項目</string>
+    <string name="manage_downloads_deleted_item">已刪除「%1$s」· 釋放咗 %2$s</string>
+    <string name="manage_downloads_delete_item_failed">無法刪除「%1$s」</string>
+    <string name="manage_downloads_nothing_to_clean">冇已讀內容需要清理</string>
+    <string name="manage_downloads_clean_failed">無法清理已讀章節</string>
+    <string name="manage_downloads_delete_chapters_failed">無法刪除已選擇嘅章節</string>
+    <string name="manage_downloads_delete_parts_failed">無法刪除已選擇嘅部分</string>
+    <string name="book_parts">部分</string>
+    <string name="book_format">書籍</string>
+    <string name="single_book_file">完整書籍</string>
+    <string name="part_d_of_d">第 %1$d 部分（共 %2$d 部分）</string>
+    <string name="no_book_parts">冇部分</string>
+    <string name="book_parts_all">全部部分</string>
+    <string name="delete_book">刪除書籍</string>
+    <string name="save_book">儲存書籍 / 小說</string>
+    <string name="saved_book">已儲存書籍</string>
+    <string name="this_book">呢本書</string>
+    <string name="download_option_whole_book">整本書籍 / 小說</string>
+    <string name="download_option_all_parts">全部部分（%s）</string>
+    <string name="book_parts_selection_hint">長按列表中嘅部分以揀選指定部分嚟下載</string>
+    <string name="delete_read_parts">刪除已讀部分</string>
+    <string name="no_parts_deleted">冇部分被刪除</string>
+    <string name="parts_will_removed_background">已選擇嘅部分將會喺背景移除</string>
+    <plurals name="manage_downloads_item_count">
+        <item quantity="one">%1$d 個下載項目</item>
+        <item quantity="other">%1$d 個下載項目</item>
+    </plurals>
+    <plurals name="manage_downloads_selected_count">
+        <item quantity="one">已選擇 %1$d 個</item>
+        <item quantity="other">已選擇 %1$d 個</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_manga_count_title">
+        <item quantity="one">刪除 %1$d 部漫畫？</item>
+        <item quantity="other">刪除 %1$d 部漫畫？</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_books_count_title">
+        <item quantity="one">刪除 %1$d 本書籍或小說？</item>
+        <item quantity="other">刪除 %1$d 本書籍及小說？</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_mixed_count_title">
+        <item quantity="one">刪除 %1$d 個下載項目？</item>
+        <item quantity="other">刪除 %1$d 個下載項目？</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_message">
+        <item quantity="one">%1$d 個下載項目將會從呢部裝置移除，並釋放 %2$s。此操作無法復原。</item>
+        <item quantity="other">%1$d 個下載項目將會從呢部裝置移除，並釋放 %2$s。此操作無法復原。</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_chapters">
+        <item quantity="one">刪除 %1$d 個章節</item>
+        <item quantity="other">刪除 %1$d 個章節</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_parts">
+        <item quantity="one">刪除 %1$d 個部分</item>
+        <item quantity="other">刪除 %1$d 個部分</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_manga">
+        <item quantity="one">已刪除 %1$d 部漫畫 · 釋放咗 %2$s</item>
+        <item quantity="other">已刪除 %1$d 部漫畫 · 釋放咗 %2$s</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_books">
+        <item quantity="one">已刪除 %1$d 本書籍或小說 · 釋放咗 %2$s</item>
+        <item quantity="other">已刪除 %1$d 本書籍及小說 · 釋放咗 %2$s</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_mixed">
+        <item quantity="one">已刪除 %1$d 個下載項目 · 釋放咗 %2$s</item>
+        <item quantity="other">已刪除 %1$d 個下載項目 · 釋放咗 %2$s</item>
+    </plurals>
+    <plurals name="manage_downloads_some_failed">
+        <item quantity="one">有 %1$d 個無法刪除</item>
+        <item quantity="other">有 %1$d 個無法刪除</item>
+    </plurals>
+    <plurals name="manage_downloads_cleaned_chapters">
+        <item quantity="one">已清理 %1$d 個已讀章節</item>
+        <item quantity="other">已清理 %1$d 個已讀章節</item>
+    </plurals>
+    <plurals name="manage_downloads_cleaned_chapters_parts">
+        <item quantity="one">已清理 %1$d 個已讀章節或部分</item>
+        <item quantity="other">已清理 %1$d 個已讀章節及部分</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_chapters">
+        <item quantity="one">已刪除 %1$d 個章節 · 釋放咗 %2$s</item>
+        <item quantity="other">已刪除 %1$d 個章節 · 釋放咗 %2$s</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_parts">
+        <item quantity="one">已刪除 %1$d 個部分 · 釋放咗 %2$s</item>
+        <item quantity="other">已刪除 %1$d 個部分 · 釋放咗 %2$s</item>
+    </plurals>
+    <plurals name="book_parts">
+        <item quantity="one">%1$d 個部分</item>
+        <item quantity="other">%1$d 個部分</item>
+    </plurals>
+
+    <string name="remote_sources">來源</string>
+    <string name="no_manga_sources">冇來源</string>
+    <string name="no_manga_sources_text">啟用來源嚟網上睇漫畫、小說同書</string>
+    <string name="search_hint">輸入標題、類型、分類或來源</string>
+    <string name="community_avatar">個人頭像</string>
+    <string name="community_avatar_summary">自訂你喺留言度顯示嘅頭像</string>
+    <string name="community_avatar_pending">已儲存喺呢部裝置 — 伺服器準備好就會自動同步</string>
+    <string name="community_avatar_pending_summary">%1$s — 等待同步中</string>
+    <string name="community_avatar_title">個人頭像</string>
+    <string name="community_avatar_onboarding_title">揀你嘅個人頭像</string>
+    <string name="community_avatar_onboarding_body">自訂顯示喺你留言旁邊嘅頭像。你可以隨時喺社群設定度改返。</string>
+    <string name="community_avatar_prompt_title">新功能：自訂個人頭像</string>
+    <string name="community_avatar_prompt_body">用 Kototoro、貓咪、奇幻角色同使魔，自訂你喺社群留言入面嘅造型。</string>
+    <string name="community_avatar_shuffle">隨機</string>
+    <string name="community_avatar_presets">預設樣式</string>
+    <string name="community_avatar_preview_comment">啱啱睇完呢一話！</string>
+    <string name="community_avatar_supporter_collection">支持者系列</string>
+    <string name="community_avatar_supporter_colors">支持者配色</string>
+    <string name="community_avatar_crown">皇冠</string>
+    <string name="community_avatar_crown_off">關</string>
+    <string name="community_avatar_crown_on">頭頂皇冠</string>
+    <string name="community_avatar_frame">邊框</string>
+    <string name="community_avatar_supporter_title">送畀支持者嘅一點心意。</string>
+    <string name="community_avatar_supporter_body">隨便預覽，或者支持呢個項目嚟使用呢款頭像。</string>
+    <string name="community_avatar_use_free">用免費版</string>
+    <string name="community_avatar_support_action">支持項目</string>
+    <string name="community_avatar_supporter_removed">呢款設計係支持者專屬。你嘅免費頭像仍然可以隨時用。</string>
+    <string name="community_sponsor_perk">作為一點心意，支持者可以解鎖專屬頭像邊框、頭頂皇冠、配色同埋配飾。</string>
+    <string name="community_donation_reminder">Kotatsu-Redo 完全免費而且冇廣告。所有捐款都會用於支持項目發展。作為一點心意，支持者可以用專屬設計個人化佢哋嘅頭像。</string>
+    <string name="no_manga_sources_found">搵唔到符合你搜尋條件嘅可用來源</string>
+    <string name="opds_catalogues_short">OPDS</string>
+    <string name="tracked_series">所有追蹤作品</string>
+    <string name="tracked_series_summary">睇晒你各個追蹤平台已同步嘅紀錄</string>
+    <string name="all">全部</string>
+    <string name="books_and_novels">書籍同小說</string>
+    <string name="comics_and_manga">漫畫同連環圖</string>
+    <string name="content_type_novels_plural">小說</string>
+    <string name="content_type_books_plural">書籍</string>
+    <string name="sources_catalog_show_all_languages">顯示所有語言</string>
+    <string name="opds_browse_online_sources">瀏覽網上書籍同小說來源</string>
+    <string name="cover_background_style">封面背景樣式</string>
+    <string name="cover_bg_style_balanced_bleed">均衡延展</string>
+    <string name="cover_bg_style_framed_glow">框邊柔光</string>
+    <string name="cover_bg_style_classic_header">經典頂欄</string>
+    <string name="cover_background_blur">封面背景模糊度</string>
+    <string name="cover_background_brightness">封面背景亮度</string>
+    <string name="cover_background_bottom_bleed">底部區塊延伸</string>
+    <string name="cover_background_bottom_bleed_summary">畀封面嘅柔和色調延伸到底部面板後面</string>
+    <string name="community_my_comments">我嘅留言</string>
+    <string name="community_my_comments_overflow_unread">我嘅留言 · %1$d 個新動態</string>
+    <string name="community_segment_posted">已發表</string>
+    <string name="community_mark_all_replies_read">全部回覆標記做已讀</string>
+    <string name="community_mark_as_read">標記做已讀</string>
+    <string name="community_all_caught_up">全部睇晒</string>
+    <string name="community_author_you">你</string>
+    <string name="community_your_reply">你嘅回覆</string>
+    <string name="community_replied_to_you">回覆咗你</string>
+    <string name="community_new_badge">新</string>
+    <string name="community_unread_reply_state">未讀回覆</string>
+    <string name="community_open_thread">打開討論串</string>
+    <string name="community_unknown_series">未知作品</string>
+    <string name="community_chapter_short">第 %1$s 話</string>
+    <string name="community_chapter_generic">章節</string>
+    <string name="community_show_more">顯示更多</string>
+    <string name="community_show_less">顯示更少</string>
+    <string name="community_spoiler_hide">隱藏</string>
+    <string name="community_show_reply_preview">顯示回覆預覽</string>
+    <string name="community_open_thread_to_read">打開討論串嚟睇</string>
+    <string name="community_comment_deleted_snackbar">已刪除留言</string>
+    <string name="community_comment_delete_failed">刪除唔到留言，請再試過。</string>
+    <string name="community_comment_not_found">喺討論串搵唔到呢則留言。</string>
+    <string name="community_offline_banner">你而家離線緊，顯示緊已儲存嘅留言。</string>
+    <string name="community_offline_thread_unavailable">你而家離線緊，重新連線先可以打開呢個討論串。</string>
+    <string name="community_empty_all_title">你嘅對話會喺呢度顯示</string>
+    <string name="community_empty_all_body">呢部裝置而家會儲存你嘅留言同回覆。當你重返相關討論串嗰陣，舊留言亦可能會顯示返出嚟。</string>
+    <string name="community_empty_posted_title">仲未有已儲存嘅留言</string>
+    <string name="community_empty_posted_body">你發表過嘅留言同回覆會喺呢度顯示。</string>
+    <string name="community_empty_replies_title">仲未有回覆</string>
+    <string name="community_empty_replies_body">有人回覆你嗰陣，你會喺呢度搵到佢哋嘅訊息。</string>
+    <string name="community_back_to_library">返去書櫃</string>
+    <plurals name="community_my_comments_unread_desc">
+        <item quantity="one">我嘅留言，%1$d 個未讀回覆</item>
+        <item quantity="other">我嘅留言，%1$d 個未讀回覆</item>
+    </plurals>
+    <plurals name="community_replies_segment_unread_desc">
+        <item quantity="one">回覆，%1$d 個未讀</item>
+        <item quantity="other">回覆，%1$d 個未讀</item>
+    </plurals>
 </resources>

@@ -85,7 +85,7 @@
     <string name="data_restored">Taastatud</string>
     <string name="favourites_category_empty">Tühi kategooria</string>
     <string name="protect_application_subtitle">Sisesta parool millega startida äppi</string>
-    <string name="remote_sources">Manga allikad</string>
+    <string name="remote_sources">Allikad</string>
     <string name="theme_name_sakura">Sakura</string>
     <string name="clear">Tühjenda</string>
     <string name="by_rating">Hinnang</string>
@@ -131,7 +131,7 @@
     <string name="chapters">Peatükid</string>
     <string name="appearance">Välimus</string>
     <string name="bookmark_remove">Eemalda järjehoidja</string>
-    <string name="search_hint">Sisestage manga pealkiri, žanr või allika nimi</string>
+    <string name="search_hint">Sisesta pealkiri, žanr, tüüp või allikas</string>
     <string name="disable_battery_optimization_summary">Aitab tausta uuenduste kontrollimisega</string>
     <string name="downloads">Alla laadimised</string>
     <string name="auth_not_supported_by">Sisselogimine %s ei ole toetatud</string>
@@ -150,7 +150,7 @@
     <string name="tracker_warning">Mõnedel seadmetel on erinev süsteemikäitumine, mis võib katkestada taustatööd.</string>
     <string name="network_error">Võrguviga</string>
     <string name="new_version_s">Uus versioon: %s</string>
-    <string name="no_manga_sources">Pole manga allikaid</string>
+    <string name="no_manga_sources">Allikad puuduvad</string>
     <string name="light">Valge</string>
     <string name="suggestions_excluded_genres_summary">Täpsusta žanrid, mida te ei soovi ettepanekutes näha</string>
     <string name="text_delete_local_manga">Kas kustutame \"%s\" nutiseadmest jäädavalt?</string>
@@ -218,7 +218,7 @@
     <string name="history_cleared">Ajalugu tühjendatud</string>
     <string name="size_s">Suurus: %s</string>
     <string name="reader_slider">Näita lehekülje vahetamise liugurit</string>
-    <string name="no_manga_sources_text">Lülita sisse manga allikaid, et lugeda mangat online</string>
+    <string name="no_manga_sources_text">Luba allikad, et lugeda mangasid, romaane ja raamatuid veebis</string>
     <string name="about">Rakenduse teave</string>
     <string name="undo">Tühista</string>
     <string name="zoom_mode_fit_center">Sobita keskele</string>
@@ -539,4 +539,234 @@
     <string name="default_tab">Vaikimisi vahekaart</string>
     <string name="reading_time_estimation_summary">Ajahinnang ei pruugi olla täpne</string>
     <string name="catalog">Kataloog</string>
+
+    <string name="manage_downloaded_content">Halda allalaaditud sisu</string>
+    <string name="manage_downloaded_content_summary">Sirvi, sordi ja puhasta allalaaditud mangat, raamatuid ja romaane</string>
+    <string name="manage_downloads_scanning">Allalaaditud sisu skannimine…</string>
+    <string name="manage_downloads_empty_title">Allalaaditud sisu puudub</string>
+    <string name="manage_downloads_empty_summary">Allalaaditud manga, raamatud ja romaanid ilmuvad siia, et näeksid, mis võtab ruumi, ja saaksid seda vabastada.</string>
+    <string name="manage_downloads_hero_label">Selles seadmes alla laaditud</string>
+    <string name="manage_downloads_type_manga">Manga</string>
+    <string name="manage_downloads_type_books">Raamatud ja romaanid</string>
+    <string name="manage_downloads_type_novel">Romaan</string>
+    <string name="manage_downloads_type_book">Raamat</string>
+    <string name="manage_downloads_type_book_format">%1$s-raamat</string>
+    <string name="manage_downloads_storage_split">Manga ning raamatute ja romaanide kasutatud salvestusruum</string>
+    <string name="manage_downloads_clean_read">Puhasta loetud peatükid</string>
+    <string name="manage_downloads_clean_read_parts">Puhasta loetud peatükid ja osad</string>
+    <string name="manage_downloads_delete_all">Kustuta kõik</string>
+    <string name="manage_downloads_search_hint">Otsi allalaadimisi</string>
+    <string name="manage_downloads_filter_all">Kõik</string>
+    <string name="manage_downloads_sort_oldest">Vanimad ees</string>
+    <string name="manage_downloads_sort_largest">Suurimad</string>
+    <string name="manage_downloads_sort_title">A–Z</string>
+    <string name="manage_downloads_select">Vali</string>
+    <string name="manage_downloads_select_all">Vali kõik</string>
+    <string name="manage_downloads_deselect_all">Tühista valik</string>
+    <string name="manage_downloads_select_item">Vali %1$s</string>
+    <string name="manage_downloads_delete_item">Kustuta %1$s</string>
+    <string name="manage_downloads_no_match_title">Sobivaid allalaadimisi pole</string>
+    <string name="manage_downloads_no_match_summary">Proovi teist otsingut või tüüpi.</string>
+    <string name="manage_downloads_show_everything">Kuva kõik allalaadimised</string>
+    <string name="manage_downloads_full_book_file">Täisraamatu fail</string>
+    <string name="manage_downloads_read_suffix">%1$s · %2$d loetud</string>
+    <string name="manage_downloads_manage_chapters">Halda peatükke</string>
+    <string name="manage_downloads_manage_parts">Halda osi</string>
+    <string name="manage_downloads_show_book_file">Kuva raamatu fail</string>
+    <string name="manage_downloads_to_free">%1$s vabastamiseks</string>
+    <string name="manage_downloads_clear_selection">Tühjenda valik</string>
+    <string name="manage_downloads_delete_manga_title">Kas kustutada manga?</string>
+    <string name="manage_downloads_delete_novel_title">Kas kustutada romaan?</string>
+    <string name="manage_downloads_delete_book_title">Kas kustutada raamat?</string>
+    <string name="manage_downloads_delete_item_message">„%1$s” eemaldatakse sellest seadmest ja vabaneb %2$s. Seda ei saa tagasi võtta.</string>
+    <string name="manage_downloads_delete_all_title">Kas kustutada kõik allalaadimised?</string>
+    <string name="manage_downloads_delete_all_manga_title">Kas kustutada kogu allalaaditud manga?</string>
+    <string name="manage_downloads_delete_all_books_title">Kas kustutada kõik allalaaditud raamatud ja romaanid?</string>
+    <string name="manage_downloads_select_read">Vali loetud</string>
+    <string name="manage_downloads_oldest_half">Vanim pool</string>
+    <string name="manage_downloads_selected_of">%1$d / %2$d valitud</string>
+    <string name="manage_downloads_no_chapters">Sellest allalaadimisest ei leitud eraldi peatükke.</string>
+    <string name="manage_downloads_no_parts">Sellest allalaadimisest ei leitud eraldi osi.</string>
+    <string name="manage_downloads_single_file_summary">See raamat on salvestatud ühe failina, mistõttu saab seda kustutada ainult tervikuna.</string>
+    <string name="manage_downloads_delete_entire_manga">Kustuta kogu manga</string>
+    <string name="manage_downloads_delete_entire_novel">Kustuta kogu romaan</string>
+    <string name="manage_downloads_pick_chapters">Vali kustutatavad peatükid</string>
+    <string name="manage_downloads_pick_parts">Vali kustutatavad osad</string>
+    <string name="manage_downloads_deleting">Kustutamine…</string>
+    <string name="manage_downloads_delete_failed">Valitud allalaadimisi ei õnnestunud kustutada</string>
+    <string name="manage_downloads_deleted_item">„%1$s” kustutatud · %2$s vabastatud</string>
+    <string name="manage_downloads_delete_item_failed">„%1$s” ei õnnestunud kustutada</string>
+    <string name="manage_downloads_nothing_to_clean">Pole midagi loetut puhastada</string>
+    <string name="manage_downloads_clean_failed">Loetud peatükke ei õnnestunud puhastada</string>
+    <string name="manage_downloads_delete_chapters_failed">Valitud peatükke ei õnnestunud kustutada</string>
+    <string name="manage_downloads_delete_parts_failed">Valitud osi ei õnnestunud kustutada</string>
+    <string name="book_parts">Osad</string>
+    <string name="book_format">Raamat</string>
+    <string name="single_book_file">Täisraamat</string>
+    <string name="part_d_of_d">Osa %1$d / %2$d</string>
+    <string name="no_book_parts">Osi pole</string>
+    <string name="book_parts_all">Kõik osad</string>
+    <string name="delete_book">Kustuta raamat</string>
+    <string name="save_book">Salvesta raamat / romaan</string>
+    <string name="saved_book">Salvestatud raamat</string>
+    <string name="this_book">See raamat</string>
+    <string name="download_option_whole_book">Terve raamat / romaan</string>
+    <string name="download_option_all_parts">Kõik osad (%s)</string>
+    <string name="book_parts_selection_hint">Kindlate osade allalaadimiseks hoia loendis osa all</string>
+    <string name="delete_read_parts">Kustuta loetud osad</string>
+    <string name="no_parts_deleted">Ühtegi osa ei kustutatud</string>
+    <string name="parts_will_removed_background">Valitud osad eemaldatakse taustal</string>
+    <plurals name="manage_downloads_item_count">
+        <item quantity="one">%1$d allalaadimine</item>
+        <item quantity="other">%1$d allalaadimist</item>
+    </plurals>
+    <plurals name="manage_downloads_selected_count">
+        <item quantity="one">%1$d valitud</item>
+        <item quantity="other">%1$d valitud</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_manga_count_title">
+        <item quantity="one">Kas kustutada %1$d manga?</item>
+        <item quantity="other">Kas kustutada %1$d mangat?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_books_count_title">
+        <item quantity="one">Kas kustutada %1$d raamat või romaan?</item>
+        <item quantity="other">Kas kustutada %1$d raamatut ja romaani?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_mixed_count_title">
+        <item quantity="one">Kas kustutada %1$d allalaadimine?</item>
+        <item quantity="other">Kas kustutada %1$d allalaadimist?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_message">
+        <item quantity="one">%1$d allalaadimine eemaldatakse sellest seadmest ja vabaneb %2$s. Seda ei saa tagasi võtta.</item>
+        <item quantity="other">%1$d allalaadimist eemaldatakse sellest seadmest ja vabaneb %2$s. Seda ei saa tagasi võtta.</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_chapters">
+        <item quantity="one">Kustuta %1$d peatükk</item>
+        <item quantity="other">Kustuta %1$d peatükki</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_parts">
+        <item quantity="one">Kustuta %1$d osa</item>
+        <item quantity="other">Kustuta %1$d osa</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_manga">
+        <item quantity="one">%1$d manga kustutatud · %2$s vabastatud</item>
+        <item quantity="other">%1$d mangat kustutatud · %2$s vabastatud</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_books">
+        <item quantity="one">%1$d raamat või romaan kustutatud · %2$s vabastatud</item>
+        <item quantity="other">%1$d raamatut ja romaani kustutatud · %2$s vabastatud</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_mixed">
+        <item quantity="one">%1$d allalaadimine kustutatud · %2$s vabastatud</item>
+        <item quantity="other">%1$d allalaadimist kustutatud · %2$s vabastatud</item>
+    </plurals>
+    <plurals name="manage_downloads_some_failed">
+        <item quantity="one">%1$d ei õnnestunud kustutada</item>
+        <item quantity="other">%1$d ei õnnestunud kustutada</item>
+    </plurals>
+    <plurals name="manage_downloads_cleaned_chapters">
+        <item quantity="one">%1$d loetud peatükk puhastatud</item>
+        <item quantity="other">%1$d loetud peatükki puhastatud</item>
+    </plurals>
+    <plurals name="manage_downloads_cleaned_chapters_parts">
+        <item quantity="one">%1$d loetud peatükk või osa puhastatud</item>
+        <item quantity="other">%1$d loetud peatükki ja osa puhastatud</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_chapters">
+        <item quantity="one">%1$d peatükk kustutatud · %2$s vabastatud</item>
+        <item quantity="other">%1$d peatükki kustutatud · %2$s vabastatud</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_parts">
+        <item quantity="one">%1$d osa kustutatud · %2$s vabastatud</item>
+        <item quantity="other">%1$d osa kustutatud · %2$s vabastatud</item>
+    </plurals>
+    <plurals name="book_parts">
+        <item quantity="one">%1$d osa</item>
+        <item quantity="other">%1$d osa</item>
+    </plurals>
+
+    <string name="community_avatar">Profiilipilt</string>
+    <string name="community_avatar_summary">Kohanda oma avatari kommentaarides</string>
+    <string name="community_avatar_pending">Salvestatud sellesse seadmesse — sünkroonitakse automaatselt, kui server on valmis</string>
+    <string name="community_avatar_pending_summary">%1$s — ootab sünkroonimist</string>
+    <string name="community_avatar_title">Profiilipilt</string>
+    <string name="community_avatar_onboarding_title">Vali oma profiilipilt</string>
+    <string name="community_avatar_onboarding_body">Kohanda avatari, mida näidatakse sinu kommentaaride kõrval. Saad seda igal ajal kogukonna seadetes muuta.</string>
+    <string name="community_avatar_prompt_title">Uus: kohandatud profiilipildid</string>
+    <string name="community_avatar_prompt_body">Isikupärasta oma välimust kogukonna kommentaarides Kototoro, kasside, fantaasiategelaste ja kaaslastega.</string>
+    <string name="community_avatar_shuffle">Sega</string>
+    <string name="community_avatar_presets">Eelseaded</string>
+    <string name="community_avatar_preview_comment">Lõpetasin just selle peatüki!</string>
+    <string name="community_avatar_supporter_collection">Toetajate kollektsioon</string>
+    <string name="community_avatar_supporter_colors">Toetajate värvid</string>
+    <string name="community_avatar_crown">Kroon</string>
+    <string name="community_avatar_crown_off">Väljas</string>
+    <string name="community_avatar_crown_on">Peakroon</string>
+    <string name="community_avatar_frame">Raam</string>
+    <string name="community_avatar_supporter_title">Väike tänuavaldus toetajatele.</string>
+    <string name="community_avatar_supporter_body">Vaata eelvaadet vabalt või toeta projekti, et seda avatari kasutada.</string>
+    <string name="community_avatar_use_free">Kasuta tasuta versiooni</string>
+    <string name="community_avatar_support_action">Toeta projekti</string>
+    <string name="community_avatar_supporter_removed">See kujundus on saadaval toetajatele. Sinu tasuta avatar on endiselt kasutamiseks valmis.</string>
+    <string name="community_sponsor_perk">Väikese tänuna saavad toetajad eksklusiivsed avatari raamid, peakroonid, värvid ja tarvikud.</string>
+    <string name="community_donation_reminder">Kotatsu-Redo on tasuta ja reklaamivaba. Kõik annetused lähevad projektile. Väikese tänuna saavad toetajad oma avatare eksklusiivsete kujundustega isikupärastada.</string>
+    <string name="no_manga_sources_found">Päringule vastavaid allikaid ei leitud</string>
+    <string name="opds_catalogues_short">OPDS</string>
+    <string name="tracked_series">Kõik jälgitavad sarjad</string>
+    <string name="tracked_series_summary">Vaata kõiki sünkroonitud kirjeid oma jälgijates</string>
+    <string name="all">Kõik</string>
+    <string name="books_and_novels">Raamatud ja romaanid</string>
+    <string name="comics_and_manga">Mangad ja koomiksid</string>
+    <string name="content_type_novels_plural">Romaanid</string>
+    <string name="content_type_books_plural">Raamatud</string>
+    <string name="sources_catalog_show_all_languages">Kuva kõik keeled</string>
+    <string name="opds_browse_online_sources">Sirvi veebipõhiseid raamatute ja romaanide allikaid</string>
+    <string name="cover_background_style">Kaanepildi tausta stiil</string>
+    <string name="cover_bg_style_balanced_bleed">Tasakaalustatud hajutus</string>
+    <string name="cover_bg_style_framed_glow">Raamitud kuma</string>
+    <string name="cover_bg_style_classic_header">Klassikaline päis</string>
+    <string name="cover_background_blur">Kaanepildi tausta hägusus</string>
+    <string name="cover_background_brightness">Kaanepildi tausta heledus</string>
+    <string name="cover_background_bottom_bleed">Alumise ala värvikuma</string>
+    <string name="cover_background_bottom_bleed_summary">Lase kaanepildi õrnal toonil alumise paneeli taha tõusta</string>
+    <string name="community_my_comments">Minu kommentaarid</string>
+    <string name="community_my_comments_overflow_unread">Minu kommentaarid · %1$d uut</string>
+    <string name="community_segment_posted">Postitatud</string>
+    <string name="community_mark_all_replies_read">Märgi kõik vastused loetuks</string>
+    <string name="community_mark_as_read">Märgi loetuks</string>
+    <string name="community_all_caught_up">Kõik loetud</string>
+    <string name="community_author_you">Sina</string>
+    <string name="community_your_reply">Sinu vastus</string>
+    <string name="community_replied_to_you">Vastas sulle</string>
+    <string name="community_new_badge">Uus</string>
+    <string name="community_unread_reply_state">Lugemata vastus</string>
+    <string name="community_open_thread">Ava lõim</string>
+    <string name="community_unknown_series">Tundmatu sari</string>
+    <string name="community_chapter_short">Ptk %1$s</string>
+    <string name="community_chapter_generic">Peatükk</string>
+    <string name="community_show_more">Kuva rohkem</string>
+    <string name="community_show_less">Kuva vähem</string>
+    <string name="community_spoiler_hide">Peida</string>
+    <string name="community_show_reply_preview">Kuva vastuse eelvaade</string>
+    <string name="community_open_thread_to_read">Ava lõim lugemiseks</string>
+    <string name="community_comment_deleted_snackbar">Kommentaar kustutatud</string>
+    <string name="community_comment_delete_failed">Kommentaari ei õnnestunud kustutada. Proovi uuesti.</string>
+    <string name="community_comment_not_found">Seda kommentaari ei leitud lõimest.</string>
+    <string name="community_offline_banner">Oled võrguühenduseta. Kuvatakse salvestatud kommentaare.</string>
+    <string name="community_offline_thread_unavailable">Oled võrguühenduseta. Ühenda uuesti, et see lõim avada.</string>
+    <string name="community_empty_all_title">Sinu vestlused ilmuvad siia</string>
+    <string name="community_empty_all_body">See seade salvestab nüüd sinu kommentaarid ja vastused. Vanemad kommentaarid võivad ilmuda, kui külastad nende lõimi uuesti.</string>
+    <string name="community_empty_posted_title">Ühtegi kommentaari pole veel salvestatud</string>
+    <string name="community_empty_posted_body">Postitatud kommentaarid ja vastused ilmuvad siia.</string>
+    <string name="community_empty_replies_title">Vastuseid veel pole</string>
+    <string name="community_empty_replies_body">Kui keegi sulle vastab, leiad tema sõnumi siit.</string>
+    <string name="community_back_to_library">Tagasi kogusse</string>
+    <plurals name="community_my_comments_unread_desc">
+        <item quantity="one">Minu kommentaarid, %1$d lugemata vastus</item>
+        <item quantity="other">Minu kommentaarid, %1$d lugemata vastust</item>
+    </plurals>
+    <plurals name="community_replies_segment_unread_desc">
+        <item quantity="one">Vastused, %1$d lugemata</item>
+        <item quantity="other">Vastused, %1$d lugemata</item>
+    </plurals>
 </resources>

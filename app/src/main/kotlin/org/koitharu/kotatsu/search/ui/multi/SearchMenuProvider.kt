@@ -56,6 +56,7 @@ class SearchMenuProvider(
 			activity.router.openSearch(
 				query = viewModel.query,
 				kind = newKind,
+				contentFilter = viewModel.contentFilter.value,
 			)
 			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
 				activity.overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out, 0)

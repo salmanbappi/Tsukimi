@@ -42,6 +42,86 @@
 
 	<!-- Widget styles -->
 
+	<!--
+		AppCompat lays the query field out as a fixed 36dp box inside a 48dp search bar and leaves it
+		on TextView's default TOP gravity, so the query sits high in the field - noticeably above the
+		line the clear and overflow icons sit on, with a wide gap down to the underline. Google Sans's
+		taller ascent makes it worse than it is with Roboto.
+
+		SearchView exposes no attribute for the inner field, but SearchAutoComplete is constructed with
+		autoCompleteTextViewStyle as its default style, so this is the one hook that reaches it. Setting
+		it theme-wide covers every inline search in the app rather than the one screen it was reported
+		on. The only other AutoCompleteTextViews here are the settings preference dialogs, where the
+		field is wrap_content and vertical gravity has nothing to do; TextInputLayout's exposed dropdown
+		menus are unaffected, as they set this attribute through their own theme overlay.
+	-->
+	<style name="Widget.Kotatsu.AutoCompleteTextView" parent="Widget.AppCompat.AutoCompleteTextView">
+		<item name="android:gravity">center_vertical|start</item>
+	</style>
+
+	<!--
+		Search and text fields on the Expressive theme (issue #381).
+
+		With includeFontPadding on, which is the default, a line runs from the font's bounding box top
+		to its bottom rather than from its ascent to its descent. Google Sans's box is -989..1263 units
+		against an ascent/descent of 966/286, so a padded line is 2.25em tall, with almost a full em
+		of empty space below the baseline. Roboto's box adds only a sliver, which is why the default
+		themes never showed this. That bottom-heavy line is what puts search text high:
+
+		- AppCompat's SearchView query field (toolbar search in a source, settings, chapters, etc.)
+		  is a fixed 36dp box. The padded line is taller than that, so center_vertical has no room
+		  to work. The field then scrolls to keep the cursor's line in view, which pushes the text
+		  further up, and the magnifier in the hint is bottom-aligned to the empty band, so it drops
+		  below the word.
+		- Where the field is tall enough (the main Material SearchView, the text reader's search
+		  pill, a TextInputLayout box), the padded line does get centred, but the baseline lands
+		  only 0.14em below the middle, so the letters sit about 0.22em above the icons next to them.
+
+		Without the padding a line is ascent + descent, which centres Google Sans's capitals as
+		closely as Roboto's padded line centres Roboto's. Like Widget.Kotatsu.TextView, the attribute
+		has to be on the widget style rather than the text appearance, and each of these widgets
+		resolves its own default style, so each one needs its own entry in ThemeOverlay.Kotatsu.Expressive.
+		The default themes keep the platform default.
+	-->
+	<style name="Widget.Kotatsu.AutoCompleteTextView.Expressive">
+		<item name="android:includeFontPadding">false</item>
+	</style>
+
+	<!-- Bare <EditText>s: the Material SearchView's query field, the text reader's search and
+	     chapter filter fields, and the input fields in preference and alert dialogs. -->
+	<style name="Widget.Kotatsu.EditText.Expressive" parent="Widget.AppCompat.EditText">
+		<item name="android:includeFontPadding">false</item>
+	</style>
+
+	<!-- TextInputLayout sets editTextStyle again in its own materialThemeOverlay, so the field
+	     inside it never sees the theme's editTextStyle. These carry the setting through that
+	     overlay for the two box styles the app reaches through theme attributes: outlined, the
+	     default, used by the text reader's search dialog among others, and dense filled, used by
+	     the genre search sheet. -->
+	<style name="Widget.Kotatsu.TextInputLayout.OutlinedBox.Expressive" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+		<item name="materialThemeOverlay">@style/ThemeOverlay.Kotatsu.TextInputEditText.OutlinedBox.Expressive</item>
+	</style>
+
+	<style name="ThemeOverlay.Kotatsu.TextInputEditText.OutlinedBox.Expressive" parent="ThemeOverlay.Material3.TextInputEditText.OutlinedBox">
+		<item name="editTextStyle">@style/Widget.Kotatsu.TextInputEditText.OutlinedBox.Expressive</item>
+	</style>
+
+	<style name="Widget.Kotatsu.TextInputEditText.OutlinedBox.Expressive" parent="Widget.Material3.TextInputEditText.OutlinedBox">
+		<item name="android:includeFontPadding">false</item>
+	</style>
+
+	<style name="Widget.Kotatsu.TextInputLayout.FilledBox.Dense.Expressive" parent="Widget.Material3.TextInputLayout.FilledBox.Dense">
+		<item name="materialThemeOverlay">@style/ThemeOverlay.Kotatsu.TextInputEditText.FilledBox.Dense.Expressive</item>
+	</style>
+
+	<style name="ThemeOverlay.Kotatsu.TextInputEditText.FilledBox.Dense.Expressive" parent="ThemeOverlay.Material3.TextInputEditText.FilledBox.Dense">
+		<item name="editTextStyle">@style/Widget.Kotatsu.TextInputEditText.FilledBox.Dense.Expressive</item>
+	</style>
+
+	<style name="Widget.Kotatsu.TextInputEditText.FilledBox.Dense.Expressive" parent="Widget.Material3.TextInputEditText.FilledBox.Dense">
+		<item name="android:includeFontPadding">false</item>
+	</style>
+
 	<style name="Widget.Kotatsu.SearchView" parent="@style/Widget.AppCompat.SearchView">
 		<item name="iconifiedByDefault">false</item>
 		<item name="searchIcon">@null</item>
@@ -127,6 +207,150 @@
 		<item name="closeIconVisible">true</item>
 		<item name="closeIcon">@drawable/ic_expand_more</item>
 		<item name="chipIconVisible">true</item>
+	</style>
+
+	<style name="ShapeAppearance.Kotatsu.DetailsChip.Expressive" parent="">
+		<item name="cornerFamily">rounded</item>
+		<item name="cornerSize">20dp</item>
+	</style>
+
+	<style name="TextAppearance.Kotatsu.Details.Title.Expressive" parent="TextAppearance.Material3.TitleLarge">
+		<item name="fontFamily">@font/google_sans_bold</item>
+		<item name="android:fontFamily">@font/google_sans_bold</item>
+		<item name="android:textStyle">bold</item>
+	</style>
+
+	<style name="TextAppearance.Kotatsu.Details.MetadataLabel.Expressive" parent="TextAppearance.Material3.TitleSmall">
+		<item name="fontFamily">@font/google_sans_bold</item>
+		<item name="android:fontFamily">@font/google_sans_bold</item>
+		<item name="android:textStyle">bold</item>
+	</style>
+
+	<style name="TextAppearance.Kotatsu.Details.Chip.Expressive" parent="TextAppearance.Material3.LabelLarge">
+		<item name="fontFamily">@font/google_sans_bold</item>
+		<item name="android:fontFamily">@font/google_sans_bold</item>
+		<item name="android:textStyle">bold</item>
+	</style>
+
+	<style name="Widget.Kotatsu.Details.FavoriteChip.Expressive" parent="Widget.Kotatsu.Chip.Dropdown">
+		<item name="android:textAppearance">@style/TextAppearance.Kotatsu.Details.Chip.Expressive</item>
+		<item name="android:textColor">?attr/colorOnPrimaryContainer</item>
+		<item name="chipBackgroundColor">?attr/colorPrimaryContainer</item>
+		<item name="chipIconTint">?attr/colorOnPrimaryContainer</item>
+		<item name="closeIconTint">?attr/colorOnPrimaryContainer</item>
+		<item name="chipStrokeWidth">0dp</item>
+		<item name="chipMinHeight">40dp</item>
+		<item name="shapeAppearance">@style/ShapeAppearance.Kotatsu.DetailsChip.Expressive</item>
+	</style>
+
+	<style name="Widget.Kotatsu.Details.TagChip.Expressive" parent="Widget.Kotatsu.Chip">
+		<item name="android:textAppearance">@style/TextAppearance.Kotatsu.Details.Chip.Expressive</item>
+		<item name="android:textColor">?attr/colorOnSecondaryContainer</item>
+		<item name="chipBackgroundColor">?attr/colorSecondaryContainer</item>
+		<item name="chipStrokeWidth">0dp</item>
+		<item name="chipMinHeight">40dp</item>
+		<item name="shapeAppearance">@style/ShapeAppearance.Kotatsu.DetailsChip.Expressive</item>
+	</style>
+
+	<style name="ShapeAppearance.Kotatsu.Details.ChapterCard" parent="">
+		<item name="cornerFamily">rounded</item>
+		<item name="cornerSize">20dp</item>
+	</style>
+
+	<style name="Widget.Kotatsu.Details.ChapterCard" parent="Widget.Material3.CardView.Filled">
+		<item name="cardBackgroundColor">@android:color/transparent</item>
+		<item name="cardElevation">0dp</item>
+		<item name="strokeWidth">0dp</item>
+		<item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.Material3.Corner.None</item>
+	</style>
+
+	<style name="Widget.Kotatsu.Details.ChapterCard.Expressive" parent="Widget.Material3.CardView.Filled">
+		<item name="cardBackgroundColor">?attr/colorSurfaceContainerLow</item>
+		<item name="cardElevation">0dp</item>
+		<item name="rippleColor">?attr/colorPrimary</item>
+		<item name="strokeWidth">0dp</item>
+		<item name="shapeAppearance">@style/ShapeAppearance.Kotatsu.Details.ChapterCard</item>
+	</style>
+
+	<style name="Widget.Kotatsu.Details.ChapterGridCard" parent="Widget.Material3.CardView.Outlined" />
+
+	<style name="Widget.Kotatsu.Details.ChapterGridCard.Expressive" parent="Widget.Material3.CardView.Filled">
+		<item name="cardBackgroundColor">?attr/colorSurfaceContainer</item>
+		<item name="cardElevation">0dp</item>
+		<item name="rippleColor">?attr/colorPrimary</item>
+		<item name="strokeWidth">0dp</item>
+		<item name="shapeAppearance">@style/ShapeAppearance.Kotatsu.Details.ChapterCard</item>
+	</style>
+
+	<style name="Widget.Kotatsu.Details.ChapterStatus.Bookmark" parent="">
+		<item name="android:layout_width">wrap_content</item>
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:layout_marginEnd">?android:attr/listPreferredItemPaddingEnd</item>
+	</style>
+
+	<style name="Widget.Kotatsu.Details.ChapterStatus.Bookmark.Expressive">
+		<item name="android:layout_width">36dp</item>
+		<item name="android:layout_height">36dp</item>
+		<item name="android:layout_marginEnd">8dp</item>
+		<item name="android:background">@drawable/bg_chapter_bookmark_status</item>
+		<item name="android:padding">8dp</item>
+		<item name="android:tint">?attr/colorOnSecondaryContainer</item>
+	</style>
+
+	<style name="Widget.Kotatsu.Details.ChapterStatus.Download" parent="Widget.Kotatsu.Details.ChapterStatus.Bookmark" />
+
+	<style name="Widget.Kotatsu.Details.ChapterStatus.Download.Expressive">
+		<item name="android:layout_width">36dp</item>
+		<item name="android:layout_height">36dp</item>
+		<item name="android:layout_marginEnd">8dp</item>
+		<item name="android:background">@drawable/bg_chapter_download_status</item>
+		<item name="android:padding">8dp</item>
+		<item name="android:tint">?attr/colorOnTertiaryContainer</item>
+	</style>
+
+	<style name="Widget.Kotatsu.Details.ChapterStatus.New" parent="">
+		<item name="android:layout_width">wrap_content</item>
+		<item name="android:layout_height">wrap_content</item>
+		<item name="android:visibility">gone</item>
+	</style>
+
+	<style name="Widget.Kotatsu.Details.ChapterStatus.New.Expressive">
+		<item name="android:layout_width">32dp</item>
+		<item name="android:layout_height">32dp</item>
+		<item name="android:layout_marginEnd">8dp</item>
+		<item name="android:background">@drawable/bg_chapter_new_status</item>
+		<item name="android:padding">7dp</item>
+		<item name="android:tint">?attr/colorOnErrorContainer</item>
+		<item name="android:visibility">gone</item>
+	</style>
+
+	<style name="Widget.Kotatsu.Details.ReadSplitButton" parent="Widget.Material3.MaterialSplitButton" />
+
+	<style name="Widget.Kotatsu.Details.ReadSplitButton.Expressive" parent="Widget.Material3.MaterialSplitButton">
+		<item name="android:spacing">3dp</item>
+		<item name="android:paddingTop">6dp</item>
+		<item name="android:paddingBottom">6dp</item>
+	</style>
+
+	<style name="Widget.Kotatsu.Details.ReadButton" parent="Widget.Material3.SplitButton.LeadingButton.Filled">
+		<item name="android:minWidth">@dimen/read_button_min_width</item>
+	</style>
+
+	<style name="Widget.Kotatsu.Details.ReadButton.Expressive" parent="Widget.Material3.SplitButton.LeadingButton.Filled">
+		<item name="android:includeFontPadding">false</item>
+		<item name="android:minHeight">56dp</item>
+		<item name="android:minWidth">104dp</item>
+		<item name="android:textAppearance">@style/TextAppearance.Kotatsu.Details.Chip.Expressive</item>
+		<item name="iconPadding">8dp</item>
+		<item name="iconSize">22dp</item>
+	</style>
+
+	<style name="Widget.Kotatsu.Details.ReadMenuButton" parent="Widget.Material3.SplitButton.IconButton.Filled" />
+
+	<style name="Widget.Kotatsu.Details.ReadMenuButton.Expressive" parent="Widget.Material3.SplitButton.IconButton.Filled">
+		<item name="android:minHeight">56dp</item>
+		<item name="android:minWidth">56dp</item>
+		<item name="iconSize">24dp</item>
 	</style>
 
 	<style name="Widget.Kotatsu.Button.More" parent="Widget.Material3.Button.TextButton">
@@ -543,6 +767,28 @@
 
 	<!-- Shapes -->
 
+	<!--
+	  The community row's two controls, shaped so they are told apart before they are read.
+
+	  Expressive's point is that shape is information, not decoration. A score is a value on a scale,
+	  so it gets the stadium every M3 value-carrying control has. Comments are a place you go and a
+	  thing people said, so the button is a speech bubble: three generous corners and one cut back -
+	  the same broken corner a reply container uses in the sheet, so the shape means the same thing in
+	  both places.
+	-->
+	<style name="ShapeAppearanceOverlay.Kotatsu.Community.Score" parent="">
+		<item name="cornerFamily">rounded</item>
+		<item name="cornerSize">50%</item>
+	</style>
+
+	<style name="ShapeAppearanceOverlay.Kotatsu.Community.Comments" parent="">
+		<item name="cornerFamily">rounded</item>
+		<item name="cornerSizeTopLeft">18dp</item>
+		<item name="cornerSizeTopRight">18dp</item>
+		<item name="cornerSizeBottomRight">18dp</item>
+		<item name="cornerSizeBottomLeft">6dp</item>
+	</style>
+
 	<style name="ShapeAppearanceOverlay.Kotatsu.Cover" parent="">
 		<item name="cornerSize">12dp</item>
 	</style>
@@ -553,6 +799,12 @@
 
 	<style name="ShapeAppearanceOverlay.Kotatsu.Cover.Small" parent="">
 		<item name="cornerSize">4dp</item>
+	</style>
+
+	<!-- Cover thumbnail inside the "content unavailable" dialog: rounder than a list cover so it sits
+	     comfortably against the dialog's own corner radius. -->
+	<style name="ShapeAppearanceOverlay.Kotatsu.Cover.Large" parent="">
+		<item name="cornerSize">20dp</item>
 	</style>
 
 	<style name="ShapeAppearanceOverlay.Kotatsu.Circle" parent="">

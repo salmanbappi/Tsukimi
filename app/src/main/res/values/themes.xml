@@ -60,6 +60,9 @@
 		<item name="sideSheetDialogTheme">@style/ThemeOverlay.Kotatsu.SideSheetDialog</item>
 		<item name="recyclerViewStyle">@style/Widget.Kotatsu.RecyclerView</item>
 		<item name="android:dropDownSpinnerStyle">@style/Widget.Kotatsu.Spinner.DropDown</item>
+		<!-- Centres the query text inside inline SearchViews; see the style for why it goes through
+		     autoCompleteTextViewStyle. -->
+		<item name="autoCompleteTextViewStyle">@style/Widget.Kotatsu.AutoCompleteTextView</item>
 		<item name="switchPreferenceCompatStyle">@style/Preference.SwitchPreferenceCompat.M3</item>
 		<item name="circularProgressIndicatorStyle">@style/Widget.Kotatsu.CircularProgressIndicator</item>
 		<item name="linearProgressIndicatorStyle">@style/Widget.Kotatsu.LinearProgressIndicator</item>
@@ -75,6 +78,22 @@
 		<item name="gridTitleTextAppearanceSmall">@style/TextAppearance.Kotatsu.GridTitle.Small</item>
 		<item name="readingProgressStyle">@style/ProgressDrawable</item>
 		<item name="mangaGridSpacing">@dimen/manga_grid_spacing</item>
+		<item name="detailsTitleTextAppearance">?attr/textAppearanceTitleLarge</item>
+		<item name="detailsMetadataLabelTextAppearance">?attr/textAppearanceTitleSmall</item>
+		<item name="detailsFavoriteChipStyle">@style/Widget.Kotatsu.Chip.Dropdown</item>
+		<item name="detailsTagChipStyle">@style/Widget.Kotatsu.Chip</item>
+		<item name="detailsChapterListItemStyle">@style/Widget.Kotatsu.Details.ChapterCard</item>
+		<item name="detailsChapterGridItemStyle">@style/Widget.Kotatsu.Details.ChapterGridCard</item>
+		<item name="detailsChapterTitleTextAppearance">?attr/textAppearanceBodyLarge</item>
+		<item name="detailsChapterSupportingTextAppearance">?attr/textAppearanceBodySmall</item>
+		<item name="detailsChapterBookmarkIconStyle">@style/Widget.Kotatsu.Details.ChapterStatus.Bookmark</item>
+		<item name="detailsChapterDownloadIconStyle">@style/Widget.Kotatsu.Details.ChapterStatus.Download</item>
+		<item name="detailsChapterNewIndicatorStyle">@style/Widget.Kotatsu.Details.ChapterStatus.New</item>
+		<item name="detailsChapterItemMarginHorizontal">0dp</item>
+		<item name="detailsChapterItemMarginVertical">0dp</item>
+		<item name="detailsReadSplitButtonStyle">@style/Widget.Kotatsu.Details.ReadSplitButton</item>
+		<item name="detailsReadLeadingButtonStyle">@style/Widget.Kotatsu.Details.ReadButton</item>
+		<item name="detailsReadMenuButtonStyle">@style/Widget.Kotatsu.Details.ReadMenuButton</item>
 
 		<!-- Custom views -->
 		<item name="fastScrollerStyle">@style/Widget.Kotatsu.FastScroller</item>
@@ -100,6 +119,40 @@
 		<item name="android:statusBarColor">@android:color/transparent</item>
 		<item name="android:navigationBarColor">@android:color/transparent</item>
 		<item name="android:windowActionBar">false</item>
+		<item name="android:backgroundDimEnabled">false</item>
+	</style>
+
+	<!--
+		Host for the ACRA crash dialog. The activity itself is invisible; the AlertDialog inside draws
+		everything and provides its own scrim. Inherits Theme.Kotatsu so the dialog picks up the app's
+		colours and follows dark mode, instead of ACRA's default light @android:style/Theme.Dialog.
+	-->
+	<!--
+		Reading Wrap host. Translucent in the manifest so its popup floats over the screen that
+		opened it; the overlay is applied again after the user's colour scheme in onCreate.
+	-->
+	<style name="Theme.Kotatsu.Wrap" parent="Theme.Kotatsu">
+		<item name="android:windowIsTranslucent">true</item>
+		<item name="android:windowBackground">@android:color/transparent</item>
+		<item name="android:windowNoTitle">true</item>
+		<item name="android:windowContentOverlay">@null</item>
+		<item name="android:backgroundDimEnabled">false</item>
+		<item name="android:windowAnimationStyle">@null</item>
+	</style>
+
+	<style name="ThemeOverlay.Kotatsu.WrapWindow" parent="">
+		<item name="android:windowIsTranslucent">true</item>
+		<item name="android:windowBackground">@android:color/transparent</item>
+		<item name="android:backgroundDimEnabled">false</item>
+		<item name="android:windowAnimationStyle">@null</item>
+	</style>
+
+	<style name="Theme.Kotatsu.CrashDialog" parent="Theme.Kotatsu">
+		<item name="android:windowBackground">@android:color/transparent</item>
+		<item name="android:windowIsTranslucent">true</item>
+		<item name="android:windowNoTitle">true</item>
+		<item name="android:windowContentOverlay">@null</item>
+		<item name="android:windowAnimationStyle">@null</item>
 		<item name="android:backgroundDimEnabled">false</item>
 	</style>
 
@@ -137,6 +190,13 @@
 		     keeps control of its margins and navigation icon. -->
 		<item name="materialSearchBarStyle">@style/Widget.Kotatsu.SearchBar.AppBarWithSearch</item>
 		<item name="materialSearchViewStyle">@style/Widget.Material3Expressive.SearchView.AppBarWithSearch</item>
+		<!-- Search and text fields without Google Sans's font padding, which otherwise lifts the
+		     text above the icons beside it; see Widget.Kotatsu.AutoCompleteTextView.Expressive.
+		     textInputStyle points at textInputOutlinedStyle, so default TextInputLayouts follow. -->
+		<item name="autoCompleteTextViewStyle">@style/Widget.Kotatsu.AutoCompleteTextView.Expressive</item>
+		<item name="editTextStyle">@style/Widget.Kotatsu.EditText.Expressive</item>
+		<item name="textInputOutlinedStyle">@style/Widget.Kotatsu.TextInputLayout.OutlinedBox.Expressive</item>
+		<item name="textInputFilledDenseStyle">@style/Widget.Kotatsu.TextInputLayout.FilledBox.Dense.Expressive</item>
 
 		<!-- FAB - Expressive shapes with primary container colors -->
 		<item name="floatingActionButtonStyle">@style/Widget.Material3Expressive.FloatingActionButton</item>
@@ -223,6 +283,22 @@
 		<item name="textAppearanceLabelLarge">@style/TextAppearance.Kotatsu.Sans.LabelLarge</item>
 		<item name="textAppearanceLabelMedium">@style/TextAppearance.Kotatsu.Sans.LabelMedium</item>
 		<item name="textAppearanceLabelSmall">@style/TextAppearance.Kotatsu.Sans.LabelSmall</item>
+		<item name="detailsTitleTextAppearance">@style/TextAppearance.Kotatsu.Details.Title.Expressive</item>
+		<item name="detailsMetadataLabelTextAppearance">@style/TextAppearance.Kotatsu.Details.MetadataLabel.Expressive</item>
+		<item name="detailsFavoriteChipStyle">@style/Widget.Kotatsu.Details.FavoriteChip.Expressive</item>
+		<item name="detailsTagChipStyle">@style/Widget.Kotatsu.Details.TagChip.Expressive</item>
+		<item name="detailsChapterListItemStyle">@style/Widget.Kotatsu.Details.ChapterCard.Expressive</item>
+		<item name="detailsChapterGridItemStyle">@style/Widget.Kotatsu.Details.ChapterGridCard.Expressive</item>
+		<item name="detailsChapterTitleTextAppearance">?attr/textAppearanceTitleMedium</item>
+		<item name="detailsChapterSupportingTextAppearance">?attr/textAppearanceBodySmall</item>
+		<item name="detailsChapterBookmarkIconStyle">@style/Widget.Kotatsu.Details.ChapterStatus.Bookmark.Expressive</item>
+		<item name="detailsChapterDownloadIconStyle">@style/Widget.Kotatsu.Details.ChapterStatus.Download.Expressive</item>
+		<item name="detailsChapterNewIndicatorStyle">@style/Widget.Kotatsu.Details.ChapterStatus.New.Expressive</item>
+		<item name="detailsChapterItemMarginHorizontal">8dp</item>
+		<item name="detailsChapterItemMarginVertical">3dp</item>
+		<item name="detailsReadSplitButtonStyle">@style/Widget.Kotatsu.Details.ReadSplitButton.Expressive</item>
+		<item name="detailsReadLeadingButtonStyle">@style/Widget.Kotatsu.Details.ReadButton.Expressive</item>
+		<item name="detailsReadMenuButtonStyle">@style/Widget.Kotatsu.Details.ReadMenuButton.Expressive</item>
 		<item name="android:fontFamily">@font/google_sans</item>
 		<item name="fontFamily">@font/google_sans</item>
 		<!-- Strips the extra band Google Sans's metrics add above and below every line. -->

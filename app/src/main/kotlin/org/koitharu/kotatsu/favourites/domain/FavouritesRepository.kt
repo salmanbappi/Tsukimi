@@ -1,20 +1,28 @@
 package org.koitharu.kotatsu.favourites.domain
 
+import android.content.Context
 import androidx.room.withTransaction
 import dagger.Reusable
+import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
+import kotlinx.coroutines.withContext
 import org.koitharu.kotatsu.core.db.MangaDatabase
 import org.koitharu.kotatsu.core.db.TABLE_FAVOURITES
 import org.koitharu.kotatsu.core.db.TABLE_FAVOURITE_CATEGORIES
+import org.koitharu.kotatsu.core.db.entity.MangaState
 import org.koitharu.kotatsu.core.db.entity.toEntities
 import org.koitharu.kotatsu.core.db.entity.toEntity
 import org.koitharu.kotatsu.core.db.entity.toMangaList
+import org.koitharu.kotatsu.core.model.BOOK_CONTENT_TYPE
 import org.koitharu.kotatsu.core.model.FavouriteCategory
+import org.koitharu.kotatsu.core.model.LibraryQueryMatcher
+import org.koitharu.kotatsu.core.model.unwrap
 import org.koitharu.kotatsu.core.model.toMangaSources
 import org.koitharu.kotatsu.core.ui.util.ReversibleHandle
 import org.koitharu.kotatsu.core.util.ext.mapItems
@@ -25,16 +33,23 @@ import org.koitharu.kotatsu.favourites.data.toMangaList
 import org.koitharu.kotatsu.favourites.domain.model.Cover
 import org.koitharu.kotatsu.list.domain.ListFilterOption
 import org.koitharu.kotatsu.list.domain.ListSortOrder
+import org.koitharu.kotatsu.parsers.model.ContentType
 import org.koitharu.kotatsu.parsers.model.Manga
 import org.koitharu.kotatsu.parsers.model.MangaSource
+import org.koitharu.kotatsu.parsers.model.MangaState
+import org.koitharu.kotatsu.parsers.model.ParserMangaSource
 import org.koitharu.kotatsu.parsers.util.levenshteinDistance
 import org.koitharu.kotatsu.search.domain.SearchKind
+import org.koitharu.kotatsu.sync.domain.SyncController
+import java.util.EnumSet
 import javax.inject.Inject
 
 @Reusable
 class FavouritesRepository @Inject constructor(
 	private val db: MangaDatabase,
 	private val localObserver: LocalFavoritesObserver,
+	private val syncController: SyncController,
+	@ApplicationContext private val context: Context,
 ) {
 
 	suspend fun getAllManga(): List<Manga> {
@@ -60,12 +75,27 @@ class FavouritesRepository @Inject constructor(
 		return entities.toMangaList()
 	}
 
-	fun observeAll(order: ListSortOrder, filterOptions: Set<ListFilterOption>, limit: Int): Flow<List<Manga>> {
+	fun observeAll(
+		order: ListSortOrder,
+		filterOptions: Set<ListFilterOption>,
+		limit: Int,
+		searchQuery: String = "",
+	): Flow<List<Manga>> {
 		if (ListFilterOption.Downloaded in filterOptions) {
-			return localObserver.observeAll(order, filterOptions, limit)
+			return localObserver.observeAll(order, filterOptions, limit).filterByQuery(searchQuery)
 		}
-		return db.getFavouritesDao().observeAll(order, filterOptions, limit)
+		return db.getFavouritesDao().observeAll(order, filterOptions, limit, searchQuery, context)
 			.map { it.toMangaList() }
+	}
+
+	/**
+	 * The on-device observer reads the filesystem index rather than the favourites table, so it cannot
+	 * take a SQL predicate; narrow it in memory instead.
+	 */
+	private fun Flow<List<Manga>>.filterByQuery(query: String): Flow<List<Manga>> = if (query.isEmpty()) {
+		this
+	} else {
+		map { list -> list.filter { LibraryQueryMatcher.matchesManga(it, query, context) } }
 	}
 
 	suspend fun getManga(categoryId: Long): List<Manga> {
@@ -77,18 +107,24 @@ class FavouritesRepository @Inject constructor(
 		categoryId: Long,
 		order: ListSortOrder,
 		filterOptions: Set<ListFilterOption>,
-		limit: Int
+		limit: Int,
+		searchQuery: String = "",
 	): Flow<List<Manga>> {
 		if (ListFilterOption.Downloaded in filterOptions) {
-			return localObserver.observeAll(categoryId, order, filterOptions, limit)
+			return localObserver.observeAll(categoryId, order, filterOptions, limit).filterByQuery(searchQuery)
 		}
-		return db.getFavouritesDao().observeAll(categoryId, order, filterOptions, limit)
+		return db.getFavouritesDao().observeAll(categoryId, order, filterOptions, limit, searchQuery, context)
 			.map { it.toMangaList() }
 	}
 
-	fun observeAll(categoryId: Long, filterOptions: Set<ListFilterOption>, limit: Int): Flow<List<Manga>> {
+	fun observeAll(
+		categoryId: Long,
+		filterOptions: Set<ListFilterOption>,
+		limit: Int,
+		searchQuery: String = "",
+	): Flow<List<Manga>> {
 		return observeOrder(categoryId)
-			.flatMapLatest { order -> observeAll(categoryId, order, filterOptions, limit) }
+			.flatMapLatest { order -> observeAll(categoryId, order, filterOptions, limit, searchQuery) }
 	}
 
 	fun observeMangaCount(): Flow<Int> {
@@ -178,6 +214,24 @@ class FavouritesRepository @Inject constructor(
 				findPopularSources(categoryId, limit)
 			}
 		}.toMangaSources()
+	}
+
+	/** The content types the favourites of a category (0 is all of them) hold; local EPUBs count as books. */
+	suspend fun findContentTypes(categoryId: Long): Set<ContentType> {
+		val dao = db.getFavouritesDao()
+		val sources = if (categoryId == 0L) dao.findAllSources() else dao.findAllSources(categoryId)
+		val result = HashSet<ContentType>()
+		sources.toMangaSources().mapNotNullTo(result) { (it.unwrap() as? ParserMangaSource)?.contentType }
+		if (if (categoryId == 0L) dao.hasLocalBooks() else dao.hasLocalBooks(categoryId)) {
+			BOOK_CONTENT_TYPE?.let { result += it }
+		}
+		return result
+	}
+
+	suspend fun findStates(categoryId: Long): Set<MangaState> {
+		val dao = db.getFavouritesDao()
+		val raw = if (categoryId == 0L) dao.findAllStates() else dao.findAllStates(categoryId)
+		return raw.mapNotNullTo(EnumSet.noneOf(MangaState::class.java)) { MangaState(it) }
 	}
 
 	suspend fun createCategory(
@@ -317,18 +371,25 @@ class FavouritesRepository @Inject constructor(
 	}
 
 	private suspend fun recoverToFavourites(ids: Collection<Long>) {
+		val syncedUntil = getSyncedUntil()
 		db.withTransaction {
 			for (id in ids) {
-				db.getFavouritesDao().recover(mangaId = id)
+				db.getFavouritesDao().recover(mangaId = id, syncedUntil = syncedUntil)
 			}
 		}
 	}
 
 	private suspend fun recoverToCategory(categoryId: Long, ids: Collection<Long>) {
+		val syncedUntil = getSyncedUntil()
 		db.withTransaction {
 			for (id in ids) {
-				db.getFavouritesDao().recover(mangaId = id, categoryId = categoryId)
+				db.getFavouritesDao().recover(mangaId = id, categoryId = categoryId, syncedUntil = syncedUntil)
 			}
 		}
+	}
+
+	/** Asks the system, so not on the main thread. */
+	private suspend fun getSyncedUntil(): Long = withContext(Dispatchers.Default) {
+		syncController.getFavouritesSyncedUntil()
 	}
 }

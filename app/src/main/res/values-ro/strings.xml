@@ -15,7 +15,7 @@
     <string name="history">Istoric</string>
     <string name="error_occurred">A aparut o eroare</string>
     <string name="list_mode">Modul lista</string>
-    <string name="remote_sources">Surse manga</string>
+    <string name="remote_sources">Surse</string>
     <string name="loading_">Se încarcă…</string>
     <string name="computing_">Se calculează…</string>
     <string name="close">Inchide</string>
@@ -75,4 +75,237 @@
     <string name="add_new_category">Categorie noua</string>
     <string name="add">Adauga</string>
     <string name="save">Salveaza</string>
+
+    <string name="manage_downloaded_content">Gestionează conținutul descărcat</string>
+    <string name="manage_downloaded_content_summary">Răsfoiește, sortează și curăță manga, cărțile și romanele descărcate</string>
+    <string name="manage_downloads_scanning">Se scanează conținutul descărcat…</string>
+    <string name="manage_downloads_empty_title">Niciun conținut descărcat</string>
+    <string name="manage_downloads_empty_summary">Manga, cărțile și romanele descărcate apar aici, ca să poți vedea ce ocupă spațiu și să îl eliberezi.</string>
+    <string name="manage_downloads_hero_label">Descărcat pe acest dispozitiv</string>
+    <string name="manage_downloads_type_manga">Manga</string>
+    <string name="manage_downloads_type_books">Cărți și romane</string>
+    <string name="manage_downloads_type_novel">Roman</string>
+    <string name="manage_downloads_type_book">Carte</string>
+    <string name="manage_downloads_type_book_format">Carte %1$s</string>
+    <string name="manage_downloads_storage_split">Spațiu folosit de manga și de cărți și romane</string>
+    <string name="manage_downloads_clean_read">Curăță capitolele citite</string>
+    <string name="manage_downloads_clean_read_parts">Curăță capitolele și părțile citite</string>
+    <string name="manage_downloads_delete_all">Șterge tot</string>
+    <string name="manage_downloads_search_hint">Caută în descărcări</string>
+    <string name="manage_downloads_filter_all">Toate</string>
+    <string name="manage_downloads_sort_oldest">Cele mai vechi</string>
+    <string name="manage_downloads_sort_largest">Cele mai mari</string>
+    <string name="manage_downloads_sort_title">A–Z</string>
+    <string name="manage_downloads_select">Selectează</string>
+    <string name="manage_downloads_select_all">Selectează tot</string>
+    <string name="manage_downloads_deselect_all">Deselectează tot</string>
+    <string name="manage_downloads_select_item">Selectează %1$s</string>
+    <string name="manage_downloads_delete_item">Șterge %1$s</string>
+    <string name="manage_downloads_no_match_title">Nicio descărcare potrivită</string>
+    <string name="manage_downloads_no_match_summary">Încearcă altă căutare sau alt tip.</string>
+    <string name="manage_downloads_show_everything">Afișează toate descărcările</string>
+    <string name="manage_downloads_full_book_file">Fișierul complet al cărții</string>
+    <string name="manage_downloads_read_suffix">%1$s · %2$d citite</string>
+    <string name="manage_downloads_manage_chapters">Gestionează capitolele</string>
+    <string name="manage_downloads_manage_parts">Gestionează părțile</string>
+    <string name="manage_downloads_show_book_file">Afișează fișierul cărții</string>
+    <string name="manage_downloads_to_free">%1$s de eliberat</string>
+    <string name="manage_downloads_clear_selection">Șterge selecția</string>
+    <string name="manage_downloads_delete_manga_title">Ștergi manga?</string>
+    <string name="manage_downloads_delete_novel_title">Ștergi romanul?</string>
+    <string name="manage_downloads_delete_book_title">Ștergi cartea?</string>
+    <string name="manage_downloads_delete_item_message">„%1$s” va fi eliminat de pe acest dispozitiv, eliberând %2$s. Această acțiune nu poate fi anulată.</string>
+    <string name="manage_downloads_delete_all_title">Ștergi toate descărcările?</string>
+    <string name="manage_downloads_delete_all_manga_title">Ștergi toate manga descărcate?</string>
+    <string name="manage_downloads_delete_all_books_title">Ștergi toate cărțile și romanele descărcate?</string>
+    <string name="manage_downloads_select_read">Selectează citite</string>
+    <string name="manage_downloads_oldest_half">Jumătatea cea mai veche</string>
+    <string name="manage_downloads_selected_of">%1$d din %2$d selectate</string>
+    <string name="manage_downloads_no_chapters">Nu au fost găsite capitole separate în această descărcare.</string>
+    <string name="manage_downloads_no_parts">Nu au fost găsite părți separate în această descărcare.</string>
+    <string name="manage_downloads_single_file_summary">Această carte este stocată ca un singur fișier, deci poate fi ștearsă doar integral.</string>
+    <string name="manage_downloads_delete_entire_manga">Șterge manga în întregime</string>
+    <string name="manage_downloads_delete_entire_novel">Șterge romanul în întregime</string>
+    <string name="manage_downloads_pick_chapters">Selectează capitolele de șters</string>
+    <string name="manage_downloads_pick_parts">Selectează părțile de șters</string>
+    <string name="manage_downloads_deleting">Se șterge…</string>
+    <string name="manage_downloads_delete_failed">Nu s-au putut șterge descărcările selectate</string>
+    <string name="manage_downloads_deleted_item">S-a șters „%1$s” · %2$s eliberați</string>
+    <string name="manage_downloads_delete_item_failed">Nu s-a putut șterge „%1$s”</string>
+    <string name="manage_downloads_nothing_to_clean">Nimic citit de curățat</string>
+    <string name="manage_downloads_clean_failed">Nu s-au putut curăța capitolele citite</string>
+    <string name="manage_downloads_delete_chapters_failed">Nu s-au putut șterge capitolele selectate</string>
+    <string name="manage_downloads_delete_parts_failed">Nu s-au putut șterge părțile selectate</string>
+    <string name="book_parts">Părți</string>
+    <string name="book_format">Carte</string>
+    <string name="single_book_file">Carte completă</string>
+    <string name="part_d_of_d">Partea %1$d din %2$d</string>
+    <string name="no_book_parts">Fără părți</string>
+    <string name="book_parts_all">Toate părțile</string>
+    <string name="delete_book">Șterge cartea</string>
+    <string name="save_book">Salvează cartea / romanul</string>
+    <string name="saved_book">Carte salvată</string>
+    <string name="this_book">Această carte</string>
+    <string name="download_option_whole_book">Cartea / romanul complet</string>
+    <string name="download_option_all_parts">Toate părțile (%s)</string>
+    <string name="book_parts_selection_hint">Ține apăsat pe o parte din listă pentru a selecta părți specifice pentru descărcare</string>
+    <string name="delete_read_parts">Șterge părțile citite</string>
+    <string name="no_parts_deleted">Nicio parte ștearsă</string>
+    <string name="parts_will_removed_background">Părțile selectate vor fi eliminate în fundal</string>
+    <plurals name="manage_downloads_item_count">
+        <item quantity="one">%1$d descărcare</item>
+        <item quantity="other">%1$d descărcări</item>
+    </plurals>
+    <plurals name="manage_downloads_selected_count">
+        <item quantity="one">%1$d selectată</item>
+        <item quantity="other">%1$d selectate</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_manga_count_title">
+        <item quantity="one">Ștergi %1$d manga?</item>
+        <item quantity="other">Ștergi %1$d manga?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_books_count_title">
+        <item quantity="one">Ștergi %1$d carte sau roman?</item>
+        <item quantity="other">Ștergi %1$d cărți și romane?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_mixed_count_title">
+        <item quantity="one">Ștergi %1$d descărcare?</item>
+        <item quantity="other">Ștergi %1$d descărcări?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_message">
+        <item quantity="one">%1$d descărcare va fi eliminată de pe acest dispozitiv, eliberând %2$s. Această acțiune nu poate fi anulată.</item>
+        <item quantity="other">%1$d descărcări vor fi eliminate de pe acest dispozitiv, eliberând %2$s. Această acțiune nu poate fi anulată.</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_chapters">
+        <item quantity="one">Șterge %1$d capitol</item>
+        <item quantity="other">Șterge %1$d capitole</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_parts">
+        <item quantity="one">Șterge %1$d parte</item>
+        <item quantity="other">Șterge %1$d părți</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_manga">
+        <item quantity="one">S-a șters %1$d manga · %2$s eliberați</item>
+        <item quantity="other">S-au șters %1$d manga · %2$s eliberați</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_books">
+        <item quantity="one">S-a șters %1$d carte sau roman · %2$s eliberați</item>
+        <item quantity="other">S-au șters %1$d cărți și romane · %2$s eliberați</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_mixed">
+        <item quantity="one">S-a șters %1$d descărcare · %2$s eliberați</item>
+        <item quantity="other">S-au șters %1$d descărcări · %2$s eliberați</item>
+    </plurals>
+    <plurals name="manage_downloads_some_failed">
+        <item quantity="one">Nu s-a putut șterge %1$d element</item>
+        <item quantity="other">Nu s-au putut șterge %1$d elemente</item>
+    </plurals>
+    <plurals name="manage_downloads_cleaned_chapters">
+        <item quantity="one">S-a curățat %1$d capitol citit</item>
+        <item quantity="other">S-au curățat %1$d capitole citite</item>
+    </plurals>
+    <plurals name="manage_downloads_cleaned_chapters_parts">
+        <item quantity="one">S-a curățat %1$d capitol sau parte citită</item>
+        <item quantity="other">S-au curățat %1$d capitole și părți citite</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_chapters">
+        <item quantity="one">S-a șters %1$d capitol · %2$s eliberați</item>
+        <item quantity="other">S-au șters %1$d capitole · %2$s eliberați</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_parts">
+        <item quantity="one">S-a șters %1$d parte · %2$s eliberați</item>
+        <item quantity="other">S-au șters %1$d părți · %2$s eliberați</item>
+    </plurals>
+    <plurals name="book_parts">
+        <item quantity="one">%1$d parte</item>
+        <item quantity="other">%1$d părți</item>
+    </plurals>
+
+    <string name="no_manga_sources">Nicio sursă</string>
+    <string name="no_manga_sources_text">Activează surse pentru a citi manga, romane și cărți online</string>
+    <string name="search_hint">Introdu titlul, genul, tipul sau sursa</string>
+    <string name="community_avatar">Poză de profil</string>
+    <string name="community_avatar_summary">Personalizează-ți avatarul din comentarii</string>
+    <string name="community_avatar_pending">Salvat pe acest dispozitiv — se va sincroniza automat când serverul va fi pregătit</string>
+    <string name="community_avatar_pending_summary">%1$s — în așteptarea sincronizării</string>
+    <string name="community_avatar_title">Poză de profil</string>
+    <string name="community_avatar_onboarding_title">Alege-ți poza de profil</string>
+    <string name="community_avatar_onboarding_body">Personalizează un avatar afișat lângă comentariile tale. Îl poți schimba oricând din setările Comunității.</string>
+    <string name="community_avatar_prompt_title">Nou: poze de profil personalizate</string>
+    <string name="community_avatar_prompt_body">Personalizează modul în care apari în comentariile comunității cu Kototoro, pisici, personaje fantastice și familiari.</string>
+    <string name="community_avatar_shuffle">Aleatoriu</string>
+    <string name="community_avatar_presets">Presetări</string>
+    <string name="community_avatar_preview_comment">Tocmai am terminat acest capitol!</string>
+    <string name="community_avatar_supporter_collection">Colecția susținătorilor</string>
+    <string name="community_avatar_supporter_colors">Culori pentru susținători</string>
+    <string name="community_avatar_crown">Coroană</string>
+    <string name="community_avatar_crown_off">Oprită</string>
+    <string name="community_avatar_crown_on">Coroană pe cap</string>
+    <string name="community_avatar_frame">Ramă</string>
+    <string name="community_avatar_supporter_title">Un mic mulțumesc pentru susținători.</string>
+    <string name="community_avatar_supporter_body">Previzualizează liber sau susține proiectul pentru a folosi acest avatar.</string>
+    <string name="community_avatar_use_free">Folosește versiunea gratuită</string>
+    <string name="community_avatar_support_action">Susține proiectul</string>
+    <string name="community_avatar_supporter_removed">Acest design este disponibil pentru susținători. Avatarul tău gratuit este în continuare gata de folosit.</string>
+    <string name="community_sponsor_perk">Ca un mic mulțumesc, susținătorii primesc rame de avatar, coroane, culori și accesorii exclusive.</string>
+    <string name="community_donation_reminder">Kotatsu-Redo este gratuit și nu are reclame. Toate donațiile susțin proiectul. Ca un mic mulțumesc, susținătorii își pot personaliza avatarele cu modele exclusive.</string>
+    <string name="no_manga_sources_found">Nu au fost găsite surse disponibile pentru căutarea ta</string>
+    <string name="opds_catalogues_short">OPDS</string>
+    <string name="tracked_series">Toate seriile urmărite</string>
+    <string name="tracked_series_summary">Vezi toate intrările sincronizate din trackerele tale</string>
+    <string name="all">Toate</string>
+    <string name="books_and_novels">Cărți și romane</string>
+    <string name="comics_and_manga">Manga și benzi desenate</string>
+    <string name="content_type_novels_plural">Romane</string>
+    <string name="content_type_books_plural">Cărți</string>
+    <string name="sources_catalog_show_all_languages">Afișează toate limbile</string>
+    <string name="opds_browse_online_sources">Răsfoiește surse online de cărți și romane</string>
+    <string name="cover_background_style">Stil fundal copertă</string>
+    <string name="cover_bg_style_balanced_bleed">Difuzie echilibrată</string>
+    <string name="cover_bg_style_framed_glow">Strălucire înrămată</string>
+    <string name="cover_bg_style_classic_header">Antet clasic</string>
+    <string name="cover_background_blur">Estompare fundal copertă</string>
+    <string name="cover_background_brightness">Luminozitate fundal copertă</string>
+    <string name="cover_background_bottom_bleed">Difuzie în secțiunea de jos</string>
+    <string name="cover_background_bottom_bleed_summary">Lasă o nuanță subtilă din copertă să urce în spatele panoului de jos</string>
+    <string name="community_my_comments">Comentariile mele</string>
+    <string name="community_my_comments_overflow_unread">Comentariile mele · %1$d noi</string>
+    <string name="community_segment_posted">Postate</string>
+    <string name="community_mark_all_replies_read">Marchează toate răspunsurile ca citite</string>
+    <string name="community_mark_as_read">Marchează ca citit</string>
+    <string name="community_all_caught_up">Ești la zi</string>
+    <string name="community_author_you">Tu</string>
+    <string name="community_your_reply">Răspunsul tău</string>
+    <string name="community_replied_to_you">Ți-a răspuns</string>
+    <string name="community_new_badge">Nou</string>
+    <string name="community_unread_reply_state">Răspuns necitit</string>
+    <string name="community_open_thread">Deschide discuția</string>
+    <string name="community_unknown_series">Serie necunoscută</string>
+    <string name="community_chapter_short">Cap. %1$s</string>
+    <string name="community_chapter_generic">Capitol</string>
+    <string name="community_show_more">Arată mai mult</string>
+    <string name="community_show_less">Arată mai puțin</string>
+    <string name="community_spoiler_hide">Ascunde</string>
+    <string name="community_show_reply_preview">Arată previzualizarea răspunsului</string>
+    <string name="community_open_thread_to_read">Deschide discuția pentru a citi</string>
+    <string name="community_comment_deleted_snackbar">Comentariu șters</string>
+    <string name="community_comment_delete_failed">Nu s-a putut șterge comentariul. Încearcă din nou.</string>
+    <string name="community_comment_not_found">Acest comentariu nu a putut fi găsit în discuție.</string>
+    <string name="community_offline_banner">Ești offline. Se afișează comentariile salvate.</string>
+    <string name="community_offline_thread_unavailable">Ești offline. Reconectează-te pentru a deschide această discuție.</string>
+    <string name="community_empty_all_title">Conversațiile tale vor apărea aici</string>
+    <string name="community_empty_all_body">Acest dispozitiv salvează acum comentariile și răspunsurile tale. Comentariile mai vechi pot apărea când vizitezi din nou discuțiile respective.</string>
+    <string name="community_empty_posted_title">Niciun comentariu salvat încă</string>
+    <string name="community_empty_posted_body">Comentariile și răspunsurile pe care le postezi vor apărea aici.</string>
+    <string name="community_empty_replies_title">Încă nu există răspunsuri</string>
+    <string name="community_empty_replies_body">Când cineva îți răspunde, îi vei găsi mesajul aici.</string>
+    <string name="community_back_to_library">Înapoi la bibliotecă</string>
+    <plurals name="community_my_comments_unread_desc">
+        <item quantity="one">Comentariile mele, %1$d răspuns necitit</item>
+        <item quantity="other">Comentariile mele, %1$d răspunsuri necitite</item>
+    </plurals>
+    <plurals name="community_replies_segment_unread_desc">
+        <item quantity="one">Răspunsuri, %1$d necitit</item>
+        <item quantity="other">Răspunsuri, %1$d necitite</item>
+    </plurals>
 </resources>

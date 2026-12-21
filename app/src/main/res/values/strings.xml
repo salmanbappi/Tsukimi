@@ -13,7 +13,7 @@
     <string name="grid">Grid</string>
     <string name="list_mode">List mode</string>
     <string name="settings">Settings</string>
-    <string name="remote_sources">Manga sources</string>
+    <string name="remote_sources">Sources</string>
     <string name="loading_">Loading…</string>
     <string name="computing_">Computing…</string>
     <string name="chapter_d_of_d">Chapter %1$d of %2$d</string>
@@ -63,7 +63,8 @@
     <string name="_import">Import</string>
     <string name="delete">Delete</string>
     <string name="operation_not_supported">This operation is not supported</string>
-    <string name="text_file_not_supported">Either pick a ZIP or CBZ file.</string>
+    <string name="text_file_not_supported">Either pick a ZIP, CBZ or EPUB file.</string>
+    <string name="text_page_not_supported">This is a book chapter. Reading books is not supported here yet.</string>
     <string name="no_description">No description</string>
     <string name="clear_pages_cache">Clear page cache</string>
     <string name="text_file_sizes">B|kB|MB|GB|TB</string>
@@ -121,6 +122,7 @@
     <string name="size_s">Size: %s</string>
     <string name="clear_updates_feed">Clear updates feed</string>
     <string name="updates_feed_cleared">Cleared</string>
+    <string name="update_removed">Update removed</string>
     <string name="rotate_screen">Rotate screen</string>
     <string name="update">Update</string>
     <string name="feed_will_update_soon">Feed update will start soon</string>
@@ -213,6 +215,23 @@
     <string name="enter_name">Enter name</string>
     <string name="pinned_sources_only">Pinned sources only</string>
     <string name="hide_empty_sources">Hide empty sources</string>
+    <string name="enabled_sources">Enabled sources</string>
+    <string name="disabled_sources">Disabled sources</string>
+    <string name="same_language_as_current">Same language as current</string>
+    <string name="same_content_type_as_current">Same content type as current</string>
+    <string name="hide_results_without_chapters">Hide results without chapters</string>
+    <string name="best_match">Best match</string>
+    <string name="most_chapters">Most chapters</string>
+    <string name="closest_chapter_count">Closest chapter count</string>
+    <string name="source_priority">Source priority</string>
+    <string name="migration_unavailable_no_chapters">Migration unavailable because this result has no chapters</string>
+    <string name="migration_unavailable_search_in_progress">Migration unavailable while search results are updating</string>
+    <string name="same_language">Same language</string>
+    <string name="same_content_type">Same content type</string>
+    <string name="has_chapters">Has chapters</string>
+    <string name="searching_sources_progress">%1$d/%2$d sources</string>
+    <string name="preparing_search">Preparing search…</string>
+    <string name="filter_active">Filter, active filters</string>
     <string name="onboard_text">Select languages which you want to read manga. You can change it later in settings.</string>
     <string name="never">Never</string>
     <string name="only_using_wifi">Only on Wi-Fi</string>
@@ -299,8 +318,8 @@
     <string name="no_bookmarks_yet">No bookmarks yet</string>
     <string name="no_bookmarks_summary">You can create bookmark while reading manga</string>
     <string name="bookmarks_removed">Bookmarks removed</string>
-    <string name="no_manga_sources">No manga sources</string>
-    <string name="no_manga_sources_text">Enable manga sources to read manga online</string>
+    <string name="no_manga_sources">No sources</string>
+    <string name="no_manga_sources_text">Enable sources to read manga, novels, and books online</string>
     <string name="random">Random</string>
     <string name="categories_delete_confirm">Are you sure you want to delete the selected favorite categories?\nAll manga in it will be lost and this cannot be undone.</string>
     <string name="reorder">Reorder</string>
@@ -380,7 +399,7 @@
     <string name="sources_reorder_tip">Tap and hold on an item to reorder them</string>
     <string name="user_agent">UserAgent header</string>
     <string name="settings_apply_restart_required">Please restart the application to apply these changes</string>
-    <string name="comics_archive_import_description">You can select one or more .cbz or .zip files, each file will be recognized as a separate manga.</string>
+    <string name="comics_archive_import_description">You can select one or more .cbz, .zip, .epub, .pdf or .txt files, each file will be recognized as a separate manga or book.</string>
     <string name="folder_with_images_import_description">You can select a directory with archives or images. Each archive (or subdirectory) will be recognized as a chapter.</string>
     <string name="speed">Speed</string>
     <string name="show_on_shelf">Show on the Shelf</string>
@@ -421,6 +440,13 @@
     <string name="proxy">Proxy</string>
     <string name="invalid_value_message">Invalid value</string>
     <string name="kitsu" translatable="false">Kitsu</string>
+    <string name="comick" translatable="false">ComicK</string>
+    <string name="mangabaka" translatable="false">MangaBaka</string>
+    <string name="hardcover" translatable="false">Hardcover</string>
+    <string name="hardcover_books_novels">Hardcover (Books &amp; Novels)</string>
+    <string name="hardcover_auth_intro">Hardcover tracks your books and novels separately from manga trackers. Open your Hardcover API page, copy your Bearer token, and paste it below.</string>
+    <string name="hardcover_open_api_page">Open hardcover.app/account/api</string>
+    <string name="hardcover_api_token">Hardcover API token</string>
     <string name="email_password_enter_hint">Enter your email and password to continue</string>
     <string name="downloaded">Downloaded</string>
     <string name="images_proxy_title">Images optimization proxy</string>
@@ -465,7 +491,7 @@
     <string name="manage_categories">Manage categories</string>
     <string name="suggestions_wifi_only_summary">Do not update suggestions using metered network connections</string>
     <string name="tracker_wifi_only_summary">Do not check for new chapters using metered network connections</string>
-    <string name="search_hint">Enter manga title, genre or source name</string>
+    <string name="search_hint">Enter title, genre, type or source</string>
     <string name="progress">Progress</string>
     <string name="order_added">Added</string>
     <string name="show">Show</string>
@@ -499,6 +525,109 @@
     <string name="suggest_new_sources_summary">Prompt to enable newly added sources after updating the application</string>
     <string name="list_options">List options</string>
     <string name="by_relevance">Relevance</string>
+    <string name="by_reliability">Popular &amp; reliable</string>
+    <!-- Community features -->
+    <string name="community">Community</string>
+    <string name="community_rating">Reader rating</string>
+    <string name="community_rating_summary">%1$s · %2$s</string>
+    <!-- Shown on the score button before anyone has rated. -->
+    <string name="community_rating_dash">\u2013</string>
+    <string name="community_rating_none">No ratings yet</string>
+    <string name="community_rating_failed">Could not save your rating</string>
+    <string name="community_summary">Comments, ratings and source reliability</string>
+    <string name="community_enabled">Community features</string>
+    <string name="community_enabled_summary">Comments and ratings</string>
+    <string name="community_telemetry">Share source reliability</string>
+    <string name="community_telemetry_summary">Anonymous, per source only. Never which manga you read.</string>
+    <string name="community_server">Server</string>
+    <string name="community_server_checking">Checking…</string>
+    <string name="community_server_ok">Connected</string>
+    <string name="community_server_unreachable">Not reachable — comments and ratings will not appear</string>
+    <string name="community_nickname">Nickname</string>
+    <string name="community_nickname_summary">How you appear on comments</string>
+    <string name="community_nickname_pending">Saved on this device. Comments show anon until the server has it</string>
+    <string name="community_nickname_pending_summary">%1$s — not synced yet</string>
+    <string name="community_avatar">Profile picture</string>
+    <string name="community_avatar_summary">Customize your avatar on comments</string>
+    <string name="community_avatar_pending">Saved on this device — will sync automatically when the server is ready</string>
+    <string name="community_avatar_pending_summary">%1$s — waiting to sync</string>
+    <string name="community_avatar_title">Profile picture</string>
+    <string name="community_avatar_onboarding_title">Pick your profile picture</string>
+    <string name="community_avatar_onboarding_body">Customize an avatar shown next to your comments. You can change it anytime in Community settings.</string>
+    <string name="community_avatar_prompt_title">New: Custom profile pictures</string>
+    <string name="community_avatar_prompt_body">Personalize how you appear in community comments with Kototoro, cats, fantasy folk, and familiars.</string>
+    <string name="community_avatar_shuffle">Shuffle</string>
+    <string name="community_avatar_presets">Presets</string>
+    <string name="community_avatar_preview_comment">Just finished this chapter!</string>
+    <string name="community_avatar_supporter_collection">Supporter collection</string>
+    <string name="community_avatar_supporter_colors">Supporter colors</string>
+    <string name="community_avatar_crown">Crown</string>
+    <string name="community_avatar_crown_off">Off</string>
+    <string name="community_avatar_crown_on">Head crown</string>
+    <string name="community_avatar_frame">Frame</string>
+    <string name="community_avatar_supporter_title">A little thank-you for supporters.</string>
+    <string name="community_avatar_supporter_body">Preview freely, or support the project to use this avatar.</string>
+    <string name="community_avatar_use_free">Use free version</string>
+    <string name="community_avatar_support_action">Support project</string>
+    <string name="community_avatar_supporter_removed">This design is available to supporters. Your free avatar is still ready to use.</string>
+    <string name="community_recovery">Back up my identity</string>
+    <string name="community_recovery_summary">Save your key, or restore one from another phone</string>
+    <string name="community_recovery_none">Your identity is created the first time you use a community feature.</string>
+    <string name="community_recovery_explain">Write this down. It is the only way to move your comments and ratings to another phone, and nobody can recover it for you.</string>
+    <string name="community_recovery_hint">Recovery key</string>
+    <string name="community_recovery_restore">Restore</string>
+    <string name="community_recovery_restored">Identity restored</string>
+    <string name="community_recovery_invalid">That does not look like a recovery key</string>
+    <string name="community_delete">Delete everything about me</string>
+    <string name="community_delete_summary">Erases your ratings and comments from the server, permanently</string>
+    <string name="community_delete_confirm">This erases your ratings, removes your comments and deletes your identity. It cannot be undone.</string>
+    <string name="community_sponsor">Support Kotatsu-Redo</string>
+    <string name="community_intro_replay">Show introduction</string>
+    <string name="community_intro_replay_summary">Walk through the community features again</string>
+
+    <!-- Onboarding -->
+    <string name="community_intro_title">Comments and ratings</string>
+    <string name="community_intro_body">Kotatsu-Redo can now show comments and ratings from other readers, and use what everyone learns to put the sources that actually work at the top of your searches.\n\nThere is no account. No email, no password. Your device makes a random key and that is your whole identity — you can back it up and move it to a new phone.</string>
+    <string name="community_recover">Restore</string>
+    <string name="community_recover_title">Restore your account</string>
+    <string name="community_recover_body">Paste the recovery key from your other device. You will find it there under Settings, Services, Community.
+
+Your comments, ratings and nickname come back with it.</string>
+    <string name="community_recover_hint">Recovery key</string>
+    <string name="community_recover_action">Restore</string>
+    <string name="community_recover_malformed">That is not a recovery key. It is 43 characters, with no spaces.</string>
+    <string name="community_recover_unknown">No account on this server uses that key. Check it for a missing or altered character — a key with a typo is a different key, not a broken one.</string>
+    <string name="community_recover_failed">Could not reach the server. Try again in a moment.</string>
+    <string name="community_recover_done">Welcome back, %1$s</string>
+    <string name="community_intro_optin">Turn it on</string>
+    <string name="community_intro_skip">Not now</string>
+
+    <string name="community_telemetry_title">Help rank sources</string>
+    <string name="community_telemetry_body">When a source fails, times out, or returns nothing, your app can report that — so everyone\'s search puts the working sources first.\n\nA report says only: which source, whether it worked, and how slow it was. It never contains a manga title, a search you typed, or a page you opened. The identifier rotates every day.</string>
+    <string name="community_telemetry_yes">Share reliability</string>
+    <string name="community_telemetry_no">No</string>
+
+    <string name="community_nickname_title">Pick a nickname</string>
+    <string name="community_nickname_body">Comments show a nickname of your choosing, followed by four characters that are yours alone. Nobody can take your name, and nobody can pretend to be you.
+
+Optional — skip it and you appear as anon.</string>
+    <string name="community_nickname_preview">You will appear as %1$s</string>
+    <string name="community_nickname_continue">Continue</string>
+    <string name="community_nickname_back">Back</string>
+    <string name="community_nickname_required">Pick a nickname to carry on</string>
+    <string name="community_nickname_too_short">A little longer, please</string>
+    <string name="community_nickname_invalid">Letters, numbers and spaces only</string>
+    <string name="community_nickname_reserved">That name is reserved. Pick another one</string>
+    <string name="community_nickname_too_long">24 characters at most</string>
+    <string name="community_nickname_blocked">&#8220;%s&#8221; isn\'t allowed in a nickname</string>
+    <string name="community_sponsor_title">Where the money goes</string>
+    <string name="community_sponsor_body">Kotatsu-Redo is free and has no ads. All donations go to the project.</string>
+    <string name="community_sponsor_perk">As a little thank-you, supporters get exclusive avatar frames, head crowns, colors, and accessories.</string>
+    <string name="community_donation_reminder">Kotatsu-Redo is free and has no ads. All donations go to the project. As a little thank-you, supporters can personalize their avatars with exclusive designs.</string>
+    <string name="community_supporter_author">%s, supporter</string>
+    <string name="community_sponsor_reports">Reports are posted on the Discord.</string>
+    <string name="community_sponsor_open">Become a sponsor</string>
+    <string name="community_sponsor_dismiss">Maybe later</string>
     <string name="categories">Categories</string>
     <string name="online_variant">Online variant</string>
     <string name="periodic_backups">Periodic backups</string>
@@ -522,7 +651,7 @@
     <string name="sources_catalog">Sources catalog</string>
     <string name="source_enabled">Source enabled</string>
     <string name="no_manga_sources_catalog_text">There are no sources available in this section, or all of it might have been already added.\nStay tuned</string>
-    <string name="no_manga_sources_found">No available manga sources found by your query</string>
+    <string name="no_manga_sources_found">No available sources found by your query</string>
     <string name="catalog">Catalog</string>
     <string name="manage_sources">Manage sources</string>
     <string name="manual">Manual</string>
@@ -580,7 +709,7 @@
     <string name="next_chapter">Next chapter</string>
     <string name="prev_page">Previous page</string>
     <string name="next_page">Next page</string>
-    <string name="reader_actions">Reader actions</string>
+    <string name="reader_actions">Tap actions</string>
     <string name="reader_actions_summary">Configure actions for tappable screen areas</string>
     <string name="switch_pages_volume_buttons">Enable volume buttons</string>
     <string name="switch_pages_volume_buttons_summary">Use volume buttons for switching pages</string>
@@ -627,6 +756,49 @@
     <string name="empty_stats_text">There are no statistics for the selected period</string>
     <string name="pages_read_s">Pages read: %s</string>
     <string name="alternatives">Alternatives</string>
+    <string name="replace_source">Replace source</string>
+    <string name="replace">Replace</string>
+    <string name="choose_source">Choose source</string>
+    <string name="automatic_all_sources">Automatic (all sources)</string>
+    <string name="automatic_all_sources_summary">Search every compatible source</string>
+    <string name="handle_remaining_manually">Handle remaining titles manually</string>
+    <string name="handle_remaining_manually_summary">Choose a source separately for each remaining title</string>
+    <string name="search_manga_title">Search manga title</string>
+    <string name="source_replacement_empty_summary">Change the search title or choose a source to search manually</string>
+    <string name="source_replacement_subtitle">%1$s • %2$s</string>
+    <string name="source_replacement_subtitle_batch">%1$s (%2$d/%3$d) • %4$s</string>
+    <string name="source_selected">Source: %s</string>
+    <string name="compare_source_matches">Compare source matches</string>
+    <string name="source_match_rate">%1$s — %2$d/%3$d (%4$d%%)</string>
+    <string name="source_match_rate_summary">%1$d of %2$d titles matched</string>
+    <string name="selected">Selected</string>
+    <string name="percent_format" translatable="false">%d%%</string>
+    <string name="source_replacement_step_preparing">Step 1 of 4 · Preparing source comparison…</string>
+    <string name="source_replacement_step_comparing">Step 1 of 4 · Comparing %d titles</string>
+    <string name="source_replacement_step_matching">Step 2 of 4 · Matching %s</string>
+    <string name="source_replacement_step_smart_mix">Step 3 of 4 · Smart mix with %s</string>
+    <string name="source_replacement_step_applying">Step 4 of 4 · Applying matched replacements</string>
+    <string name="source_replacement_remaining_checks">%1$d sources · %2$d checks left</string>
+    <string name="source_replacement_remaining_titles">%d titles left</string>
+    <string name="source_replacement_remaining_mix">%1$d ranked sources left · %2$d title checks left</string>
+    <string name="source_replacement_remaining_replacements">%d replacements left</string>
+    <string name="top_source_matches">Top source matches</string>
+    <string name="replace_matched">Replace matched</string>
+    <string name="replace_matched_count">Replace %d matched</string>
+    <string name="replace_matched_confirmation">Replace %1$d of %2$d titles with matches from %3$s? The remaining %4$d titles will stay here so you can choose another source or search manually.</string>
+    <string name="source_replacement_batch_completed">%1$d titles replaced; %2$d still need a source</string>
+    <string name="source_replacement_all_completed">%d titles replaced</string>
+    <string name="source_replacement_summary_title">Replacement summary</string>
+    <string name="source_replacement_summary_zero_title">Everything is already set</string>
+    <string name="source_replacement_summary_one_title">Source replaced</string>
+    <string name="source_replacement_summary_many_title">Replacement complete</string>
+    <string name="source_replacement_summary_zero_message">No library entries needed to be changed.</string>
+    <string name="source_replacement_summary_one_message">One title was moved to a working source.</string>
+    <string name="source_replacement_summary_many_message">%d titles were moved to working sources.</string>
+    <string name="source_replacement_summary_replaced">Replaced</string>
+    <string name="source_replacement_summary_sources">Sources used</string>
+    <string name="source_replacement_summary_mix">Replacement mix</string>
+    <string name="source_replacement_summary_source_item">%1$s · %2$d</string>
     <string name="migrate">Migrate</string>
     <string name="migrate_confirmation">Manga \"%1$s\" from \"%2$s\" will be replaced with \"%3$s\" from \"%4$s\" in your history and favorites (if present)</string>
     <string name="manga_migration">Manga migration</string>
@@ -649,6 +821,7 @@
     <string name="show_pages_thumbs_summary">Enable the \"Pages\" tab on the details screen</string>
     <string name="error_no_data_received">No data was received from server</string>
     <string name="unsupported_backup_message">Please select a proper Kotatsu backup file</string>
+    <string name="backup_file_incomplete">This backup file is incomplete. It was probably not fully saved or copied</string>
     <string name="list_ellipsize_pattern" translatable="false">(+%d)</string>
     <!-- Short hours format pattern -->
     <string name="hours_short">%d h</string>
@@ -863,6 +1036,11 @@
     <string name="pick_custom_file">Pick custom file</string>
     <string name="change_cover">Change cover</string>
     <string name="page_switch_timer">The page will switch every ~%d seconds</string>
+    <string name="autoscroll_match_pace">Match my reading pace</string>
+    <string name="autoscroll_pace_learning_webtoon">Still learning your pace (%1$d of %2$d). It needs some reading by hand; until then the speed above is used.</string>
+    <string name="autoscroll_pace_learning_paged">Still learning your pace (%1$d of %2$d pages). It needs some reading by hand; until then the speed above is used.</string>
+    <string name="autoscroll_pace_following_webtoon">Following the pace you read at by hand.</string>
+    <string name="autoscroll_pace_following_paged">Following the pace you read at by hand: about %1$.1f seconds per page.</string>
     <string name="dont_ask_again">Don\'t ask again</string>
     <string name="incognito_mode_hint_nsfw">This manga may contain adult content. Do you want to use incognito mode?</string>
     <string name="incognito_for_nsfw">Incognito mode for NSFW manga</string>
@@ -915,6 +1093,154 @@
     <string name="storage_and_network">Storage and network</string>
     <string name="create_or_restore_backup">Create or restore a backup</string>
     <string name="data_removal">Data removal</string>
+    <string name="manage_downloaded_content">Manage downloaded content</string>
+    <string name="manage_downloaded_content_summary">Browse, sort, and clean up downloaded manga, books, and novels</string>
+    <!-- Manage downloaded content screen -->
+    <string name="manage_downloads_scanning">Scanning downloaded content…</string>
+    <string name="manage_downloads_empty_title">No downloaded content</string>
+    <string name="manage_downloads_empty_summary">Downloaded manga, books and novels appear here, so you can see what takes up space and free it.</string>
+    <string name="manage_downloads_hero_label">Downloaded on this device</string>
+    <plurals name="manage_downloads_item_count">
+        <item quantity="one">%1$d download</item>
+        <item quantity="other">%1$d downloads</item>
+    </plurals>
+    <string name="manage_downloads_type_manga">Manga</string>
+    <string name="manage_downloads_type_books">Books &amp; novels</string>
+    <string name="manage_downloads_type_novel">Novel</string>
+    <string name="manage_downloads_type_book">Book</string>
+    <string name="manage_downloads_type_book_format">%1$s book</string>
+    <string name="manage_downloads_format_epub" translatable="false">EPUB</string>
+    <string name="manage_downloads_format_pdf" translatable="false">PDF</string>
+    <string name="manage_downloads_format_fb2" translatable="false">FB2</string>
+    <string name="manage_downloads_storage_split">Storage used by manga and by books &amp; novels</string>
+    <string name="manage_downloads_clean_read">Clean read chapters</string>
+    <string name="manage_downloads_clean_read_parts">Clean read chapters &amp; parts</string>
+    <string name="manage_downloads_delete_all">Delete all</string>
+    <string name="manage_downloads_search_hint">Search downloads</string>
+    <string name="manage_downloads_filter_all">All</string>
+    <string name="manage_downloads_sort_oldest">Oldest first</string>
+    <string name="manage_downloads_sort_largest">Largest</string>
+    <string name="manage_downloads_sort_title">A–Z</string>
+    <string name="manage_downloads_select">Select</string>
+    <string name="manage_downloads_select_all">Select all</string>
+    <string name="manage_downloads_deselect_all">Deselect all</string>
+    <string name="manage_downloads_select_item">Select %1$s</string>
+    <string name="manage_downloads_delete_item">Delete %1$s</string>
+    <string name="manage_downloads_no_match_title">No matching downloads</string>
+    <string name="manage_downloads_no_match_summary">Try another search or type.</string>
+    <string name="manage_downloads_show_everything">Show all downloads</string>
+    <string name="manage_downloads_full_book_file">Full book file</string>
+    <string name="manage_downloads_read_suffix">%1$s · %2$d read</string>
+    <string name="manage_downloads_manage_chapters">Manage chapters</string>
+    <string name="manage_downloads_manage_parts">Manage parts</string>
+    <string name="manage_downloads_show_book_file">Show book file</string>
+    <plurals name="manage_downloads_selected_count">
+        <item quantity="one">%1$d selected</item>
+        <item quantity="other">%1$d selected</item>
+    </plurals>
+    <string name="manage_downloads_to_free">%1$s to free</string>
+    <string name="manage_downloads_clear_selection">Clear selection</string>
+    <string name="manage_downloads_delete_manga_title">Delete manga?</string>
+    <string name="manage_downloads_delete_novel_title">Delete novel?</string>
+    <string name="manage_downloads_delete_book_title">Delete book?</string>
+    <string name="manage_downloads_delete_item_message">“%1$s” will be removed from this device, freeing %2$s. This can\'t be undone.</string>
+    <plurals name="manage_downloads_delete_manga_count_title">
+        <item quantity="one">Delete %1$d manga?</item>
+        <item quantity="other">Delete %1$d manga?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_books_count_title">
+        <item quantity="one">Delete %1$d book or novel?</item>
+        <item quantity="other">Delete %1$d books &amp; novels?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_mixed_count_title">
+        <item quantity="one">Delete %1$d download?</item>
+        <item quantity="other">Delete %1$d downloads?</item>
+    </plurals>
+    <string name="manage_downloads_delete_all_title">Delete all downloads?</string>
+    <string name="manage_downloads_delete_all_manga_title">Delete all downloaded manga?</string>
+    <string name="manage_downloads_delete_all_books_title">Delete all downloaded books &amp; novels?</string>
+    <plurals name="manage_downloads_delete_message">
+        <item quantity="one">%1$d download will be removed from this device, freeing %2$s. This can\'t be undone.</item>
+        <item quantity="other">%1$d downloads will be removed from this device, freeing %2$s. This can\'t be undone.</item>
+    </plurals>
+    <string name="manage_downloads_select_read">Select read</string>
+    <string name="manage_downloads_oldest_half">Oldest half</string>
+    <string name="manage_downloads_selected_of">%1$d of %2$d selected</string>
+    <string name="manage_downloads_no_chapters">No separate chapters were found in this download.</string>
+    <string name="manage_downloads_no_parts">No separate parts were found in this download.</string>
+    <string name="manage_downloads_single_file_summary">This book is stored as one file, so it can only be deleted as a whole.</string>
+    <plurals name="manage_downloads_delete_chapters">
+        <item quantity="one">Delete %1$d chapter</item>
+        <item quantity="other">Delete %1$d chapters</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_parts">
+        <item quantity="one">Delete %1$d part</item>
+        <item quantity="other">Delete %1$d parts</item>
+    </plurals>
+    <string name="manage_downloads_delete_entire_manga">Delete entire manga</string>
+    <string name="manage_downloads_delete_entire_novel">Delete entire novel</string>
+    <string name="manage_downloads_pick_chapters">Select chapters to delete</string>
+    <string name="manage_downloads_pick_parts">Select parts to delete</string>
+    <string name="manage_downloads_deleting">Deleting…</string>
+    <plurals name="manage_downloads_deleted_manga">
+        <item quantity="one">Deleted %1$d manga · %2$s freed</item>
+        <item quantity="other">Deleted %1$d manga · %2$s freed</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_books">
+        <item quantity="one">Deleted %1$d book or novel · %2$s freed</item>
+        <item quantity="other">Deleted %1$d books &amp; novels · %2$s freed</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_mixed">
+        <item quantity="one">Deleted %1$d download · %2$s freed</item>
+        <item quantity="other">Deleted %1$d downloads · %2$s freed</item>
+    </plurals>
+    <plurals name="manage_downloads_some_failed">
+        <item quantity="one">%1$d couldn\'t be deleted</item>
+        <item quantity="other">%1$d couldn\'t be deleted</item>
+    </plurals>
+    <string name="manage_downloads_delete_failed">Couldn\'t delete the selected downloads</string>
+    <string name="manage_downloads_deleted_item">Deleted “%1$s” · %2$s freed</string>
+    <string name="manage_downloads_delete_item_failed">Couldn\'t delete “%1$s”</string>
+    <plurals name="manage_downloads_cleaned_chapters">
+        <item quantity="one">Cleaned %1$d read chapter</item>
+        <item quantity="other">Cleaned %1$d read chapters</item>
+    </plurals>
+    <plurals name="manage_downloads_cleaned_chapters_parts">
+        <item quantity="one">Cleaned %1$d read chapter or part</item>
+        <item quantity="other">Cleaned %1$d read chapters &amp; parts</item>
+    </plurals>
+    <string name="manage_downloads_nothing_to_clean">Nothing read to clean up</string>
+    <string name="manage_downloads_clean_failed">Couldn\'t clean read chapters</string>
+    <plurals name="manage_downloads_deleted_chapters">
+        <item quantity="one">Deleted %1$d chapter · %2$s freed</item>
+        <item quantity="other">Deleted %1$d chapters · %2$s freed</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_parts">
+        <item quantity="one">Deleted %1$d part · %2$s freed</item>
+        <item quantity="other">Deleted %1$d parts · %2$s freed</item>
+    </plurals>
+    <string name="manage_downloads_delete_chapters_failed">Couldn\'t delete the selected chapters</string>
+    <string name="manage_downloads_delete_parts_failed">Couldn\'t delete the selected parts</string>
+    <string name="book_parts">Parts</string>
+    <string name="book_format">Book</string>
+    <string name="single_book_file">Full book</string>
+    <string name="part_d_of_d">Part %1$d of %2$d</string>
+    <string name="no_book_parts">No parts</string>
+    <string name="book_parts_all">All parts</string>
+    <string name="delete_book">Delete book</string>
+    <string name="save_book">Save book / novel</string>
+    <string name="saved_book">Saved book</string>
+    <string name="this_book">This book</string>
+    <string name="download_option_whole_book">Whole book / novel</string>
+    <string name="download_option_all_parts">All parts (%s)</string>
+    <string name="book_parts_selection_hint">Hold a part in the list to select specific parts for download</string>
+    <string name="delete_read_parts">Delete read parts</string>
+    <string name="no_parts_deleted">No parts deleted</string>
+    <string name="parts_will_removed_background">Selected parts will be removed in the background</string>
+    <plurals name="book_parts">
+        <item quantity="one">%1$d part</item>
+        <item quantity="other">%1$d parts</item>
+    </plurals>
     <string name="privacy">Privacy</string>
     <string name="source_broken_warning">This manga source has been marked as broken. Some features may not work</string>
     <string name="download_default_directory">Default directory for downloading manga</string>
@@ -946,11 +1272,471 @@
 	<string name="ai_translation">AI Live Translation</string>
 	<string name="ai_translation_summary">Translate manga text on screen in real-time</string>
 	<string name="ai_engine">Translation Engine</string>
+	<string name="ai_source_lang">OCR Source Language</string>
 	<string name="ai_target_lang">Target Language</string>
+	<string-array name="ai_source_lang_entries">
+		<item>Japanese</item>
+		<item>Korean</item>
+		<item>Chinese</item>
+		<item>Latin / French / English</item>
+	</string-array>
+	<string-array name="ai_source_lang_values" translatable="false">
+		<item>ja</item>
+		<item>ko</item>
+		<item>zh</item>
+		<item>la</item>
+	</string-array>
 	<string name="ai_seamless_mode">Seamless Translation Bubbles</string>
 	<string name="ai_upscale">AI Image Upscaling (Anime4K)</string>
 	<string name="ai_upscale_summary">Upscale anime and manga line art on-device</string>
 	<string name="sharpening">Sharpening</string>
 	<string name="denoising">Denoising</string>
 	<string name="concurrent_downloads">Concurrent Chapter Downloads</string>
+
+	<!-- "Content not found / removed" prompt shown when opening a manga that the source no longer serves -->
+	<string name="manga_unavailable_title">Content unavailable</string>
+	<string name="manga_unavailable_message">\"%1$s\" could not be loaded from %2$s. It may have been removed or moved to another address.</string>
+	<string name="manga_unavailable_message_no_source">\"%1$s\" could not be loaded. It may have been removed or moved to another address.</string>
+	<string name="manga_unavailable_search_alternatives">Find on other sources</string>
+	<string name="manga_unavailable_hint">Alternatives searches the other enabled sources for the same title, so you can carry on reading where you left off.</string>
+
+	<!-- Keeps adult titles out of the launcher's long-press shortcut menu -->
+	<string name="exclude_nsfw_from_shortcuts">Hide NSFW from shortcuts</string>
+	<string name="exclude_nsfw_from_shortcuts_summary">Adult manga will not appear in the shortcut menu shown when you long press the app icon</string>
+
+	<!-- Auto-download strategy: manga opened within the last month -->
+	<string name="recently_read_manga">Recently read manga</string>
+
+	<!-- Picking a cover from other sources, from the cover editor -->
+	<string name="alternative_covers">Covers from other sources</string>
+	<string name="current_cover">Current cover</string>
+	<string name="use_this_cover">Use this cover</string>
+	<string name="alternative_covers_progress">%1$d / %2$d sources</string>
+	<string name="no_alternative_covers">No other covers found for this title</string>
+    <plurals name="community_rating_count">
+        <item quantity="one">%d rating</item>
+        <item quantity="other">%d ratings</item>
+    </plurals>
+
+	<!-- Community comments -->
+	<string name="community_comments">Comments</string>
+	<string name="community_comments_sort_top">Top</string>
+	<string name="community_comments_sort_new">New</string>
+	<string name="community_comments_empty">No comments yet. Say something about this one.</string>
+	<string name="community_comments_unavailable">Comments aren\'t available right now.</string>
+	<!-- Sits beside the "Comments" title. The separator is part of it so RTL can move it. -->
+	<string name="community_comments_heading_count">\u00b7 %1$d</string>
+	<string name="community_comments_subtitle_other">%1$s &#183; also %2$d in other languages</string>
+	<plurals name="community_comments_count">
+		<item quantity="one">%d comment</item>
+		<item quantity="other">%d comments</item>
+	</plurals>
+
+	<string name="community_comment_hint">Add a comment</string>
+	<string name="community_comment_spoiler">Spoiler</string>
+	<string name="community_comment_spoiler_hidden">Spoiler — tap to show</string>
+	<string name="community_comment_send">Send</string>
+	<string name="community_comment_reply">Reply</string>
+	<string name="community_comment_edit">Edit</string>
+	<string name="community_comment_delete">Delete</string>
+	<string name="community_comment_delete_confirm">This can\'t be undone. Replies to it will stay.</string>
+	<string name="community_comment_like">Like</string>
+	<string name="community_comment_dislike">Dislike</string>
+	<string name="community_comment_deleted">Deleted</string>
+	<string name="community_comment_deleted_author">&#8212;</string>
+	<string name="community_comment_replying_to">Replying to %s</string>
+	<string name="community_comment_editing">Editing your comment</string>
+
+	<string name="community_comment_not_posted">Not posted</string>
+	<!--
+	  The term is the user\'s own word and arrives from the server untranslated, which is the whole
+	  point: naming it lets an honest user fix a false positive in one try.
+	-->
+	<string name="community_comment_blocked">&#8220;%s&#8221; isn\'t allowed here. Rewrite that part and try again.</string>
+	<string name="community_comment_filter_wrong">This was wrong</string>
+	<string name="community_comment_filter_reported">Thanks &#8212; a moderator will look at it.</string>
+	<string name="community_comment_too_short">Comments need at least %d characters.</string>
+	<string name="community_comment_chain_depth">You\'ve replied enough times in this thread. Let someone else in.</string>
+	<plurals name="community_comment_rate_limited_in">
+		<item quantity="one">You have posted as much as a new account can for now. Try again in about a minute.</item>
+		<item quantity="other">You have posted as much as a new account can for now. Try again in about %1$d minutes.</item>
+	</plurals>
+	<string name="community_comment_rate_limited">You\'re posting too quickly. Try again in a little while.</string>
+	<string name="community_comment_banned">Your account can no longer post.</string>
+	<string name="community_comment_failed">That didn\'t send. Check your connection and try again.</string>
+	<string name="community_rules">Community rules</string>
+	<string name="community_export">Export my data</string>
+	<string name="community_export_summary">Save a copy of your comments, ratings and votes</string>
+	<string name="community_export_failed">Couldn\'t download your data. Check your connection and try again.</string>
+	<string name="community_terms">Terms</string>
+	<string name="community_privacy">Privacy</string>
+	<!--
+	  Shown on the first onboarding screen, before the toggle. The community features are 18+ even
+	  though the app is not, so this has to be said before someone opts in rather than buried.
+	-->
+	<string name="community_age_notice">You need to be 18 or over to use comments and ratings. Reading works exactly the same either way.</string>
+	<string name="community_policy_links">By turning this on you agree to the %1$s and the %2$s.</string>
+	<string name="community_replies">Replies</string>
+	<string name="community_reply_from">%s replied to you</string>
+	<plurals name="community_replies_count">
+		<item quantity="one">%d new reply</item>
+		<item quantity="other">%d new replies</item>
+	</plurals>
+	<string name="erase_gesture">Erase gesture</string>
+	<string name="erase_gesture_summary">Rub your thumb back and forth over an image to hide it for good</string>
+	<string name="erase_hide_forever">Hide forever</string>
+	<string name="erase_done">Hidden. It won\'t appear again</string>
+	<string name="erase_not_possible">This image can\'t be erased</string>
+	<string name="erase_tutorial_rub_title">Erase what you never want to see</string>
+	<string name="erase_tutorial_rub_body">Rub your thumb quickly from side to side over an ad, logo or repeated banner on this page.</string>
+	<string name="erase_tutorial_adjust_title">Adjust the borders</string>
+	<string name="erase_tutorial_adjust_body">Drag the edges or corners to fit what should go, then tap Hide forever.</string>
+	<string name="erase_tutorial_done_title">That\'s all it takes</string>
+	<string name="erase_tutorial_done_body">Done for real, it stays gone in every chapter and series. Changed your mind? Reader settings &gt; Hidden images brings it back.</string>
+	<string name="erase_tutorial_practice">Just practice: nothing on this page will really be hidden</string>
+	<string name="erase_tutorial_again">Show the tutorial again</string>
+	<string name="erase_tutorial_again_summary">Next time you read in webtoon mode</string>
+	<string name="erase_tutorial_again_done">It will show next time you read in webtoon mode</string>
+	<string name="hidden_images">Hidden images</string>
+	<string name="hidden_images_summary">Everything you\'ve erased. Remove an image to see it again</string>
+	<string name="hidden_images_empty">Nothing hidden yet. Rub your thumb over an image while reading to hide it</string>
+	<string name="hidden_images_show_again">Show again</string>
+	<string name="hidden_images_shown">It will show again</string>
+	<string name="by_source">Source</string>
+	<string name="for_you">For you</string>
+	<string name="top_charts">Top</string>
+	<string name="top_today">Today</string>
+	<string name="top_this_week">This week</string>
+	<string name="top_this_month">This month</string>
+	<string name="new_finds">New finds for you</string>
+	<string name="more_for_you">More for you</string>
+	<string name="because_you_read">Because you read %s</string>
+	<string name="not_interested">Not interested</string>
+	<string name="removed_from_suggestions">Won\'t be suggested again</string>
+	<string name="show_dismissed">Show what I passed on again</string>
+	<string name="not_interested_tip">Tap the thumbs-down on a cover to say you are not interested, or press and hold it. It will not be suggested again, and similar titles count for less.</string>
+	<string name="dismissed_titles">Titles I am not interested in</string>
+	<string name="backup_reader_font">Text reader font</string>
+	<string name="settings_group_reading">Reading</string>
+	<string name="settings_group_finding">Finding manga</string>
+	<string name="settings_group_data">Your data</string>
+	<string name="settings_group_app">App</string>
+	<string name="reader_group_controls">Controls</string>
+	<string name="reader_group_screen">Screen</string>
+	<string name="manga_page">Manga page</string>
+	<string name="navigation">Navigation</string>
+	<string name="downloads_and_storage">Downloads and storage</string>
+	<string name="accounts_and_sync">Accounts and sync</string>
+	<string name="privacy_and_content">Privacy and content</string>
+	<string name="adult_content">Adult content</string>
+	<string name="app_security">App security</string>
+	<string name="your_activity">Your activity</string>
+	<string name="mobile_data">Mobile data</string>
+	<string name="connection">Connection</string>
+	<string name="troubleshooting">Troubleshooting</string>
+	<string name="new_chapters_wifi_only">Check for new chapters only on Wi-Fi</string>
+	<string name="suggestions_wifi_only">Update suggestions only on Wi-Fi</string>
+	<string name="sync_frequency">Sync frequency</string>
+	<string name="hide_nsfw_from_discord">Hide NSFW from Discord</string>
+	<string name="discord_share_reading">Show what I\'m reading on Discord</string>
+	<string name="discord_download_s">Download %s</string>
+	<string name="discord_status_not_installed">Install the Discord app on this phone and sign in to it. Your status is shown through it.</string>
+	<string name="discord_status_ready">Your status is shown through the Discord app on this phone while this app is open. No password or token is needed.</string>
+	<string name="discord_status_connecting">Connecting to the Discord app…</string>
+	<string name="discord_status_shown">Your status is on Discord now</string>
+	<string name="discord_browsing">Browsing the library</string>
+	<string name="discord_status_refused">Discord did not accept the status: %s</string>
+	<plurals name="tracker_stale_title">
+		<item quantity="one">%1$d regularly updated manga has had no new chapter for over 4 weeks</item>
+		<item quantity="other">%1$d regularly updated manga have had no new chapter for over 4 weeks</item>
+	</plurals>
+	<string name="tracker_stale_text">The source may be down: %1$s</string>
+	<string name="tracker_stale_summary">The source may be down</string>
+	<string name="tracker_stale_line">%1$s (%2$s)</string>
+	<string name="tracker_stale_channel">Sources that may be down</string>
+	<string name="tracker_stale_channel_description">At most once a week, when manga that usually update regularly have had no new chapter for 4 weeks</string>
+	<string name="sources_auto_update">Update sources automatically</string>
+	<string name="sources_auto_update_summary">Get repaired and new manga sources as soon as they are published, without updating the app</string>
+	<string name="sources_version">Manga sources</string>
+	<string name="sources_version_built_in">%1$s, as they came with the app</string>
+	<string name="sources_version_downloaded">%1$s, updated since the app was installed</string>
+	<string name="sources_up_to_date">Manga sources are up to date</string>
+	<string name="sources_updated">Manga sources updated</string>
+	<string name="sources_given_up">The latest manga sources (%1$s) could not be used on this device</string>
+	<string name="text_reader_contents">Contents</string>
+	<string name="text_reader_font_size">Text size: %d%%</string>
+	<string name="text_reader_line_height">Line spacing: %s</string>
+	<string name="text_reader_margins">Margins: %d dp</string>
+	<string name="text_reader_justify">Justify text</string>
+	<string name="text_reader_font">Font</string>
+	<string name="text_reader_font_book">Book\'s own</string>
+	<string name="text_reader_font_serif">Serif</string>
+	<string name="text_reader_font_sans">Sans-serif</string>
+	<string name="text_reader_font_custom">My font</string>
+	<string name="text_reader_font_choose">Choose font file…</string>
+	<string name="text_reader_font_none">No font chosen</string>
+	<string name="text_reader_font_too_big">That file is too big to be a font (30 MB at most)</string>
+	<string name="text_reader_font_invalid">That file is not a font that can be used (TrueType, OpenType or WOFF)</string>
+	<string name="text_reader_font_unreadable">That file could not be read</string>
+	<string name="text_reader_no_bookmarks">No bookmarks in this book yet. Use the bookmark button while reading.</string>
+	<string name="text_reader_theme_app">Follow app</string>
+	<string name="text_reader_theme_sepia">Sepia</string>
+	<string name="text_reader_chapter_error">This part of the book could not be opened</string>
+    <string name="opds_catalogues">Book catalogues (OPDS)</string>
+    <string name="opds_catalogues_short">OPDS</string>
+    <string name="opds_add_catalogue">Add catalogue</string>
+    <string name="opds_edit_catalogue">Edit catalogue</string>
+    <string name="opds_url">Catalogue address (URL)</string>
+    <string name="opds_username_optional">User name (optional)</string>
+    <string name="opds_password_optional">Password (optional)</string>
+    <string name="opds_http_password_warning">This address is not encrypted (http). Your password would be sent as plain text.</string>
+    <string name="opds_invalid_url">Enter a valid http or https address</string>
+    <string name="opds_no_catalogues">No catalogues yet. Add the address of an OPDS feed, for example from Calibre, Calibre-Web, Kavita or Komga.</string>
+    <string name="opds_delete_confirm">Remove this catalogue from the list? Books already downloaded stay in your library.</string>
+    <string name="opds_empty_feed">Nothing here</string>
+    <string name="opds_search_hint">Search in this catalogue</string>
+    <string name="opds_error_auth">The server did not accept the user name or password</string>
+    <string name="opds_error_not_found">Not found on the server (404)</string>
+    <string name="opds_error_http">The server answered with error %1$d</string>
+    <string name="opds_error_not_feed">This address is not an OPDS catalogue</string>
+    <string name="opds_error_too_large">The file is larger than 300 MB</string>
+    <string name="opds_error_invalid_file">The downloaded file is not a valid book</string>
+    <string name="opds_download_format">Download %1$s</string>
+    <string name="opds_download_format_size">Download %1$s (%2$s)</string>
+    <string name="opds_format_unsupported">%1$s (not supported yet)</string>
+    <string name="opds_downloading">Downloading…</string>
+    <string name="opds_downloading_percent">Downloading… %1$d%%</string>
+    <string name="opds_downloaded">Added to your library</string>
+    <string name="opds_open">Open</string>
+    <string name="text_reader_flow">Reading mode</string>
+    <string name="text_reader_flow_scroll">Scroll</string>
+    <string name="text_reader_flow_pages">Pages</string>
+    <string name="text_reader_autoscroll">Autoscroll</string>
+    <string name="text_reader_autoscroll_speed">Speed</string>
+    <string name="text_reader_read_aloud">Read aloud</string>
+    <string name="text_reader_speech_rate">Voice %s×</string>
+    <string name="text_reader_tts_unavailable">No text-to-speech engine is installed on this device</string>
+    <string name="text_reader_tts_no_voice">No voice is available for this language. Install one in the system\'s text-to-speech settings</string>
+    <string name="text_reader_book_end">End of the chapter</string>
+	<string name="text_reader_book_only">Only for this book</string>
+	<string name="text_reader_direction">Text direction</string>
+	<string name="text_reader_direction_auto">Auto</string>
+	<string name="text_reader_direction_horizontal">Horizontal</string>
+	<string name="text_reader_direction_vertical">Vertical</string>
+	<string name="text_reader_time_minutes">%d min</string>
+	<string name="text_reader_time_hours">%1$d h %2$d min</string>
+	<string name="text_reader_time_left">%1$s left in chapter · %2$s in book</string>
+	<string name="text_reader_time_left_chapter">%s left in chapter</string>
+	<string name="text_reader_sleep_timer">Sleep timer</string>
+	<string name="text_reader_sleep_off">Off</string>
+	<string name="text_reader_sleep_minutes">%d minutes</string>
+	<string name="text_reader_sleep_chapter">End of chapter</string>
+	<string name="text_reader_sleep_remaining">Stops in %s</string>
+	<string name="text_reader_sleep_at_chapter_end">Stops at the end of the chapter</string>
+	<string name="text_reader_sleep_done">Sleep timer ended</string>
+	<string name="text_reader_voice">Voice</string>
+	<string name="text_reader_voice_default">Default voice</string>
+	<string name="text_reader_voice_network">%s (needs network)</string>
+	<string name="text_reader_voice_none">This speech engine has no other voices for this language</string>
+	<string name="text_reader_search">Search in book</string>
+	<string name="text_reader_search_hint">Search</string>
+	<string name="text_reader_search_none">No results</string>
+	<string name="text_reader_search_found">Results: %d</string>
+	<string name="text_reader_search_truncated">Results: first %d shown</string>
+	<string name="text_reader_search_skipped">Chapters not searched (not downloaded): %d</string>
+	<string name="text_reader_highlight">Highlight</string>
+	<string name="text_reader_note">Note</string>
+	<string name="text_reader_highlights">Highlights &amp; notes</string>
+	<string name="backup_text_book_settings">Text reader settings per book</string>
+	<string name="text_reader_no_highlights">No highlights yet. Select some text and choose Highlight or Note.</string>
+	<string name="text_reader_highlight_color">Colour</string>
+	<string name="text_reader_color_yellow">Yellow</string>
+	<string name="text_reader_color_green">Green</string>
+	<string name="text_reader_color_blue">Blue</string>
+	<string name="text_reader_color_pink">Pink</string>
+	<string name="text_reader_note_hint">Write a note</string>
+	<string name="text_reader_note_line">Note: %s</string>
+	<string name="text_reader_no_note">No note. Use Edit to write one.</string>
+	<string name="text_reader_select_first">Select some text first</string>
+	<string name="text_reader_footnote">Footnote</string>
+	<string name="text_reader_go_to_note">Go to note</string>
+    <string name="content_type_book">Book</string>
+    <string name="pdf_start_chapter">Start</string>
+    <string name="text_reader_not_text">This chapter is not text</string>
+    <string name="text_part_label">Part %d</string>
+    <string name="export_epub">Export as EPUB</string>
+    <string name="export_epub_running">Exporting to EPUB… %1$d/%2$d</string>
+    <string name="export_epub_done">Book exported as EPUB</string>
+    <string name="export_epub_failed">Could not export the book: %s</string>
+    <string name="export_epub_nothing">There are no text chapters to export</string>
+    <string name="text_copy_make">Make a text copy</string>
+    <string name="text_copy_running">Extracting the text… %1$d/%2$d</string>
+    <string name="text_copy_done">Text copy saved as %s</string>
+    <string name="text_copy_no_text">This PDF has no text to extract. It may be a scan</string>
+    <string name="text_copy_failed">Could not make the text copy: %s</string>
+    <string name="text_copy_pages">Pages %1$d–%2$d</string>
+    <string name="text_copy_page">Page %d</string>
+    <string name="text_copy_suffix">text</string>
+    <string name="wrap">Reading Wrap</string>
+    <string name="wrap_settings_summary">Your year in reading, slide by slide</string>
+    <string name="wrap_banner_title">Your %1$d Reading Wrap</string>
+    <string name="wrap_banner_text">Hours, top series, streaks and your reader type</string>
+    <string name="wrap_popup_title">Your reading year, wrapped</string>
+    <string name="wrap_popup_text">Hours, chapters, the series you couldn\'t put down and what kind of reader you were. Fourteen slides, about two minutes.</string>
+    <string name="wrap_not_now">Not now</string>
+    <string name="wrap_start">See your Wrap</string>
+    <string name="wrap_paused">Paused</string>
+    <string name="wrap_replay">Replay</string>
+    <string name="wrap_promo_hours">Hours</string>
+    <string name="wrap_promo_top_series">Top series</string>
+    <string name="wrap_promo_reader_type">Reader type</string>
+    <string name="tracker_auto_track">Auto-track when reading</string>
+    <string name="tracker_auto_track_summary">Automatically link unlinked series to connected trackers when you read them</string>
+    <string name="tracker_backfill">Link existing library</string>
+    <string name="tracker_backfill_summary">Scan your favourites and history to link unlinked series to your trackers</string>
+    <string name="tracker_import">Import from tracker</string>
+    <string name="tracker_import_summary">Bring manga and chapter progress from your tracker lists into your library</string>
+    <string name="tracker_test_mode">Tracker Test Mode</string>
+    <string name="tracker_test_mode_summary">Run live against all 6 manga trackers + Hardcover (Books &amp; Novels) without signing in (writes stay local)</string>
+    <string name="tracker_test_scenario">Test Mode matching scenario</string>
+    <string name="tracker_test_reset">Reset Test Mode &amp; backfill prompt</string>
+    <string name="tracker_test_reset_summary">Clear mock tracker links, pending popups, dismissals, and re-arm the one-time backfill prompt</string>
+    <string name="tracker_test_reset_done">Test Mode reset — reopen app to see the one-time backfill prompt</string>
+    <string name="tracker_backfill_prompt_title">Auto-track your existing library?</string>
+    <string name="tracker_backfill_prompt_text">You have %1$d unlinked series in your library. Match and sync them to your tracker without overwriting higher progress.</string>
+    <string name="tracker_backfill_review">Review &amp; Link</string>
+    <string name="tracker_backfill_later">Later</string>
+    <string name="tracker_backfill_dont_ask">Don\'t ask again</string>
+    <string name="tracker_pending_title">Match on %1$s</string>
+    <string name="tracker_pending_subtitle">Pick the matching entry for \"%1$s\" to start syncing your progress.</string>
+    <string name="tracker_pending_skip">Don\'t ask again for this series</string>
+    <string name="tracker_auto_linked">Tracking on %1$s: %2$s</string>
+    <string name="tracker_link_and_sync">Link &amp; sync %1$d series</string>
+    <string name="tracker_import_action">Import %1$d series</string>
+    <string name="tracker_import_welcome">Import from tracker</string>
+    <string name="tracker_no_connected_title">No tracker connected</string>
+    <string name="tracker_no_connected_summary">Sign in to a tracker (AniList, MyAnimeList, Kitsu, Shikimori, ComicK, MangaBaka, or Hardcover) or turn on Tracker Test Mode first.</string>
+    <string name="tracked_series">All tracked series</string>
+    <string name="tracked_series_summary">View all synced entries across your trackers</string>
+    <string name="text_cache_limit">Books &amp; novels cache limit</string>
+    <string name="text_reader_paragraph_spacing">Paragraph spacing: %1$ddp</string>
+    <string name="text_reader_first_line_indent">First-line indent</string>
+    <string name="text_reader_show_footer">Show reading footer bar</string>
+    <string name="text_reader_seamless_chapters">Seamless next chapter</string>
+    <string name="text_reader_page_animation">Page turn animation</string>
+    <string name="text_reader_page_anim_slide">Slide</string>
+    <string name="text_reader_page_anim_fade">Fade</string>
+    <string name="text_reader_page_anim_instant">Instant</string>
+    <string name="text_reader_define">Define</string>
+    <string name="text_reader_translate">Translate</string>
+    <string name="text_reader_lookup_loading">Looking up…</string>
+    <string name="text_reader_lookup_empty">No result found for \"%1$s\".</string>
+    <string name="text_reader_lookup_error">Could not look up text. Check your connection or try another app.</string>
+    <string name="text_reader_open_external_lookup">Open in another app</string>
+    <string name="text_reader_pull_next">Pull up for next chapter</string>
+    <string name="text_reader_speech_channel">Read aloud</string>
+    <string name="text_reader_speech_paused">Paused</string>
+    <string name="text_reader_supertonic_download">Download Supertonic 3 (139 MB)</string>
+    <string name="text_reader_supertonic_title">Supertonic 3 Neural Voices</string>
+    <string name="text_reader_supertonic_downloading">Downloading Supertonic 3… %1$d / %2$d MB</string>
+    <string name="text_reader_supertonic_extracting">Extracting %1$s…</string>
+    <string name="text_reader_supertonic_installed">Supertonic 3 installed (31 languages · 10 voices)</string>
+    <string name="text_reader_supertonic_failed">Download failed: %1$s</string>
+    <string name="text_reader_supertonic_delete">Remove Supertonic 3</string>
+    <string name="text_reader_supertonic_delete_confirm">Remove the Supertonic 3 neural voice pack (~%1$d MB)? You will need to download it again to use Read Aloud.</string>
+    <string name="text_reader_supertonic_deleted">Supertonic 3 removed</string>
+    <string name="text_reader_speech_mood">Reading tone</string>
+    <string name="text_reader_speech_mood_auto">Auto (follows story mood)</string>
+    <string name="text_reader_speech_mood_neutral">Neutral</string>
+    <string name="text_reader_speech_mood_sad">Sad / Somber</string>
+    <string name="text_reader_speech_mood_happy">Happy / Upbeat</string>
+    <string name="text_reader_speech_mood_whisper">Soft / Whisper</string>
+    <!-- The short forms, in the chip of the reading aloud player that shows the voice and the tone -->
+    <string name="text_reader_speech_mood_short_auto">Auto</string>
+    <string name="text_reader_speech_mood_short_neutral">Neutral</string>
+    <string name="text_reader_speech_mood_short_sad">Somber</string>
+    <string name="text_reader_speech_mood_short_happy">Upbeat</string>
+    <string name="text_reader_speech_mood_short_whisper">Whisper</string>
+    <string name="text_reader_voice_tone_chip" translatable="false">%1$s · %2$s</string>
+    <string name="text_reader_voice_tone_description">Voice and reading tone: %1$s, %2$s. Tap to change</string>
+    <string name="text_reader_add_note">Add note</string>
+    <string name="text_reader_filter_chapters">Filter chapters…</string>
+    <string name="text_reader_group_layout">Layout</string>
+    <string name="text_reader_group_text">Text</string>
+    <string name="text_reader_line_spacing">Line spacing</string>
+    <string name="text_reader_margins_short">Margins</string>
+    <string name="text_reader_now_reading">Reading</string>
+    <string name="text_reader_paragraphs">Paragraphs</string>
+    <string name="text_reader_player_collapse">Collapse player</string>
+    <string name="text_reader_player_expand">Show player</string>
+    <string name="text_reader_search_next">Next match</string>
+    <string name="text_reader_search_prev">Previous match</string>
+    <string name="text_reader_size">Size</string>
+    <string name="text_reader_speech_rate_title">Speech speed</string>
+    <string name="text_reader_stop">Stop</string>
+    <string name="text_reader_supertonic_pitch">Offline neural voices · 31 languages · 10 voices (~139 MB)</string>
+    <string name="text_reader_voices">Voices</string>
+    <string name="text_reader_tts_button_show">Show TTS button</string>
+    <string name="text_reader_tts_button_hide">Hide TTS button</string>
+    <string name="text_reader_copied">Copied</string>
+    <string name="text_reader_supertonic_required">Download the offline Supertonic 3 neural voice pack to use Read Aloud.</string>
+    <string name="text_reader_supertonic_unsupported">Read Aloud neural voices require Android 7.0 or newer.</string>
+    <string name="text_reader_supertonic_unsupported_32bit">Read Aloud is not available on 32-bit devices.</string>
+    <string name="text_reader_autoscroll_pace_learning">Learning your book reading pace (%1$d of %2$d)… Using the speed above until ready.</string>
+    <string name="text_reader_autoscroll_pace_following">Following your book reading pace (separate from webtoons).</string>
+    <string name="all">All</string>
+    <string name="books_and_novels">Books &amp; novels</string>
+    <string name="comics_and_manga">Manga &amp; comics</string>
+    <string name="content_type_novels_plural">Novels</string>
+    <string name="content_type_books_plural">Books</string>
+    <string name="sources_catalog_show_all_languages">Show all languages</string>
+    <string name="opds_browse_online_sources">Browse online book &amp; novel sources</string>
+    <string name="cover_background_style">Cover background style</string>
+    <string name="cover_bg_style_balanced_bleed">Balanced bleed</string>
+    <string name="cover_bg_style_framed_glow">Framed glow</string>
+    <string name="cover_bg_style_classic_header">Classic header</string>
+    <string name="cover_background_blur">Cover background blur</string>
+    <string name="cover_background_brightness">Cover background brightness</string>
+    <string name="cover_background_bottom_bleed">Bottom section bleed</string>
+    <string name="cover_background_bottom_bleed_summary">Let a subtle tint from the cover rise behind the bottom sheet</string>
+    <string name="community_my_comments">My comments</string>
+    <string name="community_my_comments_overflow_unread">My comments · %1$d new</string>
+    <plurals name="community_my_comments_unread_desc">
+        <item quantity="one">My comments, %1$d unread reply</item>
+        <item quantity="other">My comments, %1$d unread replies</item>
+    </plurals>
+    <plurals name="community_replies_segment_unread_desc">
+        <item quantity="one">Replies, %1$d unread</item>
+        <item quantity="other">Replies, %1$d unread</item>
+    </plurals>
+    <string name="community_segment_posted">Posted</string>
+    <string name="community_mark_all_replies_read">Mark all replies as read</string>
+    <string name="community_mark_as_read">Mark as read</string>
+    <string name="community_all_caught_up">All caught up</string>
+    <string name="community_author_you">You</string>
+    <string name="community_your_reply">Your reply</string>
+    <string name="community_replied_to_you">Replied to you</string>
+    <string name="community_new_badge">New</string>
+    <string name="community_unread_reply_state">Unread reply</string>
+    <string name="community_open_thread">Open thread</string>
+    <string name="community_unknown_series">Unknown series</string>
+    <string name="community_chapter_short">Ch. %1$s</string>
+    <string name="community_chapter_generic">Chapter</string>
+    <string name="community_show_more">Show more</string>
+    <string name="community_show_less">Show less</string>
+    <string name="community_spoiler_hide">Hide</string>
+    <string name="community_show_reply_preview">Show reply preview</string>
+    <string name="community_open_thread_to_read">Open thread to read</string>
+    <string name="community_comment_deleted_snackbar">Comment deleted</string>
+    <string name="community_comment_delete_failed">Couldn\'t delete comment. Try again.</string>
+    <string name="community_comment_not_found">This comment couldn\'t be found in the thread.</string>
+    <string name="community_offline_banner">You\'re offline. Showing saved comments.</string>
+    <string name="community_offline_thread_unavailable">You\'re offline. Reconnect to open this thread.</string>
+    <string name="community_empty_all_title">Your conversations will appear here</string>
+    <string name="community_empty_all_body">This device now saves your comments and replies. Older comments can appear when you revisit their threads.</string>
+    <string name="community_empty_posted_title">No comments saved yet</string>
+    <string name="community_empty_posted_body">Comments and replies you post will appear here.</string>
+    <string name="community_empty_replies_title">No replies yet</string>
+    <string name="community_empty_replies_body">When someone replies to you, you\'ll find their message here.</string>
+    <string name="community_back_to_library">Back to library</string>
 </resources>

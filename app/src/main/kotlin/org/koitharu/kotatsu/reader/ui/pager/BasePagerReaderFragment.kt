@@ -27,6 +27,8 @@ import org.koitharu.kotatsu.core.util.ext.recyclerView
 import org.koitharu.kotatsu.core.util.ext.resetTransformations
 import org.koitharu.kotatsu.databinding.FragmentReaderPagerBinding
 import org.koitharu.kotatsu.reader.domain.PageLoader
+import org.koitharu.kotatsu.reader.domain.indexOfPosition
+import org.koitharu.kotatsu.reader.ui.ReaderActivity
 import org.koitharu.kotatsu.reader.ui.ReaderState
 import org.koitharu.kotatsu.reader.ui.pager.standard.NoAnimPageTransformer
 import org.koitharu.kotatsu.reader.ui.pager.standard.PageAnimTransformer
@@ -69,6 +71,16 @@ abstract class BasePagerReaderFragment : BaseReaderFragment<FragmentReaderPagerB
 			PagerEventSupplier(this).attach()
 			pagerLifecycleDispatcher = PagerLifecycleDispatcher(this).also {
 				registerOnPageChangeCallback(it)
+			}
+			val refreshRateController = (activity as? ReaderActivity)?.refreshRateController
+			if (refreshRateController != null) {
+				registerOnPageChangeCallback(
+					object : ViewPager2.OnPageChangeCallback() {
+						override fun onPageScrollStateChanged(state: Int) {
+							refreshRateController.onScrollStateChanged(state != ViewPager2.SCROLL_STATE_IDLE)
+						}
+					},
+				)
 			}
 			adapter = readerAdapter
 		}
@@ -123,9 +135,7 @@ abstract class BasePagerReaderFragment : BaseReaderFragment<FragmentReaderPagerB
 			pagerLifecycleDispatcher?.postInvalidate()
 		}
 		if (pendingState != null) {
-			val position = pages.indexOfFirst {
-				it.chapterId == pendingState.chapterId && it.index == pendingState.page
-			}
+			val position = pages.indexOfPosition(pendingState.chapterId, pendingState.page) ?: -1
 			items.join()
 			if (position != -1) {
 				requireViewBinding().pager.setCurrentItem(position, false)
@@ -171,6 +181,9 @@ abstract class BasePagerReaderFragment : BaseReaderFragment<FragmentReaderPagerB
 			scroll = 0,
 		)
 	}
+
+	override fun findPageHolderAt(rawX: Int, rawY: Int): BasePageHolder<*>? =
+		viewBinding?.pager?.findCurrentViewHolder() as? BasePageHolder<*>
 
 	protected open fun onWheelScroll(axisValue: Float) {
 		switchPageBy(-axisValue.sign.toInt())

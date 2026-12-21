@@ -3,6 +3,7 @@ package org.koitharu.kotatsu.core.parser
 import android.net.Uri
 import coil3.request.CachePolicy
 import dagger.Reusable
+import org.koitharu.kotatsu.BuildConfig
 import org.koitharu.kotatsu.core.model.MangaSource
 import org.koitharu.kotatsu.core.model.UnknownMangaSource
 import org.koitharu.kotatsu.core.model.isNsfw
@@ -12,6 +13,7 @@ import org.koitharu.kotatsu.parsers.exception.NotFoundException
 import org.koitharu.kotatsu.parsers.model.Manga
 import org.koitharu.kotatsu.parsers.model.MangaListFilter
 import org.koitharu.kotatsu.parsers.model.MangaSource
+import org.koitharu.kotatsu.parsers.model.MangaTag
 import org.koitharu.kotatsu.parsers.util.almostEquals
 import org.koitharu.kotatsu.parsers.util.ifNullOrEmpty
 import org.koitharu.kotatsu.parsers.util.levenshteinDistance
@@ -26,7 +28,7 @@ class MangaLinkResolver @Inject constructor(
 ) {
 
 	suspend fun resolve(uri: Uri): Manga {
-		return if (uri.scheme == "kotatsu" || uri.host == "kotatsu.app") {
+		return if (uri.scheme == "kotatsu" || uri.host == "kotatsu.app" || uri.host == BuildConfig.APP_LINK_HOST) {
 			resolveAppLink(uri)
 		} else {
 			resolveExternalLink(uri.toString())
@@ -34,7 +36,10 @@ class MangaLinkResolver @Inject constructor(
 	}
 
 	private suspend fun resolveAppLink(uri: Uri): Manga? {
-		require(uri.pathSegments.singleOrNull() == "manga") { "Invalid url" }
+		// "manga" is the host in kotatsu://manga?..., but the only path segment in
+		// https://kotatsu.app/manga?... and in the internal kotatsu:/manga?id=... short links.
+		// All three are in circulation, so accept any of them.
+		require(uri.host == "manga" || uri.pathSegments.singleOrNull() == "manga") { "Invalid url" }
 		uri.getQueryParameter("id")?.let { mangaId ->
 			// short url
 			return dataRepository.findMangaById(mangaId.toLong(), withChapters = false)
@@ -53,7 +58,7 @@ class MangaLinkResolver @Inject constructor(
 		dataRepository.findMangaByPublicUrl(uri)?.let {
 			return it
 		}
-		return context.newLinkResolver(uri).getManga()
+		return context.resolveLink(uri)
 	}
 
 	private suspend fun MangaRepository.findExact(url: String?, title: String?): Manga? {
@@ -68,9 +73,14 @@ class MangaLinkResolver @Inject constructor(
 				?.takeIf { it.title.almostEquals(title, 0.2f) }
 				?.let { return it }
 		}
+		// Fetching the details page for the exact url already yields the manga the link points at.
 		val seed = getDetailsNoCache(
 			getSeedManga(source, url ?: return null, title),
 		)
+		// The search below only tries to upgrade that into the source's own list entry, which is a
+		// nice-to-have: it fails whenever the source's search cannot find its own title (punctuation
+		// is a common culprit) or returns urls in a different form. That used to throw
+		// NoSuchElementException out of `first` and break the whole link, so fall back to the seed.
 		return runCatchingCancellable {
 			val seedTitle = seed.title.ifEmpty {
 				seed.altTitle
@@ -78,9 +88,49 @@ class MangaLinkResolver @Inject constructor(
 				seed.author
 			} ?: return@runCatchingCancellable null
 			val seedList = getList(0, null, MangaListFilter(query = seedTitle))
-			seedList.first { x -> x.url == url }
-		}.getOrThrow()
+			seedList.firstOrNull { x -> x.url == url }
+		}.getOrNull()
+			// Prefer an entry the app already knows about. Most parsers derive a manga id from its url,
+			// which is what getSeedManga reproduces, but some derive it from a numeric id instead - for
+			// those the seed would carry a different id than the same manga already has locally, and
+			// splitting the id splits its history and favourites.
+			?: seed.publicUrl.takeIf { it.isNotEmpty() }?.let { dataRepository.findMangaByPublicUrl(it) }
+			?: seed
 	}
+
+	/**
+	 * The manga at [url] on [source], from its own details page.
+	 *
+	 * For callers that already know the exact address - a suggestion the server matched by it - where
+	 * a title search is both a wasted request and a guess: it misses on sources whose search cannot
+	 * find their own titles, and can return a different manga with the same name.
+	 *
+	 * The result stays out of the in-memory details cache. That cache holds a handful of manga, one on a low-RAM
+	 * phone, and these callers fetch many at a time: storing them pushes out the manga the reader has open, whose
+	 * reader then has to fetch all of its chapters again.
+	 */
+	suspend fun resolveExact(source: MangaSource, url: String, title: String?): Manga {
+		val manga = repositoryFactory.create(source).getDetailsNoCache(getSeedManga(source, url, title))
+		// As for links: a parser that derives ids from something other than the url would give the
+		// seed a different id than the entry the app already has, splitting its history.
+		return manga.publicUrl.takeIf { it.isNotEmpty() }?.let { dataRepository.findMangaByPublicUrl(it) } ?: manga
+	}
+
+	/** The manga at [url] on [source] if it can be had without a request, with what it takes to show it. */
+	suspend fun findKnown(source: MangaSource, url: String, title: String?): Manga? {
+		val seed = getSeedManga(source, url, title)
+		(repositoryFactory.create(source) as? CachingMangaRepository)?.peekDetails(seed)?.let { return it }
+		return dataRepository.findMangaById(seed.id, withChapters = false)?.takeUnless { it.coverUrl.isNullOrEmpty() }
+	}
+
+	/** A manga to show from what the server knows of it. Everything else comes from the site when it is opened. */
+	fun fromServer(source: MangaSource, url: String, title: String?, coverUrl: String, genres: Collection<String>): Manga =
+		getSeedManga(source, url, title).copy(
+			coverUrl = coverUrl,
+			tags = genres.mapTo(LinkedHashSet()) { genre ->
+				MangaTag(title = genre.replaceFirstChar(Char::uppercase), key = genre, source = source)
+			},
+		)
 
 	private suspend fun MangaRepository.getDetailsNoCache(manga: Manga): Manga = if (this is CachingMangaRepository) {
 		getDetails(manga, CachePolicy.READ_ONLY)

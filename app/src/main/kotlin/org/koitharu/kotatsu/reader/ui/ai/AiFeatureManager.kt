@@ -74,7 +74,8 @@ class AiFeatureManager @Inject constructor(
 			AppSettings.KEY_AI_TRANSLATION_ENGINE,
 			AppSettings.KEY_AI_TRANSLATION_DEEPL_KEY,
 			AppSettings.KEY_AI_TRANSLATION_GROQ_KEY,
-			AppSettings.KEY_AI_SEAMLESS_TRANSLATION -> clearCache()
+			AppSettings.KEY_AI_SEAMLESS_TRANSLATION,
+			AppSettings.KEY_AI_SOURCE_LANG -> clearCache()
 		}
 	}
 
@@ -142,7 +143,12 @@ class AiFeatureManager @Inject constructor(
 			
 			try {
 				val textBlocks = visionText.textBlocks
-				val mergedBlocks = mergeNearbyBlocks(textBlocks)
+				// Sort in Japanese manga reading order (right-to-left columns, top-to-bottom)
+				// so batch translation preserves conversational context.
+				val mergedBlocks = mergeNearbyBlocks(textBlocks).sortedWith(
+					compareByDescending<TextBlock> { (it.boundingBox?.right ?: 0) / 100 }
+						.thenBy { it.boundingBox?.top ?: 0 }
+				)
 
 				val translatedTexts = if (engine == TranslationEngine.GROQ && mergedBlocks.size > 1) {
 					translateBatchWithGroq(mergedBlocks.map { it.text.toString().replace(Regex("[\\n\\s]+"), "") }, targetLanguage)
@@ -199,10 +205,11 @@ class AiFeatureManager @Inject constructor(
 						
 						// Safety guard: skip giant broken OCR blocks (>65% width or >45% height)
 						// Real speech bubbles are rarely this large compared to the page.
-						val srcW = (bitmap.width / captureScale)
-						val srcH = (bitmap.height / captureScale)
-						if (sourceRect.width() > srcW * 0.65f || 
-							sourceRect.height() > srcH * 0.45f) return@async null
+						// Compare in the same view coordinate space so zoom level (viewScale) does not skew results.
+						val viewW = bitmap.width / captureScale
+						val viewH = bitmap.height / captureScale
+						if (rectInView.width() > viewW * 0.65f || 
+							rectInView.height() > viewH * 0.45f) return@async null
 
 						val bubbleRectInOriginal = Rect(
 							(bubbleRect.left / ocrScale).toInt(),

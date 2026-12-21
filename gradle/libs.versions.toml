@@ -28,8 +28,8 @@ json = "20250517"
 jsoup = "1.18.3"
 junit = "4.13.2"
 junitKtx = "1.3.0"
+jxlCoder = "2.6.1"
 kotlin = "2.2.10"
-kizzyRpc = "ad8f2e32eb"
 ksp = "2.2.10-2.0.2"
 leakcanary = "3.0-alpha-8"
 lifecycle = "2.9.4"
@@ -37,13 +37,16 @@ markwon = "4.6.2"
 material = "1.14.0"
 moshi = "1.15.2"
 okhttp = "5.4.0"
-okio = "3.16.1"
-parsers = "204c9ee032"
+okio = "3.17.0"
+onnxruntime = "1.23.2"
+parsers = "5f2e793e97"
 preference = "1.2.1"
 recyclerview = "1.4.0"
-room = "2.7.2"
+room = "2.8.4"
 rxandroid = "2.1.1"
 rxjava = "2.2.21"
+sentry = "8.16.0"
+sentryPlugin = "5.8.0"
 serialization = "1.9.0"
 ssiv = "376930523c"
 swiperefreshlayout = "1.1.0"
@@ -112,7 +115,7 @@ injekt-core = { module = "uy.kohesive.injekt:injekt-core", version.ref = "injekt
 json = { module = "org.json:json", version.ref = "json" }
 jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup" }
 junit = { module = "junit:junit", version.ref = "junit" }
-kizzyrpc = { module = "com.github.dead8309:KizzyRPC", version.ref = "kizzyRpc" }
+jxl-coder = { module = "io.github.awxkee:jxl-coder", version.ref = "jxlCoder" }
 kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin" }
 kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
 kotlinx-coroutines-guava = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-guava", version.ref = "coroutines" }
@@ -130,8 +133,10 @@ okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp" }
 okhttp-dnsoverhttps = { module = "com.squareup.okhttp3:okhttp-dnsoverhttps", version.ref = "okhttp" }
 okhttp-tls = { module = "com.squareup.okhttp3:okhttp-tls", version.ref = "okhttp" }
 okio = { module = "com.squareup.okio:okio", version.ref = "okio" }
+onnxruntime-android = { module = "com.microsoft.onnxruntime:onnxruntime-android", version.ref = "onnxruntime" }
 rxandroid = { module = "io.reactivex.rxjava2:rxandroid", version.ref = "rxandroid" }
 rxjava = { module = "io.reactivex.rxjava2:rxjava", version.ref = "rxjava" }
+sentry-android = { module = "io.sentry:sentry-android-core", version.ref = "sentry" }
 ssiv = { module = "com.github.KotatsuApp:subsampling-scale-image-view", version.ref = "ssiv" }
 workinspector = { module = "com.github.Koitharu:WorkInspector", version.ref = "workinspector" }
 androidx-window = { module = "androidx.window:window", version.ref = "window" }
@@ -143,5 +148,6 @@ kotlin = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlinx-serizliation = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 room = { id = "androidx.room", version.ref = "room" }
+sentry = { id = "io.sentry.android.gradle", version.ref = "sentryPlugin" }
 decoroutinator = { id = "dev.reformator.stacktracedecoroutinator", version.ref = "decoroutinator" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

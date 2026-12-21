@@ -8,7 +8,7 @@
     <string name="grid">ਗਰਿੱਡ</string>
     <string name="list_mode">ਲਿਸਟ ਮੋਡ</string>
     <string name="settings">ਸੈਟਿੰਗ</string>
-    <string name="remote_sources">ਮਾਂਗਾ ਸਰੋਤ</string>
+    <string name="remote_sources">ਸਰੋਤ</string>
     <string name="loading_">ਲੋਡ…</string>
     <string name="computing_">ਹਿਸਾਬ ਲਾ ਰਿਹਾ</string>
     <string name="chapter_d_of_d">%2$d ਦਾ %1$d ਅਧਿਆਇ</string>
@@ -18,4 +18,237 @@
     <string name="network_error">ਨੈੱਟਵਰਕ ਖਰਾਬ</string>
     <string name="list">ਲਿਸਟ</string>
     <string name="detailed_list">ਵੇਰਵਾ ਲਿਸਟ</string>
+
+    <string name="manage_downloaded_content">ਡਾਊਨਲੋਡ ਕੀਤੀ ਸਮੱਗਰੀ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ</string>
+    <string name="manage_downloaded_content_summary">ਡਾਊਨਲੋਡ ਕੀਤੇ ਮਾਂਗਾ, ਕਿਤਾਬਾਂ ਅਤੇ ਨਾਵਲਾਂ ਨੂੰ ਦੇਖੋ, ਕ੍ਰਮਬੱਧ ਕਰੋ ਅਤੇ ਸਾਫ਼ ਕਰੋ</string>
+    <string name="manage_downloads_scanning">ਡਾਊਨਲੋਡ ਕੀਤੀ ਸਮੱਗਰੀ ਸਕੈਨ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ…</string>
+    <string name="manage_downloads_empty_title">ਕੋਈ ਡਾਊਨਲੋਡ ਕੀਤੀ ਸਮੱਗਰੀ ਨਹੀਂ</string>
+    <string name="manage_downloads_empty_summary">ਡਾਊਨਲੋਡ ਕੀਤੇ ਮਾਂਗਾ, ਕਿਤਾਬਾਂ ਅਤੇ ਨਾਵਲ ਇੱਥੇ ਦਿਖਾਈ ਦੇਣਗੇ, ਤਾਂ ਜੋ ਤੁਸੀਂ ਦੇਖ ਸਕੋ ਕਿ ਕੀ ਥਾਂ ਘੇਰ ਰਿਹਾ ਹੈ ਅਤੇ ਉਸ ਨੂੰ ਖਾਲੀ ਕਰ ਸਕੋ।</string>
+    <string name="manage_downloads_hero_label">ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਡਾਊਨਲੋਡ ਕੀਤਾ ਗਿਆ</string>
+    <string name="manage_downloads_type_manga">ਮਾਂਗਾ</string>
+    <string name="manage_downloads_type_books">ਕਿਤਾਬਾਂ ਅਤੇ ਨਾਵਲ</string>
+    <string name="manage_downloads_type_novel">ਨਾਵਲ</string>
+    <string name="manage_downloads_type_book">ਕਿਤਾਬ</string>
+    <string name="manage_downloads_type_book_format">%1$s ਕਿਤਾਬ</string>
+    <string name="manage_downloads_storage_split">ਮਾਂਗਾ ਅਤੇ ਕਿਤਾਬਾਂ ਤੇ ਨਾਵਲਾਂ ਵੱਲੋਂ ਵਰਤੀ ਗਈ ਸਟੋਰੇਜ</string>
+    <string name="manage_downloads_clean_read">ਪੜ੍ਹੇ ਹੋਏ ਅਧਿਆਇ ਸਾਫ਼ ਕਰੋ</string>
+    <string name="manage_downloads_clean_read_parts">ਪੜ੍ਹੇ ਹੋਏ ਅਧਿਆਇ ਅਤੇ ਭਾਗ ਸਾਫ਼ ਕਰੋ</string>
+    <string name="manage_downloads_delete_all">ਸਭ ਮਿਟਾਓ</string>
+    <string name="manage_downloads_search_hint">ਡਾਊਨਲੋਡ ਖੋਜੋ</string>
+    <string name="manage_downloads_filter_all">ਸਭ</string>
+    <string name="manage_downloads_sort_oldest">ਸਭ ਤੋਂ ਪੁਰਾਣੇ ਪਹਿਲਾਂ</string>
+    <string name="manage_downloads_sort_largest">ਸਭ ਤੋਂ ਵੱਡੇ</string>
+    <string name="manage_downloads_sort_title">A–Z</string>
+    <string name="manage_downloads_select">ਚੁਣੋ</string>
+    <string name="manage_downloads_select_all">ਸਭ ਚੁਣੋ</string>
+    <string name="manage_downloads_deselect_all">ਸਭ ਦੀ ਚੋਣ ਹਟਾਓ</string>
+    <string name="manage_downloads_select_item">%1$s ਚੁਣੋ</string>
+    <string name="manage_downloads_delete_item">%1$s ਮਿਟਾਓ</string>
+    <string name="manage_downloads_no_match_title">ਕੋਈ ਮਿਲਦਾ-ਜੁਲਦਾ ਡਾਊਨਲੋਡ ਨਹੀਂ</string>
+    <string name="manage_downloads_no_match_summary">ਕੋਈ ਹੋਰ ਖੋਜ ਜਾਂ ਕਿਸਮ ਅਜ਼ਮਾਓ।</string>
+    <string name="manage_downloads_show_everything">ਸਾਰੇ ਡਾਊਨਲੋਡ ਦਿਖਾਓ</string>
+    <string name="manage_downloads_full_book_file">ਪੂਰੀ ਕਿਤਾਬ ਦੀ ਫ਼ਾਈਲ</string>
+    <string name="manage_downloads_read_suffix">%1$s · %2$d ਪੜ੍ਹੇ</string>
+    <string name="manage_downloads_manage_chapters">ਅਧਿਆਇ ਪ੍ਰਬੰਧਿਤ ਕਰੋ</string>
+    <string name="manage_downloads_manage_parts">ਭਾਗ ਪ੍ਰਬੰਧਿਤ ਕਰੋ</string>
+    <string name="manage_downloads_show_book_file">ਕਿਤਾਬ ਦੀ ਫ਼ਾਈਲ ਦਿਖਾਓ</string>
+    <string name="manage_downloads_to_free">%1$s ਖਾਲੀ ਹੋਵੇਗੀ</string>
+    <string name="manage_downloads_clear_selection">ਚੋਣ ਸਾਫ਼ ਕਰੋ</string>
+    <string name="manage_downloads_delete_manga_title">ਮਾਂਗਾ ਮਿਟਾਈਏ?</string>
+    <string name="manage_downloads_delete_novel_title">ਨਾਵਲ ਮਿਟਾਈਏ?</string>
+    <string name="manage_downloads_delete_book_title">ਕਿਤਾਬ ਮਿਟਾਈਏ?</string>
+    <string name="manage_downloads_delete_item_message">“%1$s” ਨੂੰ ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਹਟਾ ਦਿੱਤਾ ਜਾਵੇਗਾ, ਜਿਸ ਨਾਲ %2$s ਥਾਂ ਖਾਲੀ ਹੋਵੇਗੀ। ਇਹ ਵਾਪਸ ਨਹੀਂ ਹੋ ਸਕਦਾ।</string>
+    <string name="manage_downloads_delete_all_title">ਸਾਰੇ ਡਾਊਨਲੋਡ ਮਿਟਾਈਏ?</string>
+    <string name="manage_downloads_delete_all_manga_title">ਸਾਰੇ ਡਾਊਨਲੋਡ ਕੀਤੇ ਮਾਂਗਾ ਮਿਟਾਈਏ?</string>
+    <string name="manage_downloads_delete_all_books_title">ਸਾਰੀਆਂ ਡਾਊਨਲੋਡ ਕੀਤੀਆਂ ਕਿਤਾਬਾਂ ਅਤੇ ਨਾਵਲ ਮਿਟਾਈਏ?</string>
+    <string name="manage_downloads_select_read">ਪੜ੍ਹੇ ਹੋਏ ਚੁਣੋ</string>
+    <string name="manage_downloads_oldest_half">ਸਭ ਤੋਂ ਪੁਰਾਣਾ ਅੱਧ</string>
+    <string name="manage_downloads_selected_of">%2$d ਵਿੱਚੋਂ %1$d ਚੁਣੇ ਗਏ</string>
+    <string name="manage_downloads_no_chapters">ਇਸ ਡਾਊਨਲੋਡ ਵਿੱਚ ਕੋਈ ਵੱਖਰੇ ਅਧਿਆਇ ਨਹੀਂ ਮਿਲੇ।</string>
+    <string name="manage_downloads_no_parts">ਇਸ ਡਾਊਨਲੋਡ ਵਿੱਚ ਕੋਈ ਵੱਖਰੇ ਭਾਗ ਨਹੀਂ ਮਿਲੇ।</string>
+    <string name="manage_downloads_single_file_summary">ਇਹ ਕਿਤਾਬ ਇੱਕੋ ਫ਼ਾਈਲ ਵਜੋਂ ਸਟੋਰ ਕੀਤੀ ਗਈ ਹੈ, ਇਸ ਲਈ ਇਸਨੂੰ ਸਿਰਫ਼ ਪੂਰੀ ਤਰ੍ਹਾਂ ਹੀ ਮਿਟਾਇਆ ਜਾ ਸਕਦਾ ਹੈ।</string>
+    <string name="manage_downloads_delete_entire_manga">ਪੂਰਾ ਮਾਂਗਾ ਮਿਟਾਓ</string>
+    <string name="manage_downloads_delete_entire_novel">ਪੂਰਾ ਨਾਵਲ ਮਿਟਾਓ</string>
+    <string name="manage_downloads_pick_chapters">ਮਿਟਾਉਣ ਲਈ ਅਧਿਆਇ ਚੁਣੋ</string>
+    <string name="manage_downloads_pick_parts">ਮਿਟਾਉਣ ਲਈ ਭਾਗ ਚੁਣੋ</string>
+    <string name="manage_downloads_deleting">ਮਿਟਾਇਆ ਜਾ ਰਿਹਾ ਹੈ…</string>
+    <string name="manage_downloads_delete_failed">ਚੁਣੇ ਗਏ ਡਾਊਨਲੋਡ ਮਿਟਾਏ ਨਹੀਂ ਜਾ ਸਕੇ</string>
+    <string name="manage_downloads_deleted_item">“%1$s” ਮਿਟਾਇਆ ਗਿਆ · %2$s ਖਾਲੀ ਹੋਈ</string>
+    <string name="manage_downloads_delete_item_failed">“%1$s” ਮਿਟਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ</string>
+    <string name="manage_downloads_nothing_to_clean">ਸਾਫ਼ ਕਰਨ ਲਈ ਕੋਈ ਪੜ੍ਹੀ ਹੋਈ ਸਮੱਗਰੀ ਨਹੀਂ</string>
+    <string name="manage_downloads_clean_failed">ਪੜ੍ਹੇ ਹੋਏ ਅਧਿਆਇ ਸਾਫ਼ ਨਹੀਂ ਕੀਤੇ ਜਾ ਸਕੇ</string>
+    <string name="manage_downloads_delete_chapters_failed">ਚੁਣੇ ਗਏ ਅਧਿਆਇ ਮਿਟਾਏ ਨਹੀਂ ਜਾ ਸਕੇ</string>
+    <string name="manage_downloads_delete_parts_failed">ਚੁਣੇ ਗਏ ਭਾਗ ਮਿਟਾਏ ਨਹੀਂ ਜਾ ਸਕੇ</string>
+    <string name="book_parts">ਭਾਗ</string>
+    <string name="book_format">ਕਿਤਾਬ</string>
+    <string name="single_book_file">ਪੂਰੀ ਕਿਤਾਬ</string>
+    <string name="part_d_of_d">%2$d ਵਿੱਚੋਂ ਭਾਗ %1$d</string>
+    <string name="no_book_parts">ਕੋਈ ਭਾਗ ਨਹੀਂ</string>
+    <string name="book_parts_all">ਸਾਰੇ ਭਾਗ</string>
+    <string name="delete_book">ਕਿਤਾਬ ਮਿਟਾਓ</string>
+    <string name="save_book">ਕਿਤਾਬ / ਨਾਵਲ ਸੰਭਾਲੋ</string>
+    <string name="saved_book">ਸੰਭਾਲੀ ਗਈ ਕਿਤਾਬ</string>
+    <string name="this_book">ਇਹ ਕਿਤਾਬ</string>
+    <string name="download_option_whole_book">ਪੂਰੀ ਕਿਤਾਬ / ਨਾਵਲ</string>
+    <string name="download_option_all_parts">ਸਾਰੇ ਭਾਗ (%s)</string>
+    <string name="book_parts_selection_hint">ਡਾਊਨਲੋਡ ਕਰਨ ਲਈ ਖਾਸ ਭਾਗ ਚੁਣਨ ਵਾਸਤੇ ਸੂਚੀ ਵਿੱਚ ਕਿਸੇ ਭਾਗ ਨੂੰ ਦਬਾ ਕੇ ਰੱਖੋ</string>
+    <string name="delete_read_parts">ਪੜ੍ਹੇ ਹੋਏ ਭਾਗ ਮਿਟਾਓ</string>
+    <string name="no_parts_deleted">ਕੋਈ ਭਾਗ ਨਹੀਂ ਮਿਟਾਇਆ ਗਿਆ</string>
+    <string name="parts_will_removed_background">ਚੁਣੇ ਗਏ ਭਾਗ ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਹਟਾ ਦਿੱਤੇ ਜਾਣਗੇ</string>
+    <plurals name="manage_downloads_item_count">
+        <item quantity="one">%1$d ਡਾਊਨਲੋਡ</item>
+        <item quantity="other">%1$d ਡਾਊਨਲੋਡ</item>
+    </plurals>
+    <plurals name="manage_downloads_selected_count">
+        <item quantity="one">%1$d ਚੁਣਿਆ ਗਿਆ</item>
+        <item quantity="other">%1$d ਚੁਣੇ ਗਏ</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_manga_count_title">
+        <item quantity="one">%1$d ਮਾਂਗਾ ਮਿਟਾਈਏ?</item>
+        <item quantity="other">%1$d ਮਾਂਗਾ ਮਿਟਾਈਏ?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_books_count_title">
+        <item quantity="one">%1$d ਕਿਤਾਬ ਜਾਂ ਨਾਵਲ ਮਿਟਾਈਏ?</item>
+        <item quantity="other">%1$d ਕਿਤਾਬਾਂ ਅਤੇ ਨਾਵਲ ਮਿਟਾਈਏ?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_mixed_count_title">
+        <item quantity="one">%1$d ਡਾਊਨਲੋਡ ਮਿਟਾਈਏ?</item>
+        <item quantity="other">%1$d ਡਾਊਨਲੋਡ ਮਿਟਾਈਏ?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_message">
+        <item quantity="one">%1$d ਡਾਊਨਲੋਡ ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਹਟਾ ਦਿੱਤਾ ਜਾਵੇਗਾ, ਜਿਸ ਨਾਲ %2$s ਥਾਂ ਖਾਲੀ ਹੋਵੇਗੀ। ਇਹ ਵਾਪਸ ਨਹੀਂ ਹੋ ਸਕਦਾ।</item>
+        <item quantity="other">%1$d ਡਾਊਨਲੋਡ ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਹਟਾ ਦਿੱਤੇ ਜਾਣਗੇ, ਜਿਸ ਨਾਲ %2$s ਥਾਂ ਖਾਲੀ ਹੋਵੇਗੀ। ਇਹ ਵਾਪਸ ਨਹੀਂ ਹੋ ਸਕਦਾ।</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_chapters">
+        <item quantity="one">%1$d ਅਧਿਆਇ ਮਿਟਾਓ</item>
+        <item quantity="other">%1$d ਅਧਿਆਇ ਮਿਟਾਓ</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_parts">
+        <item quantity="one">%1$d ਭਾਗ ਮਿਟਾਓ</item>
+        <item quantity="other">%1$d ਭਾਗ ਮਿਟਾਓ</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_manga">
+        <item quantity="one">%1$d ਮਾਂਗਾ ਮਿਟਾਇਆ ਗਿਆ · %2$s ਖਾਲੀ ਹੋਈ</item>
+        <item quantity="other">%1$d ਮਾਂਗਾ ਮਿਟਾਏ ਗਏ · %2$s ਖਾਲੀ ਹੋਈ</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_books">
+        <item quantity="one">%1$d ਕਿਤਾਬ ਜਾਂ ਨਾਵਲ ਮਿਟਾਇਆ ਗਿਆ · %2$s ਖਾਲੀ ਹੋਈ</item>
+        <item quantity="other">%1$d ਕਿਤਾਬਾਂ ਅਤੇ ਨਾਵਲ ਮਿਟਾਏ ਗਏ · %2$s ਖਾਲੀ ਹੋਈ</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_mixed">
+        <item quantity="one">%1$d ਡਾਊਨਲੋਡ ਮਿਟਾਇਆ ਗਿਆ · %2$s ਖਾਲੀ ਹੋਈ</item>
+        <item quantity="other">%1$d ਡਾਊਨਲੋਡ ਮਿਟਾਏ ਗਏ · %2$s ਖਾਲੀ ਹੋਈ</item>
+    </plurals>
+    <plurals name="manage_downloads_some_failed">
+        <item quantity="one">%1$d ਮਿਟਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ</item>
+        <item quantity="other">%1$d ਮਿਟਾਏ ਨਹੀਂ ਜਾ ਸਕੇ</item>
+    </plurals>
+    <plurals name="manage_downloads_cleaned_chapters">
+        <item quantity="one">%1$d ਪੜ੍ਹਿਆ ਹੋਇਆ ਅਧਿਆਇ ਸਾਫ਼ ਕੀਤਾ ਗਿਆ</item>
+        <item quantity="other">%1$d ਪੜ੍ਹੇ ਹੋਏ ਅਧਿਆਇ ਸਾਫ਼ ਕੀਤੇ ਗਏ</item>
+    </plurals>
+    <plurals name="manage_downloads_cleaned_chapters_parts">
+        <item quantity="one">%1$d ਪੜ੍ਹਿਆ ਹੋਇਆ ਅਧਿਆਇ ਜਾਂ ਭਾਗ ਸਾਫ਼ ਕੀਤਾ ਗਿਆ</item>
+        <item quantity="other">%1$d ਪੜ੍ਹੇ ਹੋਏ ਅਧਿਆਇ ਅਤੇ ਭਾਗ ਸਾਫ਼ ਕੀਤੇ ਗਏ</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_chapters">
+        <item quantity="one">%1$d ਅਧਿਆਇ ਮਿਟਾਇਆ ਗਿਆ · %2$s ਖਾਲੀ ਹੋਈ</item>
+        <item quantity="other">%1$d ਅਧਿਆਇ ਮਿਟਾਏ ਗਏ · %2$s ਖਾਲੀ ਹੋਈ</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_parts">
+        <item quantity="one">%1$d ਭਾਗ ਮਿਟਾਇਆ ਗਿਆ · %2$s ਖਾਲੀ ਹੋਈ</item>
+        <item quantity="other">%1$d ਭਾਗ ਮਿਟਾਏ ਗਏ · %2$s ਖਾਲੀ ਹੋਈ</item>
+    </plurals>
+    <plurals name="book_parts">
+        <item quantity="one">%1$d ਭਾਗ</item>
+        <item quantity="other">%1$d ਭਾਗ</item>
+    </plurals>
+
+    <string name="no_manga_sources">ਕੋਈ ਸਰੋਤ ਨਹੀਂ</string>
+    <string name="no_manga_sources_text">ਔਨਲਾਈਨ ਮਾਂਗਾ, ਨਾਵਲ ਅਤੇ ਕਿਤਾਬਾਂ ਪੜ੍ਹਨ ਲਈ ਸਰੋਤ ਸਮਰੱਥ ਕਰੋ</string>
+    <string name="search_hint">ਸਿਰਲੇਖ, ਸ਼ੈਲੀ, ਕਿਸਮ ਜਾਂ ਸਰੋਤ ਦਰਜ ਕਰੋ</string>
+    <string name="community_avatar">ਪ੍ਰੋਫਾਈਲ ਤਸਵੀਰ</string>
+    <string name="community_avatar_summary">ਟਿੱਪਣੀਆਂ \'ਤੇ ਆਪਣਾ ਅਵਤਾਰ ਕਸਟਮਾਈਜ਼ ਕਰੋ</string>
+    <string name="community_avatar_pending">ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਸੇਵ ਕੀਤਾ ਗਿਆ — ਸਰਵਰ ਤਿਆਰ ਹੋਣ \'ਤੇ ਆਪਣੇ-ਆਪ ਸਿੰਕ ਹੋ ਜਾਵੇਗਾ</string>
+    <string name="community_avatar_pending_summary">%1$s — ਸਿੰਕ ਹੋਣ ਦੀ ਉਡੀਕ ਵਿੱਚ</string>
+    <string name="community_avatar_title">ਪ੍ਰੋਫਾਈਲ ਤਸਵੀਰ</string>
+    <string name="community_avatar_onboarding_title">ਆਪਣੀ ਪ੍ਰੋਫਾਈਲ ਤਸਵੀਰ ਚੁਣੋ</string>
+    <string name="community_avatar_onboarding_body">ਆਪਣੀਆਂ ਟਿੱਪਣੀਆਂ ਦੇ ਨਾਲ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਅਵਤਾਰ ਕਸਟਮਾਈਜ਼ ਕਰੋ। ਤੁਸੀਂ ਇਸਨੂੰ ਕਮਿਊਨਿਟੀ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਕਿਸੇ ਵੀ ਸਮੇਂ ਬਦਲ ਸਕਦੇ ਹੋ।</string>
+    <string name="community_avatar_prompt_title">ਨਵਾਂ: ਕਸਟਮ ਪ੍ਰੋਫਾਈਲ ਤਸਵੀਰਾਂ</string>
+    <string name="community_avatar_prompt_body">Kototoro, ਬਿੱਲੀਆਂ, ਫੈਂਟਸੀ ਕਿਰਦਾਰਾਂ ਅਤੇ ਫੈਮੀਲੀਅਰਜ਼ ਨਾਲ ਕਮਿਊਨਿਟੀ ਟਿੱਪਣੀਆਂ ਵਿੱਚ ਆਪਣੀ ਦਿੱਖ ਨੂੰ ਵਿਅਕਤੀਗਤ ਬਣਾਓ।</string>
+    <string name="community_avatar_shuffle">ਸ਼ਫਲ</string>
+    <string name="community_avatar_presets">ਪ੍ਰੀਸੈੱਟ</string>
+    <string name="community_avatar_preview_comment">ਬਸ ਹੁਣੇ ਇਹ ਅਧਿਆਇ ਪੂਰਾ ਕੀਤਾ!</string>
+    <string name="community_avatar_supporter_collection">ਸਮਰਥਕ ਸੰਗ੍ਰਹਿ</string>
+    <string name="community_avatar_supporter_colors">ਸਮਰਥਕ ਰੰਗ</string>
+    <string name="community_avatar_crown">ਤਾਜ</string>
+    <string name="community_avatar_crown_off">ਬੰਦ</string>
+    <string name="community_avatar_crown_on">ਸਿਰ ਦਾ ਤਾਜ</string>
+    <string name="community_avatar_frame">ਫਰੇਮ</string>
+    <string name="community_avatar_supporter_title">ਸਮਰਥਕਾਂ ਲਈ ਇੱਕ ਛੋਟਾ ਜਿਹਾ ਧੰਨਵਾਦ।</string>
+    <string name="community_avatar_supporter_body">ਮੁਫ਼ਤ ਵਿੱਚ ਪ੍ਰੀਵਿਊ ਦੇਖੋ, ਜਾਂ ਇਸ ਅਵਤਾਰ ਦੀ ਵਰਤੋਂ ਕਰਨ ਲਈ ਪ੍ਰੋਜੈਕਟ ਦਾ ਸਮਰਥਨ ਕਰੋ।</string>
+    <string name="community_avatar_use_free">ਮੁਫ਼ਤ ਸੰਸਕਰਣ ਵਰਤੋ</string>
+    <string name="community_avatar_support_action">ਪ੍ਰੋਜੈਕਟ ਦਾ ਸਮਰਥਨ ਕਰੋ</string>
+    <string name="community_avatar_supporter_removed">ਇਹ ਡਿਜ਼ਾਈਨ ਸਮਰਥਕਾਂ ਲਈ ਉਪਲਬਧ ਹੈ। ਤੁਹਾਡਾ ਮੁਫ਼ਤ ਅਵਤਾਰ ਅਜੇ ਵੀ ਵਰਤਣ ਲਈ ਤਿਆਰ ਹੈ।</string>
+    <string name="community_sponsor_perk">ਇੱਕ ਛੋਟੇ ਜਿਹੇ ਧੰਨਵਾਦ ਵਜੋਂ, ਸਮਰਥਕਾਂ ਨੂੰ ਵਿਸ਼ੇਸ਼ ਅਵਤਾਰ ਫਰੇਮ, ਸਿਰ ਦੇ ਤਾਜ, ਰੰਗ ਅਤੇ ਸਹਾਇਕ ਉਪਕਰਣ ਮਿਲਦੇ ਹਨ।</string>
+    <string name="community_donation_reminder">Kotatsu-Redo ਮੁਫ਼ਤ ਹੈ ਅਤੇ ਇਸ ਵਿੱਚ ਕੋਈ ਵਿਗਿਆਪਨ ਨਹੀਂ ਹਨ। ਸਾਰੇ ਦਾਨ ਪ੍ਰੋਜੈਕਟ ਨੂੰ ਜਾਂਦੇ ਹਨ। ਇੱਕ ਛੋਟੇ ਜਿਹੇ ਧੰਨਵਾਦ ਵਜੋਂ, ਸਮਰਥਕ ਵਿਸ਼ੇਸ਼ ਡਿਜ਼ਾਈਨਾਂ ਨਾਲ ਆਪਣੇ ਅਵਤਾਰ ਨੂੰ ਵਿਅਕਤੀਗਤ ਬਣਾ ਸਕਦੇ ਹਨ।</string>
+    <string name="no_manga_sources_found">ਤੁਹਾਡੀ ਖੋਜ ਮੁਤਾਬਕ ਕੋਈ ਉਪਲਬਧ ਸਰੋਤ ਨਹੀਂ ਮਿਲਿਆ</string>
+    <string name="opds_catalogues_short">OPDS</string>
+    <string name="tracked_series">ਸਾਰੀਆਂ ਟ੍ਰੈਕ ਕੀਤੀਆਂ ਸੀਰੀਜ਼</string>
+    <string name="tracked_series_summary">ਆਪਣੇ ਸਾਰੇ ਟ੍ਰੈਕਰਾਂ ਵਿੱਚ ਸਿੰਕ ਕੀਤੀਆਂ ਐਂਟਰੀਆਂ ਦੇਖੋ</string>
+    <string name="all">ਸਭ</string>
+    <string name="books_and_novels">ਕਿਤਾਬਾਂ ਅਤੇ ਨਾਵਲ</string>
+    <string name="comics_and_manga">ਮਾਂਗਾ ਅਤੇ ਕਾਮਿਕਸ</string>
+    <string name="content_type_novels_plural">ਨਾਵਲ</string>
+    <string name="content_type_books_plural">ਕਿਤਾਬਾਂ</string>
+    <string name="sources_catalog_show_all_languages">ਸਾਰੀਆਂ ਭਾਸ਼ਾਵਾਂ ਦਿਖਾਓ</string>
+    <string name="opds_browse_online_sources">ਔਨਲਾਈਨ ਕਿਤਾਬਾਂ ਅਤੇ ਨਾਵਲਾਂ ਦੇ ਸਰੋਤ ਬ੍ਰਾਊਜ਼ ਕਰੋ</string>
+    <string name="cover_background_style">ਕਵਰ ਬੈਕਗ੍ਰਾਊਂਡ ਸ਼ੈਲੀ</string>
+    <string name="cover_bg_style_balanced_bleed">ਸੰਤੁਲਿਤ ਬਲੀਡ</string>
+    <string name="cover_bg_style_framed_glow">ਫਰੇਮਡ ਗਲੋ</string>
+    <string name="cover_bg_style_classic_header">ਕਲਾਸਿਕ ਹੈਡਰ</string>
+    <string name="cover_background_blur">ਕਵਰ ਬੈਕਗ੍ਰਾਊਂਡ ਬਲਰ</string>
+    <string name="cover_background_brightness">ਕਵਰ ਬੈਕਗ੍ਰਾਊਂਡ ਚਮਕ</string>
+    <string name="cover_background_bottom_bleed">ਹੇਠਲੇ ਹਿੱਸੇ ਦਾ ਬਲੀਡ</string>
+    <string name="cover_background_bottom_bleed_summary">ਹੇਠਲੀ ਸ਼ੀਟ ਦੇ ਪਿੱਛੇ ਕਵਰ ਦੀ ਹਲਕੀ ਜਿਹੀ ਰੰਗਤ ਉੱਭਰਨ ਦਿਓ</string>
+    <string name="community_my_comments">ਮੇਰੀਆਂ ਟਿੱਪਣੀਆਂ</string>
+    <string name="community_my_comments_overflow_unread">ਮੇਰੀਆਂ ਟਿੱਪਣੀਆਂ · %1$d ਨਵੀਆਂ</string>
+    <string name="community_segment_posted">ਪੋਸਟ ਕੀਤੀਆਂ</string>
+    <string name="community_mark_all_replies_read">ਸਾਰੇ ਜਵਾਬ ਪੜ੍ਹੇ ਵਜੋਂ ਚਿੰਨ੍ਹਿਤ ਕਰੋ</string>
+    <string name="community_mark_as_read">ਪੜ੍ਹੇ ਵਜੋਂ ਚਿੰਨ੍ਹਿਤ ਕਰੋ</string>
+    <string name="community_all_caught_up">ਸਭ ਪੜ੍ਹ ਲਿਆ</string>
+    <string name="community_author_you">ਤੁਸੀਂ</string>
+    <string name="community_your_reply">ਤੁਹਾਡਾ ਜਵਾਬ</string>
+    <string name="community_replied_to_you">ਤੁਹਾਨੂੰ ਜਵਾਬ ਦਿੱਤਾ</string>
+    <string name="community_new_badge">ਨਵਾਂ</string>
+    <string name="community_unread_reply_state">ਅਣਪੜ੍ਹਿਆ ਜਵਾਬ</string>
+    <string name="community_open_thread">ਥ੍ਰੈੱਡ ਖੋਲ੍ਹੋ</string>
+    <string name="community_unknown_series">ਅਣਜਾਣ ਸੀਰੀਜ਼</string>
+    <string name="community_chapter_short">ਅਧਿ. %1$s</string>
+    <string name="community_chapter_generic">ਅਧਿਆਇ</string>
+    <string name="community_show_more">ਹੋਰ ਦਿਖਾਓ</string>
+    <string name="community_show_less">ਘੱਟ ਦਿਖਾਓ</string>
+    <string name="community_spoiler_hide">ਲੁਕਾਓ</string>
+    <string name="community_show_reply_preview">ਜਵਾਬ ਪ੍ਰੀਵਿਊ ਦਿਖਾਓ</string>
+    <string name="community_open_thread_to_read">ਪੜ੍ਹਨ ਲਈ ਥ੍ਰੈੱਡ ਖੋਲ੍ਹੋ</string>
+    <string name="community_comment_deleted_snackbar">ਟਿੱਪਣੀ ਮਿਟਾ ਦਿੱਤੀ ਗਈ</string>
+    <string name="community_comment_delete_failed">ਟਿੱਪਣੀ ਮਿਟਾਈ ਨਹੀਂ ਜਾ ਸਕੀ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="community_comment_not_found">ਇਹ ਟਿੱਪਣੀ ਥ੍ਰੈੱਡ ਵਿੱਚ ਨਹੀਂ ਮਿਲੀ।</string>
+    <string name="community_offline_banner">ਤੁਸੀਂ ਔਫਲਾਈਨ ਹੋ। ਸੇਵ ਕੀਤੀਆਂ ਟਿੱਪਣੀਆਂ ਦਿਖਾਈਆਂ ਜਾ ਰਹੀਆਂ ਹਨ।</string>
+    <string name="community_offline_thread_unavailable">ਤੁਸੀਂ ਔਫਲਾਈਨ ਹੋ। ਇਸ ਥ੍ਰੈੱਡ ਨੂੰ ਖੋਲ੍ਹਣ ਲਈ ਮੁੜ ਕਨੈਕਟ ਕਰੋ।</string>
+    <string name="community_empty_all_title">ਤੁਹਾਡੀਆਂ ਗੱਲਾਂਬਾਤਾਂ ਇੱਥੇ ਦਿਖਾਈ ਦੇਣਗੀਆਂ</string>
+    <string name="community_empty_all_body">ਇਹ ਡਿਵਾਈਸ ਹੁਣ ਤੁਹਾਡੀਆਂ ਟਿੱਪਣੀਆਂ ਅਤੇ ਜਵਾਬਾਂ ਨੂੰ ਸੇਵ ਕਰਦਾ ਹੈ। ਪੁਰਾਣੀਆਂ ਟਿੱਪਣੀਆਂ ਉਹਨਾਂ ਦੇ ਥ੍ਰੈੱਡ ਦੁਬਾਰਾ ਦੇਖਣ \'ਤੇ ਦਿਖਾਈ ਦੇ ਸਕਦੀਆਂ ਹਨ।</string>
+    <string name="community_empty_posted_title">ਅਜੇ ਕੋਈ ਟਿੱਪਣੀ ਸੇਵ ਨਹੀਂ ਹੋਈ</string>
+    <string name="community_empty_posted_body">ਤੁਹਾਡੇ ਵੱਲੋਂ ਪੋਸਟ ਕੀਤੀਆਂ ਟਿੱਪਣੀਆਂ ਅਤੇ ਜਵਾਬ ਇੱਥੇ ਦਿਖਾਈ ਦੇਣਗੇ।</string>
+    <string name="community_empty_replies_title">ਅਜੇ ਕੋਈ ਜਵਾਬ ਨਹੀਂ</string>
+    <string name="community_empty_replies_body">ਜਦੋਂ ਕੋਈ ਤੁਹਾਨੂੰ ਜਵਾਬ ਦੇਵੇਗਾ, ਤਾਂ ਤੁਹਾਨੂੰ ਉਹਨਾਂ ਦਾ ਸੁਨੇਹਾ ਇੱਥੇ ਮਿਲੇਗਾ।</string>
+    <string name="community_back_to_library">ਲਾਇਬ੍ਰੇਰੀ \'ਤੇ ਵਾਪਸ ਜਾਓ</string>
+    <plurals name="community_my_comments_unread_desc">
+        <item quantity="one">ਮੇਰੀਆਂ ਟਿੱਪਣੀਆਂ, %1$d ਅਣਪੜ੍ਹਿਆ ਜਵਾਬ</item>
+        <item quantity="other">ਮੇਰੀਆਂ ਟਿੱਪਣੀਆਂ, %1$d ਅਣਪੜ੍ਹੇ ਜਵਾਬ</item>
+    </plurals>
+    <plurals name="community_replies_segment_unread_desc">
+        <item quantity="one">ਜਵਾਬ, %1$d ਅਣਪੜ੍ਹਿਆ</item>
+        <item quantity="other">ਜਵਾਬ, %1$d ਅਣਪੜ੍ਹੇ</item>
+    </plurals>
 </resources>

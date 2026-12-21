@@ -6,8 +6,31 @@ plugins {
     id 'dagger.hilt.android.plugin'
     id 'androidx.room'
     id 'org.jetbrains.kotlin.plugin.serialization'
-    id 'org.jetbrains.kotlin.plugin.compose'
+    id 'org.jetbrains.kotlin.plugin.compose'}
+
+// Reads a credential from local.properties, falling back to an environment variable for CI.
+//
+// Properties.load only splits on the first '=', so a base64 token's '=' padding survives untouched
+// and needs no quoting. Quotes would in fact become part of the value, so they are stripped here -
+// along with stray whitespace - to make that paste mistake harmless instead of silently wrong.
+// The key parsers downloaded by the official builds have to be signed with. Its other half is a secret of the
+// parsers repository, PARSERS_SIGNING_KEY.
+def parsersBundlePublicKey = 'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEA4WroqfxGfT+ObvS1ZrFVeTv3fV5kpS6j2CofE+USn0HsGaHAe0t70RdjBlNhOEDCyF8c/49w4S2IXQYpU5paA=='
+
+def readSecret = { String fileKey, String envKey ->
+	def props = new Properties()
+	def file = rootProject.file('local.properties')
+	if (file.exists()) {
+		file.withInputStream { props.load(it) }
+	}
+	def value = (props.getProperty(fileKey) ?: System.getenv(envKey) ?: '').trim()
+	while (value.length() > 1 && (value.startsWith("'") || value.startsWith('"'))
+		&& value.charAt(0) == value.charAt(value.length() - 1)) {
+		value = value.substring(1, value.length() - 1).trim()
+	}
+	return value
 }
+
 
 android {
     compileSdk 36
@@ -143,8 +166,7 @@ android {
         ]
     }
 
-    room {
-        schemaDirectory "$projectDir/schemas"
+    room {        schemaDirectory "$projectDir/schemas"
     }
 
     lint {
@@ -170,7 +192,6 @@ dependencies {
     implementation("com.github.clquwu:kotatsu-parsers-redo:$parsersVersion") {
         exclude group: 'org.json', module: 'json'
     }
-
     coreLibraryDesugaring libs.desugar.jdk.libs
     implementation libs.kotlin.stdlib
     implementation libs.kotlinx.coroutines.android
@@ -247,6 +268,8 @@ dependencies {
     implementation libs.acra.dialog
 
     implementation libs.conscrypt.android
+    implementation libs.sentry.android
+    implementation libs.onnxruntime.android
 
     // AI Features
     implementation 'com.google.mlkit:text-recognition-japanese:16.0.0'

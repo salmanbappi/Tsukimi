@@ -1,3 +1,237 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <string name="manage_downloaded_content">إدارة المحتوى المتنزّل</string>
+    <string name="manage_downloaded_content_summary">استعرض ورتّب ونضّف المانجا والكتب والروايات المتنزّلة</string>
+    <string name="manage_downloads_scanning">بيتم فحص المحتوى المتنزّل…</string>
+    <string name="manage_downloads_empty_title">مافيش محتوى متنزّل</string>
+    <string name="manage_downloads_empty_summary">المانجا والكتب والروايات المتنزّلة بتظهر هنا، عشان تشوف إيه اللي واخد مساحة وتفضّيها.</string>
+    <string name="manage_downloads_hero_label">متنزّل على الجهاز ده</string>
+    <string name="manage_downloads_type_manga">مانجا</string>
+    <string name="manage_downloads_type_books">كتب وروايات</string>
+    <string name="manage_downloads_type_novel">رواية</string>
+    <string name="manage_downloads_type_book">كتاب</string>
+    <string name="manage_downloads_type_book_format">كتاب %1$s</string>
+    <string name="manage_downloads_storage_split">المساحة المستهلكة للمانجا وللكتب والروايات</string>
+    <string name="manage_downloads_clean_read">تنضيف الفصول المقروءة</string>
+    <string name="manage_downloads_clean_read_parts">تنضيف الفصول والأجزاء المقروءة</string>
+    <string name="manage_downloads_delete_all">مسح الكل</string>
+    <string name="manage_downloads_search_hint">دوّر في التنزيلات</string>
+    <string name="manage_downloads_filter_all">الكل</string>
+    <string name="manage_downloads_sort_oldest">الأقدم الأول</string>
+    <string name="manage_downloads_sort_largest">الأكبر</string>
+    <string name="manage_downloads_sort_title">أ–ي</string>
+    <string name="manage_downloads_select">تحديد</string>
+    <string name="manage_downloads_select_all">تحديد الكل</string>
+    <string name="manage_downloads_deselect_all">إلغاء تحديد الكل</string>
+    <string name="manage_downloads_select_item">تحديد %1$s</string>
+    <string name="manage_downloads_delete_item">مسح %1$s</string>
+    <string name="manage_downloads_no_match_title">مافيش تنزيلات مطابقة</string>
+    <string name="manage_downloads_no_match_summary">جرّب بحث تاني أو نوع تاني.</string>
+    <string name="manage_downloads_show_everything">عرض كل التنزيلات</string>
+    <string name="manage_downloads_full_book_file">ملف كتاب كامل</string>
+    <string name="manage_downloads_read_suffix">%1$s · %2$d مقروء</string>
+    <string name="manage_downloads_manage_chapters">إدارة الفصول</string>
+    <string name="manage_downloads_manage_parts">إدارة الأجزاء</string>
+    <string name="manage_downloads_show_book_file">عرض ملف الكتاب</string>
+    <string name="manage_downloads_to_free">%1$s هتتفضى</string>
+    <string name="manage_downloads_clear_selection">مسح التحديد</string>
+    <string name="manage_downloads_delete_manga_title">تمسح المانجا؟</string>
+    <string name="manage_downloads_delete_novel_title">تمسح الرواية؟</string>
+    <string name="manage_downloads_delete_book_title">تمسح الكتاب؟</string>
+    <string name="manage_downloads_delete_item_message">«%1$s» هتتمسح من الجهاز ده، وهتفضّي %2$s. ده ما ينفعش يرجع.</string>
+    <string name="manage_downloads_delete_all_title">تمسح كل التنزيلات؟</string>
+    <string name="manage_downloads_delete_all_manga_title">تمسح كل المانجا المتنزّلة؟</string>
+    <string name="manage_downloads_delete_all_books_title">تمسح كل الكتب والروايات المتنزّلة؟</string>
+    <string name="manage_downloads_select_read">تحديد المقروء</string>
+    <string name="manage_downloads_oldest_half">النص الأقدم</string>
+    <string name="manage_downloads_selected_of">متحدد %1$d من %2$d</string>
+    <string name="manage_downloads_no_chapters">ما لقيناش فصول منفصلة في التنزيل ده.</string>
+    <string name="manage_downloads_no_parts">ما لقيناش أجزاء منفصلة في التنزيل ده.</string>
+    <string name="manage_downloads_single_file_summary">الكتاب ده محفوظ في ملف واحد، عشان كده ما ينفعش يتمسح غير كله على بعضه.</string>
+    <string name="manage_downloads_delete_entire_manga">مسح المانجا كلها</string>
+    <string name="manage_downloads_delete_entire_novel">مسح الرواية كلها</string>
+    <string name="manage_downloads_pick_chapters">اختار الفصول للمسح</string>
+    <string name="manage_downloads_pick_parts">اختار الأجزاء للمسح</string>
+    <string name="manage_downloads_deleting">بيتمسح…</string>
+    <string name="manage_downloads_delete_failed">ما قدرناش نمسح التنزيلات المحددة</string>
+    <string name="manage_downloads_deleted_item">اتمسح «%1$s» · اتفضّت %2$s</string>
+    <string name="manage_downloads_delete_item_failed">ما قدرناش نمسح «%1$s»</string>
+    <string name="manage_downloads_nothing_to_clean">مافيش حاجة مقروءة تتنضّف</string>
+    <string name="manage_downloads_clean_failed">ما قدرناش ننضّف الفصول المقروءة</string>
+    <string name="manage_downloads_delete_chapters_failed">ما قدرناش نمسح الفصول المحددة</string>
+    <string name="manage_downloads_delete_parts_failed">ما قدرناش نمسح الأجزاء المحددة</string>
+    <string name="book_parts">الأجزاء</string>
+    <string name="book_format">كتاب</string>
+    <string name="single_book_file">كتاب كامل</string>
+    <string name="part_d_of_d">الجزء %1$d من %2$d</string>
+    <string name="no_book_parts">مافيش أجزاء</string>
+    <string name="book_parts_all">كل الأجزاء</string>
+    <string name="delete_book">مسح الكتاب</string>
+    <string name="save_book">حفظ الكتاب / الرواية</string>
+    <string name="saved_book">كتاب محفوظ</string>
+    <string name="this_book">الكتاب ده</string>
+    <string name="download_option_whole_book">الكتاب / الرواية كلها</string>
+    <string name="download_option_all_parts">كل الأجزاء (%s)</string>
+    <string name="book_parts_selection_hint">دوس مطوّل على جزء في القايمة عشان تحدد أجزاء معينة للتنزيل</string>
+    <string name="delete_read_parts">مسح الأجزاء المقروءة</string>
+    <string name="no_parts_deleted">مافيش أجزاء اتمسحت</string>
+    <string name="parts_will_removed_background">الأجزاء المحددة هتتمسح في الخلفية</string>
+    <plurals name="manage_downloads_item_count">
+        <item quantity="one">تنزيل واحد (%1$d)</item>
+        <item quantity="other">%1$d تنزيل</item>
+    </plurals>
+    <plurals name="manage_downloads_selected_count">
+        <item quantity="one">متحدد %1$d</item>
+        <item quantity="other">متحدد %1$d</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_manga_count_title">
+        <item quantity="one">تمسح %1$d مانجا؟</item>
+        <item quantity="other">تمسح %1$d مانجا؟</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_books_count_title">
+        <item quantity="one">تمسح %1$d كتاب أو رواية؟</item>
+        <item quantity="other">تمسح %1$d كتاب ورواية؟</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_mixed_count_title">
+        <item quantity="one">تمسح %1$d تنزيل؟</item>
+        <item quantity="other">تمسح %1$d تنزيل؟</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_message">
+        <item quantity="one">%1$d تنزيل هيتمسح من الجهاز ده، وهيفضّي %2$s. ده ما ينفعش يرجع.</item>
+        <item quantity="other">%1$d تنزيلات هتتمسح من الجهاز ده، وهتفضّي %2$s. ده ما ينفعش يرجع.</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_chapters">
+        <item quantity="one">مسح فصل واحد (%1$d)</item>
+        <item quantity="other">مسح %1$d فصول</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_parts">
+        <item quantity="one">مسح جزء واحد (%1$d)</item>
+        <item quantity="other">مسح %1$d أجزاء</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_manga">
+        <item quantity="one">اتمسح %1$d مانجا · اتفضّت %2$s</item>
+        <item quantity="other">اتمسح %1$d مانجا · اتفضّت %2$s</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_books">
+        <item quantity="one">اتمسح %1$d كتاب أو رواية · اتفضّت %2$s</item>
+        <item quantity="other">اتمسح %1$d كتاب ورواية · اتفضّت %2$s</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_mixed">
+        <item quantity="one">اتمسح %1$d تنزيل · اتفضّت %2$s</item>
+        <item quantity="other">اتمسح %1$d تنزيل · اتفضّت %2$s</item>
+    </plurals>
+    <plurals name="manage_downloads_some_failed">
+        <item quantity="one">ما قدرناش نمسح %1$d</item>
+        <item quantity="other">ما قدرناش نمسح %1$d</item>
+    </plurals>
+    <plurals name="manage_downloads_cleaned_chapters">
+        <item quantity="one">اتنضّف فصل مقروء واحد (%1$d)</item>
+        <item quantity="other">اتنضّف %1$d فصول مقروءة</item>
+    </plurals>
+    <plurals name="manage_downloads_cleaned_chapters_parts">
+        <item quantity="one">اتنضّف %1$d فصل أو جزء مقروء</item>
+        <item quantity="other">اتنضّف %1$d فصول وأجزاء مقروءة</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_chapters">
+        <item quantity="one">اتمسح فصل واحد (%1$d) · اتفضّت %2$s</item>
+        <item quantity="other">اتمسح %1$d فصول · اتفضّت %2$s</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_parts">
+        <item quantity="one">اتمسح جزء واحد (%1$d) · اتفضّت %2$s</item>
+        <item quantity="other">اتمسح %1$d أجزاء · اتفضّت %2$s</item>
+    </plurals>
+    <plurals name="book_parts">
+        <item quantity="one">جزء واحد (%1$d)</item>
+        <item quantity="other">%1$d أجزاء</item>
+    </plurals>
+
+    <string name="remote_sources">المصادر</string>
+    <string name="no_manga_sources">مفيش مصادر</string>
+    <string name="no_manga_sources_text">شغّل المصادر عشان تقرأ مانجا وروايات وكتب أونلاين</string>
+    <string name="search_hint">اكتب الاسم أو التصنيف أو النوع أو المصدر</string>
+    <string name="community_avatar">صورة البروفايل</string>
+    <string name="community_avatar_summary">خصّص صورتك الرمزية في التعليقات</string>
+    <string name="community_avatar_pending">اتحفظت على الجهاز ده — هتتزامن لوحدها لما السيرفر يبقى جاهز</string>
+    <string name="community_avatar_pending_summary">%1$s — مستنية المزامنة</string>
+    <string name="community_avatar_title">صورة البروفايل</string>
+    <string name="community_avatar_onboarding_title">اختار صورة البروفايل بتاعتك</string>
+    <string name="community_avatar_onboarding_body">خصّص صورة رمزية تظهر جنب تعليقاتك. تقدر تغيرها في أي وقت من إعدادات المجتمع.</string>
+    <string name="community_avatar_prompt_title">جديد: صور بروفايل مخصصة</string>
+    <string name="community_avatar_prompt_body">غيّر شكلك في تعليقات المجتمع مع Kototoro وقطط وشخصيات فانتازيا ومرافقين.</string>
+    <string name="community_avatar_shuffle">عشوائي</string>
+    <string name="community_avatar_presets">جاهزة</string>
+    <string name="community_avatar_preview_comment">لسه مخلص الفصل ده!</string>
+    <string name="community_avatar_supporter_collection">مجموعة الداعمين</string>
+    <string name="community_avatar_supporter_colors">ألوان الداعمين</string>
+    <string name="community_avatar_crown">التاج</string>
+    <string name="community_avatar_crown_off">مقفول</string>
+    <string name="community_avatar_crown_on">تاج على الراس</string>
+    <string name="community_avatar_frame">الإطار</string>
+    <string name="community_avatar_supporter_title">شكراً بسيط للداعمين.</string>
+    <string name="community_avatar_supporter_body">جرّب براحتك، أو ادعم المشروع عشان تستخدم الصورة دي.</string>
+    <string name="community_avatar_use_free">استخدم النسخة المجانية</string>
+    <string name="community_avatar_support_action">ادعم المشروع</string>
+    <string name="community_avatar_supporter_removed">التصميم ده متاح للداعمين بس. صورتك المجانية لسه جاهزة تستخدمها.</string>
+    <string name="community_sponsor_perk">كشكر بسيط، الداعمين بياخدوا إطارات وتيجان وألوان وإكسسوارات حصرية للصورة الرمزية.</string>
+    <string name="community_donation_reminder">Kotatsu-Redo مجاني ومن غير إعلانات. كل التبرعات بتروح للمشروع. وكشكر بسيط، الداعمين يقدروا يخصّصوا صورهم بتصاميم حصرية.</string>
+    <string name="no_manga_sources_found">مفيش مصادر متاحة لبحثك</string>
+    <string name="opds_catalogues_short">OPDS</string>
+    <string name="tracked_series">كل الأعمال المتتابعة</string>
+    <string name="tracked_series_summary">شوف كل العناصر المتزامنة في خدمات التتبع بتاعتك</string>
+    <string name="all">الكل</string>
+    <string name="books_and_novels">كتب وروايات</string>
+    <string name="comics_and_manga">مانجا وكوميكس</string>
+    <string name="content_type_novels_plural">روايات</string>
+    <string name="content_type_books_plural">كتب</string>
+    <string name="sources_catalog_show_all_languages">اعرض كل اللغات</string>
+    <string name="opds_browse_online_sources">تصفح مصادر الكتب والروايات أونلاين</string>
+    <string name="cover_background_style">ستايل خلفية الغلاف</string>
+    <string name="cover_bg_style_balanced_bleed">امتداد متوازن</string>
+    <string name="cover_bg_style_framed_glow">توهج بإطار</string>
+    <string name="cover_bg_style_classic_header">هيدر كلاسيكي</string>
+    <string name="cover_background_blur">تغبيش خلفية الغلاف</string>
+    <string name="cover_background_brightness">سطوع خلفية الغلاف</string>
+    <string name="cover_background_bottom_bleed">امتداد الجزء اللي تحت</string>
+    <string name="cover_background_bottom_bleed_summary">خلّي لون خفيف من الغلاف يطلع ورا اللوحة اللي تحت</string>
+    <string name="community_my_comments">تعليقاتي</string>
+    <string name="community_my_comments_overflow_unread">تعليقاتي · %1$d جديد</string>
+    <string name="community_segment_posted">المنشورة</string>
+    <string name="community_mark_all_replies_read">علّم كل الردود كمقروءة</string>
+    <string name="community_mark_as_read">علّم كمقروء</string>
+    <string name="community_all_caught_up">مفيش حاجة جديدة</string>
+    <string name="community_author_you">إنت</string>
+    <string name="community_your_reply">ردك</string>
+    <string name="community_replied_to_you">ردّ عليك</string>
+    <string name="community_new_badge">جديد</string>
+    <string name="community_unread_reply_state">رد مش مقروء</string>
+    <string name="community_open_thread">افتح المحادثة</string>
+    <string name="community_unknown_series">عمل مش معروف</string>
+    <string name="community_chapter_short">فصل %1$s</string>
+    <string name="community_chapter_generic">الفصل</string>
+    <string name="community_show_more">عرض أكتر</string>
+    <string name="community_show_less">عرض أقل</string>
+    <string name="community_spoiler_hide">اخفي</string>
+    <string name="community_show_reply_preview">اعرض معاينة الرد</string>
+    <string name="community_open_thread_to_read">افتح المحادثة عشان تقرأ</string>
+    <string name="community_comment_deleted_snackbar">التعليق اتمسح</string>
+    <string name="community_comment_delete_failed">معرفناش نمسح التعليق. جرّب تاني.</string>
+    <string name="community_comment_not_found">التعليق ده مش موجود في المحادثة.</string>
+    <string name="community_offline_banner">إنت مش متصل بالنت. بنعرض التعليقات المحفوظة.</string>
+    <string name="community_offline_thread_unavailable">إنت مش متصل بالنت. اتصل تاني عشان تفتح المحادثة دي.</string>
+    <string name="community_empty_all_title">محادثاتك هتظهر هنا</string>
+    <string name="community_empty_all_body">الجهاز ده بقى بيحفظ تعليقاتك وردودك. التعليقات القديمة ممكن تظهر لما ترجع تفتح محادثاتها.</string>
+    <string name="community_empty_posted_title">مفيش تعليقات محفوظة لسه</string>
+    <string name="community_empty_posted_body">التعليقات والردود اللي بتنشرها هتظهر هنا.</string>
+    <string name="community_empty_replies_title">مفيش ردود لسه</string>
+    <string name="community_empty_replies_body">لما حد يرد عليك، هتلاقي رسالته هنا.</string>
+    <string name="community_back_to_library">ارجع للمكتبة</string>
+    <plurals name="community_my_comments_unread_desc">
+        <item quantity="one">تعليقاتي، %1$d رد مش مقروء</item>
+        <item quantity="other">تعليقاتي، %1$d ردود مش مقروءة</item>
+    </plurals>
+    <plurals name="community_replies_segment_unread_desc">
+        <item quantity="one">الردود، %1$d مش مقروء</item>
+        <item quantity="other">الردود، %1$d مش مقروءة</item>
+    </plurals>
 </resources>

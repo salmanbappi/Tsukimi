@@ -3,9 +3,12 @@ package org.koitharu.kotatsu.details.domain
 import org.koitharu.kotatsu.core.db.MangaDatabase
 import org.koitharu.kotatsu.core.model.getPreferredBranch
 import org.koitharu.kotatsu.core.model.isLocal
+import org.koitharu.kotatsu.core.model.isTextChapter
+import org.koitharu.kotatsu.core.model.isTextContent
 import org.koitharu.kotatsu.core.os.NetworkState
 import org.koitharu.kotatsu.core.parser.MangaRepository
 import org.koitharu.kotatsu.history.data.HistoryEntity
+import org.koitharu.kotatsu.history.domain.HistoryWriteLog
 import org.koitharu.kotatsu.list.domain.ReadingProgress
 import org.koitharu.kotatsu.list.domain.ReadingProgress.Companion.PROGRESS_NONE
 import org.koitharu.kotatsu.local.data.LocalMangaRepository
@@ -21,6 +24,10 @@ class ProgressUpdateUseCase @Inject constructor(
 
 	suspend operator fun invoke(manga: Manga): Float {
 		val history = database.getHistoryDao().find(manga.id) ?: return PROGRESS_NONE
+		if (manga.isTextContent()) {
+			// A place in a novel is a block of text, not a page of images, and the text reader keeps its own percent
+			return history.percent
+		}
 		val seed = if (manga.isLocal) {
 			localMangaRepository.getRemoteManga(manga) ?: manga
 		} else {
@@ -48,7 +55,12 @@ class ProgressUpdateUseCase @Inject constructor(
 			return PROGRESS_NONE
 		}
 		val chapterIndex = chapters.indexOfFirst { x -> x.id == history.chapterId }
-		val pagesCount = chapterRepo.getPages(chapter).size
+		val pages = chapterRepo.getPages(chapter)
+		if (pages.isTextChapter()) {
+			// A place in a book is not a page of images; whatever the text reader stored stays as it is
+			return history.percent
+		}
+		val pagesCount = pages.size
 		if (pagesCount == 0) {
 			return PROGRESS_NONE
 		}
@@ -56,6 +68,7 @@ class ProgressUpdateUseCase @Inject constructor(
 		val ppc = 1f / chaptersCount
 		val result = ppc * chapterIndex + ppc * pagePercent
 		if (result != history.percent || history.chaptersCount != chaptersCount) {
+			HistoryWriteLog.progressRewrite(manga, history.percent, result, history.chaptersCount, chaptersCount)
 			database.getHistoryDao().update(
 				history.copy(
 					chapterId = chapter.id,
@@ -96,6 +109,7 @@ class ProgressUpdateUseCase @Inject constructor(
 			(history.percent * history.chaptersCount / newTotal).coerceIn(0f, history.percent)
 		}
 		if (estimated != history.percent || history.chaptersCount != newTotal) {
+			HistoryWriteLog.progressRewrite(details, history.percent, estimated, history.chaptersCount, newTotal)
 			database.getHistoryDao().update(history.copy(percent = estimated, chaptersCount = newTotal))
 		}
 		return estimated
