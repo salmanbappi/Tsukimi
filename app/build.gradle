@@ -59,6 +59,9 @@ android {
         }
         resValue 'string', 'tg_backup_bot_token', localProperties.getProperty('tg_backup_bot_token', '')
         buildConfigField 'String', 'SENTRY_DSN', '""'
+        buildConfigField 'String', 'APP_LINK_HOST', '"tsukimi.app"'
+        buildConfigField 'String', 'PARSERS_BUNDLE_URL', '""'
+        buildConfigField 'String', 'PARSERS_BUNDLE_KEY', '""'
     }
 
     splits {
