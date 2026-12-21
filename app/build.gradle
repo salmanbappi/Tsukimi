@@ -104,6 +104,7 @@ android {
         }
         nightly {
             initWith release
+            matchingFallbacks = ['release']
             applicationIdSuffix '.nightly'
             if (file("keystore/tsukimi.jks").exists()) {
                 signingConfig signingConfigs.release
