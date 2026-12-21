@@ -226,7 +226,7 @@
 				-->
 				<com.google.android.material.button.MaterialButton
 					android:id="@+id/checkBox_spoiler"
-					style="@style/Widget.Material3Expressive.Button.IconButton.Outlined"
+					style="@style/Widget.Material3.Button.IconButton.Outlined"
 					android:layout_width="52dp"
 					android:layout_height="52dp"
 					android:layout_marginStart="6dp"
@@ -245,7 +245,7 @@
 
 				<com.google.android.material.button.MaterialButton
 					android:id="@+id/button_send"
-					style="@style/Widget.Material3Expressive.Button.IconButton.Filled"
+					style="@style/Widget.Material3.Button.IconButton.Filled"
 					android:layout_width="52dp"
 					android:layout_height="52dp"
 					android:layout_marginStart="6dp"

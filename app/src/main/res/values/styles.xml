@@ -143,7 +143,7 @@
 		horizontal margins itself from m3_searchbar_margin_horizontal plus the window insets, and the
 		bar is the support action bar with its default navigation click listener forced on.
 	-->
-	<style name="Widget.Kotatsu.SearchBar.AppBarWithSearch" parent="Widget.Material3Expressive.SearchBar.AppBarWithSearch">
+	<style name="Widget.Kotatsu.SearchBar.AppBarWithSearch" parent="Widget.Material3.SearchBar">
 		<item name="hideNavigationIcon">false</item>
 		<item name="defaultMarginsEnabled">true</item>
 		<item name="adaptiveMaxWidthEnabled">false</item>
@@ -606,7 +606,7 @@
 		when it builds its item views, so applying them afterwards leaves the views already laid out
 		against the old values.
 	-->
-	<style name="Widget.Kotatsu.BottomNavigationView.Expressive" parent="Widget.Material3Expressive.BottomNavigationView">
+	<style name="Widget.Kotatsu.BottomNavigationView.Expressive" parent="Widget.Material3.BottomNavigationView">
 		<item name="itemTextAppearanceActive">@style/TextAppearance.Kotatsu.Shadowed.NavLabel</item>
 		<item name="itemTextAppearanceInactive">@style/TextAppearance.Kotatsu.Shadowed.NavLabel</item>
 		<item name="horizontalItemTextAppearanceActive">@style/TextAppearance.Kotatsu.Shadowed.NavLabel</item>
@@ -636,31 +636,31 @@
 		If text turns up off-centre in some other widget, it will be one that resolves its own style
 		and is missing from this list.
 	-->
-	<style name="Widget.Kotatsu.Expressive.Button" parent="Widget.Material3Expressive.Button">
+	<style name="Widget.Kotatsu.Expressive.Button" parent="Widget.Material3.Button">
 		<item name="android:includeFontPadding">false</item>
 	</style>
 
-	<style name="Widget.Kotatsu.Expressive.Button.Tonal" parent="Widget.Material3Expressive.Button.TonalButton">
+	<style name="Widget.Kotatsu.Expressive.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
 		<item name="android:includeFontPadding">false</item>
 	</style>
 
-	<style name="Widget.Kotatsu.Expressive.Button.Outlined" parent="Widget.Material3Expressive.Button.OutlinedButton">
+	<style name="Widget.Kotatsu.Expressive.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
 		<item name="android:includeFontPadding">false</item>
 	</style>
 
-	<style name="Widget.Kotatsu.Expressive.Button.Elevated" parent="Widget.Material3Expressive.Button.ElevatedButton">
+	<style name="Widget.Kotatsu.Expressive.Button.Elevated" parent="Widget.Material3.Button.ElevatedButton">
 		<item name="android:includeFontPadding">false</item>
 	</style>
 
-	<style name="Widget.Kotatsu.Expressive.Button.Text" parent="Widget.Material3Expressive.Button.TextButton">
+	<style name="Widget.Kotatsu.Expressive.Button.Text" parent="Widget.Material3.Button.TextButton">
 		<item name="android:includeFontPadding">false</item>
 	</style>
 
-	<style name="Widget.Kotatsu.Expressive.Button.Text.Dialog" parent="Widget.Material3Expressive.Button.TextButton.Dialog">
+	<style name="Widget.Kotatsu.Expressive.Button.Text.Dialog" parent="Widget.Material3.Button.TextButton.Dialog">
 		<item name="android:includeFontPadding">false</item>
 	</style>
 
-	<style name="Widget.Kotatsu.Expressive.Button.Text.Snackbar" parent="Widget.Material3Expressive.Button.TextButton.Snackbar">
+	<style name="Widget.Kotatsu.Expressive.Button.Text.Snackbar" parent="Widget.Material3.Button.TextButton.Snackbar">
 		<item name="android:includeFontPadding">false</item>
 	</style>
 
@@ -680,7 +680,7 @@
 		<item name="android:includeFontPadding">false</item>
 	</style>
 
-	<style name="Widget.Kotatsu.Expressive.ExtendedFab" parent="Widget.Material3Expressive.ExtendedFloatingActionButton.Medium">
+	<style name="Widget.Kotatsu.Expressive.ExtendedFab" parent="Widget.Material3.ExtendedFloatingActionButton.Primary">
 		<item name="android:includeFontPadding">false</item>
 	</style>
 

@@ -180,7 +180,7 @@
 
 						<com.google.android.material.slider.Slider
 							android:id="@+id/slider_font_size"
-							style="@style/Widget.Material3Expressive.Slider.Xsmall"
+							style="@style/Widget.Material3.Slider"
 							android:layout_width="0dp"
 							android:layout_height="wrap_content"
 							android:layout_weight="1"
@@ -217,7 +217,7 @@
 						<!-- In tenths, so that the steps stay exact -->
 						<com.google.android.material.slider.Slider
 							android:id="@+id/slider_line_height"
-							style="@style/Widget.Material3Expressive.Slider.Xsmall"
+							style="@style/Widget.Material3.Slider"
 							android:layout_width="0dp"
 							android:layout_height="wrap_content"
 							android:layout_weight="1"
@@ -301,7 +301,7 @@
 
 						<com.google.android.material.slider.Slider
 							android:id="@+id/slider_margin"
-							style="@style/Widget.Material3Expressive.Slider.Xsmall"
+							style="@style/Widget.Material3.Slider"
 							android:layout_width="0dp"
 							android:layout_height="wrap_content"
 							android:layout_weight="1"
@@ -337,7 +337,7 @@
 
 						<com.google.android.material.slider.Slider
 							android:id="@+id/slider_paragraph_spacing"
-							style="@style/Widget.Material3Expressive.Slider.Xsmall"
+							style="@style/Widget.Material3.Slider"
 							android:layout_width="0dp"
 							android:layout_height="wrap_content"
 							android:layout_weight="1"

@@ -163,7 +163,7 @@
 	<style name="ThemeOverlay.Kotatsu.Monet" parent="ThemeOverlay.Material3.DynamicColors.Light" />
 
 	<!-- Expressive Monet theme - Full Material 3 Expressive with bold components -->
-	<style name="ThemeOverlay.Kotatsu.Expressive" parent="ThemeOverlay.Material3Expressive.DynamicColors.DayNight">
+	<style name="ThemeOverlay.Kotatsu.Expressive" parent="ThemeOverlay.Material3.DynamicColors.DayNight">
 
 		<!-- Expressive vibrant colors -->
 		<item name="elevationOverlayColor">?attr/colorPrimary</item>
@@ -175,21 +175,21 @@
 		<item name="colorSurfaceContainerHighest">?attr/colorSecondaryContainer</item>
 
 		<!-- Dialogs -->
-		<item name="alertDialogTheme">@style/ThemeOverlay.Material3Expressive.Dialog.Alert</item>
-		<item name="materialAlertDialogTheme">@style/ThemeOverlay.Material3Expressive.MaterialAlertDialog</item>
+		<item name="alertDialogTheme">@style/ThemeOverlay.Material3.Dialog.Alert</item>
+		<item name="materialAlertDialogTheme">@style/ThemeOverlay.Material3.MaterialAlertDialog</item>
 
 		<!-- App Bar - Flexible app bars with multi-line support -->
-		<item name="appBarLayoutStyle">@style/Widget.Material3Expressive.AppBarLayout</item>
-		<item name="collapsingToolbarLayoutStyle">@style/Widget.Material3Expressive.CollapsingToolbar</item>
-		<item name="collapsingToolbarLayoutMediumStyle">@style/Widget.Material3Expressive.CollapsingToolbar.Medium</item>
-		<item name="collapsingToolbarLayoutLargeStyle">@style/Widget.Material3Expressive.CollapsingToolbar.Large</item>
+		<item name="appBarLayoutStyle">@style/Widget.Material3.AppBarLayout</item>
+		<item name="collapsingToolbarLayoutStyle">@style/Widget.Material3.CollapsingToolbar</item>
+		<item name="collapsingToolbarLayoutMediumStyle">@style/Widget.Material3.CollapsingToolbar.Medium</item>
+		<item name="collapsingToolbarLayoutLargeStyle">@style/Widget.Material3.CollapsingToolbar.Large</item>
 
 		<!-- Search - The "app bar with search" pattern. The SearchView variant is what finally turns
 		     containedAnimationEnabled on, so expanding search animates out of the bar instead of
 		     cross-fading over the whole screen; the bar itself uses the Kotatsu subclass so the app
 		     keeps control of its margins and navigation icon. -->
 		<item name="materialSearchBarStyle">@style/Widget.Kotatsu.SearchBar.AppBarWithSearch</item>
-		<item name="materialSearchViewStyle">@style/Widget.Material3Expressive.SearchView.AppBarWithSearch</item>
+		<item name="materialSearchViewStyle">@style/Widget.Material3.SearchView</item>
 		<!-- Search and text fields without Google Sans's font padding, which otherwise lifts the
 		     text above the icons beside it; see Widget.Kotatsu.AutoCompleteTextView.Expressive.
 		     textInputStyle points at textInputOutlinedStyle, so default TextInputLayouts follow. -->
@@ -199,19 +199,19 @@
 		<item name="textInputFilledDenseStyle">@style/Widget.Kotatsu.TextInputLayout.FilledBox.Dense.Expressive</item>
 
 		<!-- FAB - Expressive shapes with primary container colors -->
-		<item name="floatingActionButtonStyle">@style/Widget.Material3Expressive.FloatingActionButton</item>
-		<item name="floatingActionButtonMediumStyle">@style/Widget.Material3Expressive.FloatingActionButton.Medium</item>
-		<item name="floatingActionButtonLargeStyle">@style/Widget.Material3Expressive.FloatingActionButton.Large</item>
+		<item name="floatingActionButtonStyle">@style/Widget.Material3.FloatingActionButton.Primary</item>
+		<item name="floatingActionButtonMediumStyle">@style/Widget.Material3.FloatingActionButton.Primary</item>
+		<item name="floatingActionButtonLargeStyle">@style/Widget.Material3.FloatingActionButton.Large.Primary</item>
 
 		<!-- Extended FAB - Small, medium, large sizes -->
 		<item name="extendedFloatingActionButtonSmallStyle">
-			@style/Widget.Material3Expressive.ExtendedFloatingActionButton.Small
+			@style/Widget.Material3.ExtendedFloatingActionButton.Primary
 		</item>
 		<item name="extendedFloatingActionButtonMediumStyle">
-			@style/Widget.Material3Expressive.ExtendedFloatingActionButton.Medium
+			@style/Widget.Material3.ExtendedFloatingActionButton.Primary
 		</item>
 		<item name="extendedFloatingActionButtonLargeStyle">
-			@style/Widget.Material3Expressive.ExtendedFloatingActionButton.Large
+			@style/Widget.Material3.ExtendedFloatingActionButton.Primary
 		</item>
 
 		<!-- Buttons - Expressive with shape morph on press, toggle support. The Kotatsu subclasses
@@ -227,10 +227,10 @@
 		<item name="tabStyle">@style/Widget.Kotatsu.Expressive.TabLayout</item>
 
 		<!-- Icon Buttons - Expressive with round/square shape morph -->
-		<item name="materialIconButtonStyle">@style/Widget.Material3Expressive.Button.IconButton.Standard</item>
-		<item name="materialIconButtonOutlinedStyle">@style/Widget.Material3Expressive.Button.IconButton.Outlined</item>
-		<item name="materialIconButtonFilledStyle">@style/Widget.Material3Expressive.Button.IconButton.Filled</item>
-		<item name="materialIconButtonFilledTonalStyle">@style/Widget.Material3Expressive.Button.IconButton.Tonal</item>
+		<item name="materialIconButtonStyle">@style/Widget.Material3.Button.IconButton</item>
+		<item name="materialIconButtonOutlinedStyle">@style/Widget.Material3.Button.IconButton.Outlined</item>
+		<item name="materialIconButtonFilledStyle">@style/Widget.Material3.Button.IconButton.Filled</item>
+		<item name="materialIconButtonFilledTonalStyle">@style/Widget.Material3.Button.IconButton.Filled.Tonal</item>
 
 		<!-- Button Groups - Standard and connected variants -->
 		<item name="materialButtonGroupStyle">@style/Widget.Material3Expressive.MaterialButtonGroup</item>
@@ -239,24 +239,24 @@
 		<!-- Navigation - Flexible nav bar with horizontal item support -->
 		<item name="bottomNavigationStyle">@style/Widget.Kotatsu.BottomNavigationView.Expressive</item>
 		<item name="extendedFloatingActionButtonStyle">@style/Widget.Kotatsu.ExtendedFab.Continue</item>
-		<item name="navigationRailStyle">@style/Widget.Material3Expressive.NavigationRailView</item>
+		<item name="navigationRailStyle">@style/Widget.Material3.NavigationRailView</item>
 
 		<!-- Toolbar - Expressive with surface variants -->
-		<item name="toolbarStyle">@style/Widget.Material3Expressive.Toolbar</item>
-		<item name="toolbarSurfaceStyle">@style/Widget.Material3Expressive.Toolbar.Surface</item>
+		<item name="toolbarStyle">@style/Widget.Material3.Toolbar</item>
+		<item name="toolbarSurfaceStyle">@style/Widget.Material3.Toolbar.Surface</item>
 
 		<!-- Floating Toolbar - Vibrant uses primaryContainer background for bold color -->
 		<item name="floatingToolbarStyle">@style/Widget.Material3.FloatingToolbar.Vibrant</item>
 
 		<!-- Progress Indicators - Bold wavy animation style -->
-		<item name="linearProgressIndicatorStyle">@style/Widget.Material3Expressive.LinearProgressIndicator.Wavy</item>
-		<item name="circularProgressIndicatorStyle">@style/Widget.Material3Expressive.CircularProgressIndicator.Wavy</item>
+		<item name="linearProgressIndicatorStyle">@style/Widget.Material3.LinearProgressIndicator</item>
+		<item name="circularProgressIndicatorStyle">@style/Widget.Material3.CircularProgressIndicator</item>
 
 		<!-- Loading Indicator - M3 shape morphing animation -->
 		<item name="loadingIndicatorStyle">@style/Widget.Material3.LoadingIndicator</item>
 
 		<!-- Slider - Medium size (40dp track) for bold, prominent controls -->
-		<item name="sliderStyle">@style/Widget.Material3Expressive.Slider.Medium</item>
+		<item name="sliderStyle">@style/Widget.Material3.Slider</item>
 
 		<!-- Lists - Revealable/swipeable list items (alpha06+) -->
 		<item name="listItemRevealLayoutStyle">@style/Widget.Material3Expressive.ListItemRevealLayout</item>
@@ -329,7 +329,7 @@
 		<item name="motionSpringSlowEffects">@style/Motion.Material3.Spring.Expressive.Slow.Effects</item>
 
 		<!-- Dynamic color theme -->
-		<item name="dynamicColorThemeOverlay">@style/ThemeOverlay.Material3Expressive.DynamicColors.DayNight</item>
+		<item name="dynamicColorThemeOverlay">@style/ThemeOverlay.Material3.DynamicColors.DayNight</item>
 	</style>
 
 	<!-- Changes only for night -->
