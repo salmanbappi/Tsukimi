@@ -5,6 +5,8 @@ import android.content.ComponentCallbacks2.TRIM_MEMORY_COMPLETE
 import android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW
 import android.content.Context
 import android.content.res.Configuration
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.os.Build
 import android.view.View
 import androidx.annotation.CallSuper
@@ -15,11 +17,17 @@ import androidx.lifecycle.lifecycleScope
 import androidx.viewbinding.ViewBinding
 import com.davemorrissey.labs.subscaleview.DefaultOnImageEventListener
 import com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView
+import dagger.hilt.android.EntryPointAccessors
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.koitharu.kotatsu.BuildConfig
 import org.koitharu.kotatsu.R
 import org.koitharu.kotatsu.core.exceptions.resolve.ExceptionResolver
 import org.koitharu.kotatsu.core.os.NetworkState
+import org.koitharu.kotatsu.core.prefs.AppSettings
 import org.koitharu.kotatsu.core.ui.list.lifecycle.LifecycleAwareViewHolder
 import org.koitharu.kotatsu.core.util.ext.getDisplayMessage
 import org.koitharu.kotatsu.core.util.ext.isAnimationsEnabled
@@ -31,6 +39,9 @@ import org.koitharu.kotatsu.parsers.util.ifZero
 import org.koitharu.kotatsu.reader.domain.DecodedPageCache
 import org.koitharu.kotatsu.reader.domain.PageLoader
 import org.koitharu.kotatsu.reader.domain.erase.PageMask
+import org.koitharu.kotatsu.reader.ui.ai.AiEntryPoint
+import org.koitharu.kotatsu.reader.ui.ai.AiFeatureManager
+import org.koitharu.kotatsu.reader.ui.ai.AiTranslationOverlayView
 import org.koitharu.kotatsu.reader.ui.config.ReaderSettings
 import org.koitharu.kotatsu.reader.ui.erase.ErasePageTarget
 import org.koitharu.kotatsu.reader.ui.erase.MaskedRegionDecoder
@@ -56,6 +67,19 @@ abstract class BasePageHolder<B : ViewBinding>(
 	)
 	private val pageLoader = loader
 	private val hiddenImageChanges = loader.imageHider.rulesChanges
+	private val aiEntryPoint: AiEntryPoint by lazy(LazyThreadSafetyMode.NONE) {
+		EntryPointAccessors.fromApplication(context.applicationContext, AiEntryPoint::class.java)
+	}
+	private val aiFeatureManager: AiFeatureManager by lazy(LazyThreadSafetyMode.NONE) {
+		aiEntryPoint.aiFeatureManager()
+	}
+	private val appSettings: AppSettings by lazy(LazyThreadSafetyMode.NONE) {
+		aiEntryPoint.appSettings()
+	}
+	private val translationOverlay: AiTranslationOverlayView? by lazy(LazyThreadSafetyMode.NONE) {
+		itemView.findViewById(R.id.translation_overlay)
+	}
+	private var translationJob: Job? = null
 
 	/** The page told about being on screen, so that it is told when it no longer is, whatever this holder has moved on to. */
 	private var pageOnScreen: Long? = null
@@ -127,6 +151,19 @@ abstract class BasePageHolder<B : ViewBinding>(
 		boundData?.let { pageLoader.onPageUnbound(it.id) }
 		pageLoader.onPageBound(data.id)
 		boundData = data
+		translationJob?.cancel()
+		translationJob = null
+		val pageKey = "${data.chapterId}_${data.index}"
+		val cached = aiFeatureManager.getFromCache(pageKey)
+		if (appSettings.isAiTranslationEnabled && cached != null) {
+			translationOverlay?.setupWithSSIV(ssiv)
+			translationOverlay?.setSettings(appSettings)
+			translationOverlay?.isVisible = true
+			translationOverlay?.setTranslatedBlocks(cached)
+		} else {
+			translationOverlay?.isVisible = false
+			translationOverlay?.clear()
+		}
 		animationPlayer?.reset()
 		viewModel.onBind(data.toMangaPage())
 		onBind(data)
@@ -163,7 +200,9 @@ abstract class BasePageHolder<B : ViewBinding>(
 		setPageOnScreen(boundData?.id)
 		ssiv.applyDownSampling(isForeground = true)
 		updateAnimation()
-		if (viewModel.state.value is PageState.Error && !viewModel.isLoading()) {
+		if (viewModel.state.value is PageState.Shown) {
+			triggerAiTranslationIfNeeded()
+		} else if (viewModel.state.value is PageState.Error && !viewModel.isLoading()) {
 			boundData?.let { viewModel.retry(it.toMangaPage(), isFromUser = false) }
 		}
 	}
@@ -187,6 +226,10 @@ abstract class BasePageHolder<B : ViewBinding>(
 	@CallSuper
 	open fun onRecycled() {
 		setPageOnScreen(null)
+		translationJob?.cancel()
+		translationJob = null
+		translationOverlay?.isVisible = false
+		translationOverlay?.clear()
 		viewModel.onRecycle()
 		boundData?.let { pageLoader.onPageUnbound(it.id) }
 		boundData = null
@@ -249,11 +292,86 @@ abstract class BasePageHolder<B : ViewBinding>(
 				}
 			}
 
-			is PageState.Shown -> Unit
+			is PageState.Shown -> {
+				triggerAiTranslationIfNeeded()
+			}
 
-			is PageState.Hidden -> ssiv.recycle()
+			is PageState.Hidden -> {
+				translationJob?.cancel()
+				translationJob = null
+				translationOverlay?.isVisible = false
+				translationOverlay?.clear()
+				ssiv.recycle()
+			}
 		}
 		updateAnimation()
+	}
+
+	private fun triggerAiTranslationIfNeeded() {
+		val overlay = translationOverlay ?: return
+		val page = boundData ?: return
+		if (!appSettings.isAiTranslationEnabled) {
+			overlay.isVisible = false
+			overlay.clear()
+			return
+		}
+		val pageKey = "${page.chapterId}_${page.index}"
+		val cached = aiFeatureManager.getFromCache(pageKey)
+		if (cached != null) {
+			overlay.setupWithSSIV(ssiv)
+			overlay.setSettings(appSettings)
+			overlay.isVisible = true
+			overlay.setTranslatedBlocks(cached)
+			return
+		}
+		if (translationJob?.isActive == true) return
+		ssiv.post {
+			val currentPage = boundData ?: return@post
+			if (currentPage.id != page.id || !ssiv.isReady || ssiv.width <= 0 || ssiv.height <= 0) return@post
+			if (!appSettings.isAiTranslationEnabled) return@post
+			val viewScale = ssiv.scale
+			val origin = ssiv.viewToSourceCoord(0f, 0f) ?: return@post
+			val tx = -origin.x * viewScale
+			val ty = -origin.y * viewScale
+			val maxDim = maxOf(ssiv.width, ssiv.height)
+			val captureScale = if (maxDim > 1280) 1280f / maxDim else 1f
+			val bmpW = (ssiv.width * captureScale).toInt().coerceAtLeast(1)
+			val bmpH = (ssiv.height * captureScale).toInt().coerceAtLeast(1)
+			val bitmap = try {
+				val b = Bitmap.createBitmap(bmpW, bmpH, Bitmap.Config.ARGB_8888)
+				val canvas = Canvas(b)
+				canvas.scale(captureScale, captureScale)
+				ssiv.draw(canvas)
+				b
+			} catch (e: Throwable) {
+				null
+			} ?: return@post
+
+			translationJob = lifecycleScope.launch(Dispatchers.Default) {
+				try {
+					val blocks = aiFeatureManager.translatePage(
+						pageKey = pageKey,
+						bitmap = bitmap,
+						viewScale = viewScale,
+						vTranslateX = tx,
+						vTranslateY = ty,
+						captureScale = captureScale,
+					)
+					withContext(Dispatchers.Main) {
+						if (boundData?.id == page.id && appSettings.isAiTranslationEnabled && blocks.isNotEmpty()) {
+							overlay.setupWithSSIV(ssiv)
+							overlay.setSettings(appSettings)
+							overlay.isVisible = true
+							overlay.setTranslatedBlocks(blocks)
+						}
+					}
+				} finally {
+					if (!bitmap.isRecycled) {
+						bitmap.recycle()
+					}
+				}
+			}
+		}
 	}
 
 	/**

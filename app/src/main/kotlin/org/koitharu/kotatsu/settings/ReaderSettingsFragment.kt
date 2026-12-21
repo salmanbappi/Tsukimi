@@ -4,12 +4,16 @@ import android.content.SharedPreferences
 import android.content.pm.ActivityInfo
 import android.os.Bundle
 import android.view.View
+import androidx.lifecycle.lifecycleScope
 import androidx.preference.ListPreference
 import androidx.preference.MultiSelectListPreference
 import androidx.preference.Preference
 import dagger.hilt.android.AndroidEntryPoint
 import com.google.android.material.snackbar.Snackbar
+import javax.inject.Inject
+import kotlinx.coroutines.launch
 import org.koitharu.kotatsu.R
+import org.koitharu.kotatsu.core.model.TranslationEngine
 import org.koitharu.kotatsu.core.model.ZoomMode
 import org.koitharu.kotatsu.core.nav.router
 import org.koitharu.kotatsu.core.prefs.AppSettings
@@ -21,6 +25,7 @@ import org.koitharu.kotatsu.core.ui.BasePreferenceFragment
 import org.koitharu.kotatsu.core.util.ext.setDefaultValueCompat
 import org.koitharu.kotatsu.parsers.util.mapToSet
 import org.koitharu.kotatsu.parsers.util.names
+import org.koitharu.kotatsu.reader.ui.ai.AiFeatureManager
 import org.koitharu.kotatsu.settings.utils.MultiSummaryProvider
 import org.koitharu.kotatsu.settings.utils.PercentSummaryProvider
 import org.koitharu.kotatsu.settings.utils.SliderPreference
@@ -29,6 +34,9 @@ import org.koitharu.kotatsu.settings.utils.SliderPreference
 class ReaderSettingsFragment :
 	BasePreferenceFragment(R.string.reader_settings),
 	SharedPreferences.OnSharedPreferenceChangeListener {
+
+	@Inject
+	lateinit var aiFeatureManager: AiFeatureManager
 
 	override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
 		addPreferencesFromResource(R.xml.pref_reader)
@@ -72,6 +80,7 @@ class ReaderSettingsFragment :
 	override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 		super.onViewCreated(view, savedInstanceState)
 		settings.subscribe(this)
+		updateAiSettingsVisibility()
 	}
 
 	override fun onDestroyView() {
@@ -92,6 +101,11 @@ class ReaderSettingsFragment :
 				true
 			}
 
+			KEY_AI_DOWNLOAD_LOCAL_MODEL -> {
+				downloadLocalTranslationModel()
+				true
+			}
+
 			else -> super.onPreferenceTreeClick(preference)
 		}
 	}
@@ -99,6 +113,15 @@ class ReaderSettingsFragment :
 	override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences?, key: String?) {
 		when (key) {
 			AppSettings.KEY_READER_MODE -> updateReaderModeDependency()
+			AppSettings.KEY_AI_TRANSLATION,
+			AppSettings.KEY_AI_TRANSLATION_ENGINE,
+			AppSettings.KEY_AI_SOURCE_LANG,
+			AppSettings.KEY_AI_TARGET_LANG -> {
+				updateAiSettingsVisibility()
+				if (settings.isAiTranslationEnabled && settings.aiTranslationEngine == TranslationEngine.ML_KIT) {
+					refreshLocalModelStatus()
+				}
+			}
 		}
 	}
 
@@ -106,5 +129,49 @@ class ReaderSettingsFragment :
 		findPreference<Preference>(AppSettings.KEY_READER_MODE_DETECT)?.run {
 			isEnabled = settings.defaultReaderMode != ReaderMode.WEBTOON
 		}
+	}
+
+	private fun updateAiSettingsVisibility() {
+		val enabled = settings.isAiTranslationEnabled
+		val engine = settings.aiTranslationEngine
+		findPreference<Preference>(AppSettings.KEY_AI_TRANSLATION_GROQ_KEY)?.isVisible =
+			enabled && engine == TranslationEngine.GROQ
+		findPreference<Preference>(AppSettings.KEY_AI_TRANSLATION_DEEPL_KEY)?.isVisible =
+			enabled && engine == TranslationEngine.DEEPL
+		findPreference<Preference>(KEY_AI_DOWNLOAD_LOCAL_MODEL)?.isVisible =
+			enabled && engine == TranslationEngine.ML_KIT
+		if (enabled && engine == TranslationEngine.ML_KIT) {
+			refreshLocalModelStatus()
+		}
+	}
+
+	private fun refreshLocalModelStatus() {
+		if (view == null) return
+		val pref = findPreference<Preference>(KEY_AI_DOWNLOAD_LOCAL_MODEL) ?: return
+		viewLifecycleOwner.lifecycleScope.launch {
+			val ready = aiFeatureManager.isLocalModelDownloaded()
+			pref.setSummary(if (ready) R.string.ai_model_downloaded else R.string.ai_download_model_summary)
+		}
+	}
+
+	private fun downloadLocalTranslationModel() {
+		val pref = findPreference<Preference>(KEY_AI_DOWNLOAD_LOCAL_MODEL) ?: return
+		pref.isEnabled = false
+		pref.setSummary(R.string.ai_model_downloading)
+		viewLifecycleOwner.lifecycleScope.launch {
+			val result = aiFeatureManager.downloadLocalModel()
+			pref.isEnabled = true
+			if (result.isSuccess) {
+				pref.setSummary(R.string.ai_model_downloaded)
+				view?.let { Snackbar.make(it, R.string.ai_model_downloaded, Snackbar.LENGTH_SHORT).show() }
+			} else {
+				pref.setSummary(R.string.ai_model_download_failed)
+				view?.let { Snackbar.make(it, R.string.ai_model_download_failed, Snackbar.LENGTH_LONG).show() }
+			}
+		}
+	}
+
+	private companion object {
+		const val KEY_AI_DOWNLOAD_LOCAL_MODEL = "ai_download_local_model"
 	}
 }

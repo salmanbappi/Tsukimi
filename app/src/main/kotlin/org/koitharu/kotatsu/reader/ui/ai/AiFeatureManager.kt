@@ -6,13 +6,21 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.Rect
 import android.graphics.RectF
+import android.util.Log
 import android.util.LruCache
+import com.google.mlkit.common.model.DownloadConditions
+import com.google.mlkit.common.model.RemoteModelManager
 import com.google.mlkit.nl.translate.TranslateLanguage
+import com.google.mlkit.nl.translate.TranslateRemoteModel
 import com.google.mlkit.nl.translate.Translation
 import com.google.mlkit.nl.translate.TranslatorOptions
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
+import com.google.mlkit.vision.text.TextRecognizer
+import com.google.mlkit.vision.text.chinese.ChineseTextRecognizerOptions
 import com.google.mlkit.vision.text.japanese.JapaneseTextRecognizerOptions
+import com.google.mlkit.vision.text.korean.KoreanTextRecognizerOptions
+import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -47,6 +55,7 @@ import dagger.hilt.components.SingletonComponent
 @InstallIn(SingletonComponent::class)
 interface AiEntryPoint {
 	fun aiFeatureManager(): AiFeatureManager
+	fun appSettings(): AppSettings
 }
 
 @Singleton
@@ -57,7 +66,73 @@ class AiFeatureManager @Inject constructor(
 ) : SharedPreferences.OnSharedPreferenceChangeListener {
 
 	private val json = Json { ignoreUnknownKeys = true }
-	private val textRecognizer = TextRecognition.getClient(JapaneseTextRecognizerOptions.Builder().build())
+	private val recognizers = mutableMapOf<String, TextRecognizer>()
+
+	private fun getRecognizer(sourceLang: String): TextRecognizer {
+		return synchronized(recognizers) {
+			recognizers.getOrPut(sourceLang) {
+				when (sourceLang) {
+					"ko" -> TextRecognition.getClient(KoreanTextRecognizerOptions.Builder().build())
+					"zh" -> TextRecognition.getClient(ChineseTextRecognizerOptions.Builder().build())
+					"la", "en", "fr", "es", "de", "it" -> TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+					else -> TextRecognition.getClient(JapaneseTextRecognizerOptions.Builder().build())
+				}
+			}
+		}
+	}
+
+	private fun toMlKitLanguage(code: String): String {
+		return when (code.lowercase()) {
+			"ko" -> TranslateLanguage.KOREAN
+			"zh" -> TranslateLanguage.CHINESE
+			"fr" -> TranslateLanguage.FRENCH
+			"es" -> TranslateLanguage.SPANISH
+			"de" -> TranslateLanguage.GERMAN
+			"it" -> TranslateLanguage.ITALIAN
+			"ru" -> TranslateLanguage.RUSSIAN
+			"pt" -> TranslateLanguage.PORTUGUESE
+			"en", "la" -> TranslateLanguage.ENGLISH
+			else -> TranslateLanguage.JAPANESE
+		}
+	}
+
+	suspend fun isLocalModelDownloaded(
+		sourceLang: String = settings.aiSourceLang,
+		targetLang: String = settings.aiTargetLang,
+	): Boolean = withContext(Dispatchers.IO) {
+		try {
+			val mgr = RemoteModelManager.getInstance()
+			val srcModel = TranslateRemoteModel.Builder(toMlKitLanguage(sourceLang)).build()
+			val dstModel = TranslateRemoteModel.Builder(toMlKitLanguage(targetLang)).build()
+			mgr.isModelDownloaded(srcModel).await() && mgr.isModelDownloaded(dstModel).await()
+		} catch (e: Exception) {
+			Log.e("AiFeatureManager", "Failed to check ML Kit model state", e)
+			false
+		}
+	}
+
+	suspend fun downloadLocalModel(
+		sourceLang: String = settings.aiSourceLang,
+		targetLang: String = settings.aiTargetLang,
+	): Result<Unit> = withContext(Dispatchers.IO) {
+		runCatching {
+			val src = toMlKitLanguage(sourceLang)
+			val dst = toMlKitLanguage(targetLang)
+			val options = TranslatorOptions.Builder()
+				.setSourceLanguage(src)
+				.setTargetLanguage(dst)
+				.build()
+			val translator = Translation.getClient(options)
+			try {
+				val conditions = DownloadConditions.Builder().build()
+				translator.downloadModelIfNeeded(conditions).await()
+			} finally {
+				translator.close()
+			}
+		}.onFailure { e ->
+			Log.e("AiFeatureManager", "ML Kit model download failed", e)
+		}
+	}
 	
 	private val translationCache = LruCache<String, List<TranslatedBlock>>(50)
 	private val translationMutexes = mutableMapOf<String, Mutex>()
@@ -75,7 +150,8 @@ class AiFeatureManager @Inject constructor(
 			AppSettings.KEY_AI_TRANSLATION_DEEPL_KEY,
 			AppSettings.KEY_AI_TRANSLATION_GROQ_KEY,
 			AppSettings.KEY_AI_SEAMLESS_TRANSLATION,
-			AppSettings.KEY_AI_SOURCE_LANG -> clearCache()
+			AppSettings.KEY_AI_SOURCE_LANG,
+			AppSettings.KEY_AI_TARGET_LANG -> clearCache()
 		}
 	}
 
@@ -94,7 +170,7 @@ class AiFeatureManager @Inject constructor(
 		vTranslateX: Float,
 		vTranslateY: Float,
 		captureScale: Float = 1f,
-		targetLanguage: String = TranslateLanguage.ENGLISH
+		targetLanguage: String = settings.aiTargetLang
 	): List<TranslatedBlock> = withContext(Dispatchers.Default) {
 		if (!settings.isAiTranslationEnabled) return@withContext emptyList()
 
@@ -124,31 +200,48 @@ class AiFeatureManager @Inject constructor(
 				enhanceForOcr(bitmap.copy(bitmap.config ?: Bitmap.Config.ARGB_8888, true))
 			}
 
+			val sourceLang = settings.aiSourceLang
+			val mlKitSource = toMlKitLanguage(sourceLang)
+			val mlKitTarget = toMlKitLanguage(targetLanguage)
 			val inputImage = InputImage.fromBitmap(ocrBitmap, 0)
-			val visionText = textRecognizer.process(inputImage).await()
+			val visionText = getRecognizer(sourceLang).process(inputImage).await()
 			
 			val engine = settings.aiTranslationEngine
 			
 			val mlKitTranslator = if (engine == TranslationEngine.ML_KIT) {
-				val options = TranslatorOptions.Builder()
-					.setSourceLanguage(TranslateLanguage.JAPANESE)
-					.setTargetLanguage(targetLanguage)
-					.build()
-				val mlKit = Translation.getClient(options)
-				mlKit.downloadModelIfNeeded().await()
-				mlKit
+				try {
+					val options = TranslatorOptions.Builder()
+						.setSourceLanguage(mlKitSource)
+						.setTargetLanguage(mlKitTarget)
+						.build()
+					val mlKit = Translation.getClient(options)
+					val conditions = DownloadConditions.Builder().build()
+					mlKit.downloadModelIfNeeded(conditions).await()
+					mlKit
+				} catch (e: Exception) {
+					Log.e("AiFeatureManager", "ML Kit translator init/download failed", e)
+					null
+				}
 			} else null
 
 			val result = mutableListOf<TranslatedBlock>()
 			
 			try {
 				val textBlocks = visionText.textBlocks
-				// Sort in Japanese manga reading order (right-to-left columns, top-to-bottom)
-				// so batch translation preserves conversational context.
-				val mergedBlocks = mergeNearbyBlocks(textBlocks).sortedWith(
-					compareByDescending<IntermediateBlock> { it.boundingBox.right / 100 }
-						.thenBy { it.boundingBox.top }
-				)
+				val isRtlManga = sourceLang == "ja" || sourceLang == "zh"
+				val mergedBlocks = mergeNearbyBlocks(textBlocks).let { blocks ->
+					if (isRtlManga) {
+						blocks.sortedWith(
+							compareByDescending<IntermediateBlock> { it.boundingBox.right / 100 }
+								.thenBy { it.boundingBox.top }
+						)
+					} else {
+						blocks.sortedWith(
+							compareBy<IntermediateBlock> { it.boundingBox.top / 100 }
+								.thenBy { it.boundingBox.left }
+						)
+					}
+				}
 
 				val translatedTexts = if (engine == TranslationEngine.GROQ && mergedBlocks.size > 1) {
 					translateBatchWithGroq(mergedBlocks.map { it.text.toString().replace(Regex("[\\n\\s]+"), "") }, targetLanguage)

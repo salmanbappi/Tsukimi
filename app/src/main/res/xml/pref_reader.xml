@@ -259,6 +259,24 @@
 			android:title="@string/ai_source_lang"
 			app:useSimpleSummaryProvider="true" />
 
+		<ListPreference
+			android:defaultValue="en"
+			android:dependency="ai_translation_enabled"
+			android:entries="@array/ai_target_lang_entries"
+			android:entryValues="@array/ai_target_lang_values"
+			android:icon="@drawable/ic_text_translate"
+			android:key="ai_target_lang"
+			android:title="@string/ai_target_lang"
+			app:useSimpleSummaryProvider="true" />
+
+		<Preference
+			android:dependency="ai_translation_enabled"
+			android:icon="@drawable/ic_download"
+			android:key="ai_download_local_model"
+			android:persistent="false"
+			android:summary="@string/ai_download_model_summary"
+			android:title="@string/ai_download_model" />
+
 		<SwitchPreferenceCompat
 			android:defaultValue="false"
 			android:dependency="ai_translation_enabled"

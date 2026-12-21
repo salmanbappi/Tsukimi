@@ -1276,6 +1276,35 @@ Optional — skip it and you appear as anon.</string>
 	<string name="ai_auto_translate_summary">Automatically translate each page as you read</string>
 	<string name="ai_groq_api_key">Groq API Key</string>
 	<string name="ai_deepl_api_key">DeepL API Key</string>
+	<string name="ai_download_model">Offline Translation Model</string>
+	<string name="ai_download_model_summary">Tap to download ML Kit offline model</string>
+	<string name="ai_model_downloaded">Downloaded and ready for offline use</string>
+	<string name="ai_model_downloading">Downloading offline model…</string>
+	<string name="ai_model_download_failed">Download failed — check internet connection</string>
+	<string-array name="ai_target_lang_entries">
+		<item>English</item>
+		<item>Spanish</item>
+		<item>French</item>
+		<item>German</item>
+		<item>Italian</item>
+		<item>Portuguese</item>
+		<item>Russian</item>
+		<item>Japanese</item>
+		<item>Korean</item>
+		<item>Chinese</item>
+	</string-array>
+	<string-array name="ai_target_lang_values" translatable="false">
+		<item>en</item>
+		<item>es</item>
+		<item>fr</item>
+		<item>de</item>
+		<item>it</item>
+		<item>pt</item>
+		<item>ru</item>
+		<item>ja</item>
+		<item>ko</item>
+		<item>zh</item>
+	</string-array>
 	<string-array name="ai_engine_entries">
 		<item>Local Model (ML Kit)</item>
 		<item>DeepL API</item>

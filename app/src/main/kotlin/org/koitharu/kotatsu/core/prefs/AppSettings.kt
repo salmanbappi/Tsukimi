@@ -1004,6 +1004,10 @@ class AppSettings @Inject constructor(@ApplicationContext context: Context) {
 		get() = prefs.getString(KEY_AI_SOURCE_LANG, "ja") ?: "ja"
 		set(value) = prefs.edit { putString(KEY_AI_SOURCE_LANG, value) }
 
+	var aiTargetLang: String
+		get() = prefs.getString(KEY_AI_TARGET_LANG, "en") ?: "en"
+		set(value) = prefs.edit { putString(KEY_AI_TARGET_LANG, value) }
+
 	var isAiSeamlessTranslation: Boolean
 		get() = prefs.getBoolean(KEY_AI_SEAMLESS_TRANSLATION, false)
 		set(value) = prefs.edit { putBoolean(KEY_AI_SEAMLESS_TRANSLATION, value) }
@@ -1300,6 +1304,7 @@ class AppSettings @Inject constructor(@ApplicationContext context: Context) {
 		const val KEY_AI_TRANSLATION_DEEPL_KEY = "ai_translation_deepl_key"
 		const val KEY_AI_SEAMLESS_TRANSLATION = "ai_seamless_translation"
 		const val KEY_AI_SOURCE_LANG = "ai_source_lang"
+		const val KEY_AI_TARGET_LANG = "ai_target_lang"
 		const val KEY_AI_UPSCALING = "ai_upscaling"
 		const val KEY_CONCURRENT_DOWNLOADS = "concurrent_downloads"
 	}
