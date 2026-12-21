@@ -42,8 +42,8 @@ android {
         manifestPlaceholders = [appLinkHost: "tsukimi.app"]
         minSdk 23
         targetSdk 36
-        versionCode 1151
-        versionName = '3.0.113'
+        versionCode 1152
+        versionName = '3.0.114'
         generatedDensities = []
         testInstrumentationRunner 'org.koitharu.kotatsu.HiltTestRunner'
         ksp {
