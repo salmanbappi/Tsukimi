@@ -256,6 +256,8 @@ dependencies {
     implementation libs.coil.gif
     implementation libs.coil.svg
     implementation libs.avif.decoder
+    implementation libs.jxl.coder
+    implementation 'androidx.compose.material:material-icons-extended'
     implementation libs.ssiv
     implementation libs.disk.lru.cache
     implementation libs.markwon
