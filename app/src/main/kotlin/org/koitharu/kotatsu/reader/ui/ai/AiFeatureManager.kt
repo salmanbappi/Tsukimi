@@ -10,9 +10,12 @@ import android.util.Log
 import android.util.LruCache
 import com.google.mlkit.common.model.DownloadConditions
 import com.google.mlkit.common.model.RemoteModelManager
+import com.google.mlkit.nl.languageid.LanguageIdentification
+import com.google.mlkit.nl.languageid.LanguageIdentificationOptions
 import com.google.mlkit.nl.translate.TranslateLanguage
 import com.google.mlkit.nl.translate.TranslateRemoteModel
 import com.google.mlkit.nl.translate.Translation
+import com.google.mlkit.nl.translate.Translator
 import com.google.mlkit.nl.translate.TranslatorOptions
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
@@ -67,6 +70,13 @@ class AiFeatureManager @Inject constructor(
 
 	private val json = Json { ignoreUnknownKeys = true }
 	private val recognizers = mutableMapOf<String, TextRecognizer>()
+	private val languageIdentifier by lazy {
+		LanguageIdentification.getClient(
+			LanguageIdentificationOptions.Builder()
+				.setConfidenceThreshold(0.55f)
+				.build()
+		)
+	}
 
 	private fun getRecognizer(sourceLang: String): TextRecognizer {
 		return synchronized(recognizers) {
@@ -81,8 +91,24 @@ class AiFeatureManager @Inject constructor(
 		}
 	}
 
+	private fun toMlKitLanguageOrNull(code: String): String? {
+		return when (code.lowercase().substringBefore('-')) {
+			"ja" -> TranslateLanguage.JAPANESE
+			"ko" -> TranslateLanguage.KOREAN
+			"zh" -> TranslateLanguage.CHINESE
+			"fr" -> TranslateLanguage.FRENCH
+			"es" -> TranslateLanguage.SPANISH
+			"de" -> TranslateLanguage.GERMAN
+			"it" -> TranslateLanguage.ITALIAN
+			"ru" -> TranslateLanguage.RUSSIAN
+			"pt" -> TranslateLanguage.PORTUGUESE
+			"en" -> TranslateLanguage.ENGLISH
+			else -> TranslateLanguage.fromLanguageTag(code.lowercase().substringBefore('-'))
+		}
+	}
+
 	private fun toMlKitLanguage(code: String): String {
-		return when (code.lowercase()) {
+		return when (code.lowercase().substringBefore('-')) {
 			"ko" -> TranslateLanguage.KOREAN
 			"zh" -> TranslateLanguage.CHINESE
 			"fr" -> TranslateLanguage.FRENCH
@@ -93,6 +119,67 @@ class AiFeatureManager @Inject constructor(
 			"pt" -> TranslateLanguage.PORTUGUESE
 			"en", "la" -> TranslateLanguage.ENGLISH
 			else -> TranslateLanguage.JAPANESE
+		}
+	}
+
+	private fun normalizeOcrText(raw: String, sourceLang: String): String {
+		val lang = sourceLang.lowercase().substringBefore('-')
+		return if (lang == "ja" || lang == "zh") {
+			raw.replace(Regex("[\\r\\n\\s]+"), "").trim()
+		} else {
+			raw.replace(Regex("[\\r\\n\\s]+"), " ").trim()
+		}
+	}
+
+	private fun hasExpectedScript(text: String, sourceLang: String): Boolean {
+		return when (sourceLang.lowercase().substringBefore('-')) {
+			"ja" -> text.any { c ->
+				c in '\u3040'..'\u309F' || // Hiragana
+					c in '\u30A0'..'\u30FF' || // Katakana
+					c in '\u4E00'..'\u9FFF' || // CJK Kanji
+					c in '\u3400'..'\u4DBF'    // CJK Extension A
+			}
+			"ko" -> text.any { c ->
+				c in '\uAC00'..'\uD7AF' || // Hangul Syllables
+					c in '\u1100'..'\u11FF' || // Hangul Jamo
+					c in '\u3130'..'\u318F'    // Hangul Compat Jamo
+			}
+			"zh" -> text.any { c ->
+				c in '\u4E00'..'\u9FFF' || c in '\u3400'..'\u4DBF'
+			}
+			else -> text.any { it.isLetter() }
+		}
+	}
+
+	private fun isPureNoiseOrPunctuation(text: String): Boolean {
+		return text.none { it.isLetter() }
+	}
+
+	private fun isLikelyLatinAlreadyTarget(text: String, sourceLang: String, targetLang: String): Boolean {
+		val target = targetLang.lowercase().substringBefore('-')
+		val src = sourceLang.lowercase().substringBefore('-')
+		if (target == "en" && (src == "ja" || src == "ko" || src == "zh") && !hasExpectedScript(text, src)) {
+			// Text has no CJK/Hangul characters at all in a CJK manga page (e.g. English text or OCR ASCII noise)
+			return true
+		}
+		var cjkOrHangul = 0
+		var latin = 0
+		for (c in text) {
+			when {
+				c in '\u3040'..'\u30FF' || c in '\u4E00'..'\u9FFF' || c in '\uAC00'..'\uD7AF' -> cjkOrHangul++
+				(c in 'a'..'z' || c in 'A'..'Z' || c in '\u00C0'..'\u024F') -> latin++
+			}
+		}
+		return target == "en" && cjkOrHangul == 0 && latin > 0
+	}
+
+	private suspend fun detectLanguageCode(text: String): String? {
+		if (text.length < 3) return null
+		return try {
+			val code = languageIdentifier.identifyLanguage(text).await()
+			if (code.isNullOrBlank() || code == "und") null else code.lowercase().substringBefore('-')
+		} catch (e: Exception) {
+			null
 		}
 	}
 
@@ -175,6 +262,11 @@ class AiFeatureManager @Inject constructor(
 	): List<TranslatedBlock> = withContext(Dispatchers.Default) {
 		if (!settings.isAiTranslationEnabled) return@withContext emptyList()
 
+		val sourceLang = settings.aiSourceLang.lowercase().substringBefore('-')
+		val targetLangNorm = targetLanguage.lowercase().substringBefore('-')
+		// Never attempt same-language translation (e.g. English -> English, Japanese -> Japanese)
+		if (sourceLang != "la" && sourceLang == targetLangNorm) return@withContext emptyList()
+
 		translationCache.get(pageKey)?.let { return@withContext it }
 
 		val mutex = globalMutex.withLock {
@@ -203,15 +295,17 @@ class AiFeatureManager @Inject constructor(
 				cleanOcrSource.copy(cleanOcrSource.config ?: Bitmap.Config.ARGB_8888, true)
 			)
 
-			val sourceLang = settings.aiSourceLang
 			val mlKitSource = toMlKitLanguage(sourceLang)
-			val mlKitTarget = toMlKitLanguage(targetLanguage)
+			val mlKitTarget = toMlKitLanguage(targetLangNorm)
 			val inputImage = InputImage.fromBitmap(ocrBitmap, 0)
 			val visionText = getRecognizer(sourceLang).process(inputImage).await()
 			
 			val engine = settings.aiTranslationEngine
+			val isMultiLatinSource = sourceLang == "la"
+			val dynamicTranslators = mutableMapOf<String, Translator>()
+			val translatorMutex = Mutex()
 			
-			val mlKitTranslator = if (engine == TranslationEngine.ML_KIT) {
+			val mlKitTranslator = if (engine == TranslationEngine.ML_KIT && !isMultiLatinSource && mlKitSource != mlKitTarget) {
 				try {
 					val options = TranslatorOptions.Builder()
 						.setSourceLanguage(mlKitSource)
@@ -227,12 +321,32 @@ class AiFeatureManager @Inject constructor(
 				}
 			} else null
 
+			suspend fun getDynamicMlKitTranslator(detectedSrc: String): Translator? {
+				val srcMlKit = toMlKitLanguageOrNull(detectedSrc) ?: return null
+				if (srcMlKit == mlKitTarget) return null
+				return translatorMutex.withLock {
+					dynamicTranslators[srcMlKit] ?: try {
+						val opts = TranslatorOptions.Builder()
+							.setSourceLanguage(srcMlKit)
+							.setTargetLanguage(mlKitTarget)
+							.build()
+						val t = Translation.getClient(opts)
+						t.downloadModelIfNeeded(DownloadConditions.Builder().build()).await()
+						dynamicTranslators[srcMlKit] = t
+						t
+					} catch (e: Exception) {
+						Log.e("AiFeatureManager", "Dynamic ML Kit translator failed for $srcMlKit->$mlKitTarget", e)
+						null
+					}
+				}
+			}
+
 			val result = mutableListOf<TranslatedBlock>()
 			
 			try {
 				val textBlocks = visionText.textBlocks
 				val isRtlManga = sourceLang == "ja" || sourceLang == "zh"
-				val mergedBlocks = mergeNearbyBlocks(textBlocks, cleanOcrSource).let { blocks ->
+				val mergedBlocks = mergeNearbyBlocks(textBlocks, cleanOcrSource, isRtlManga).let { blocks ->
 					if (isRtlManga) {
 						blocks.sortedWith(
 							compareByDescending<IntermediateBlock> { it.boundingBox.right / 100 }
@@ -246,67 +360,60 @@ class AiFeatureManager @Inject constructor(
 					}
 				}
 
-				val translatedTexts = if (engine == TranslationEngine.GROQ && mergedBlocks.size > 1) {
-					translateBatchWithGroq(mergedBlocks.map { it.text.toString().replace(Regex("[\\n\\s]+"), "") }, targetLanguage)
+				// Filter candidates up front: skip noise, SFX, and blocks already in targetLanguage
+				val candidateBlocks = mergedBlocks.mapNotNull { block ->
+					val cleanText = normalizeOcrText(block.text.toString(), sourceLang)
+					if (cleanText.length < 2 || isPureNoiseOrPunctuation(cleanText)) return@mapNotNull null
+
+					// Only skip short katakana-only sound effects (e.g. ドンッ, ゴゴゴ) or repeated single chars;
+					// preserve valid short hiragana dialogue like これやる ("I'll give you this") or また ("again").
+					if (sourceLang == "ja") {
+						val isKatakanaSfx = cleanText.length <= 4 &&
+							cleanText.all { c -> c in '\u30A0'..'\u30FF' || c == 'ー' || c == 'ッ' || c == 'っ' }
+						if (isKatakanaSfx) return@mapNotNull null
+					}
+					if (!hasExpectedScript(cleanText, sourceLang)) return@mapNotNull null
+					if (isLikelyLatinAlreadyTarget(cleanText, sourceLang, targetLangNorm)) return@mapNotNull null
+
+					val detectedLang = if (isMultiLatinSource || !hasExpectedScript(cleanText, sourceLang) || cleanText.any { it in 'a'..'z' || it in 'A'..'Z' }) {
+						detectLanguageCode(cleanText)
+					} else null
+
+					// Never translate text that is already in the user's target language (e.g. English -> English)
+					if (detectedLang != null && detectedLang == targetLangNorm) return@mapNotNull null
+					if (isMultiLatinSource && detectedLang == null) return@mapNotNull null
+
+					Triple(block, cleanText, detectedLang)
+				}
+
+				val translatedTexts = if (engine == TranslationEngine.GROQ && candidateBlocks.size > 1) {
+					translateBatchWithGroq(candidateBlocks.map { it.second }, sourceLang, targetLangNorm)
 				} else null
 
-				val translationJobs = mergedBlocks.mapIndexed { index, it ->
+				val translationJobs = candidateBlocks.mapIndexed { index, (it, cleanText, detectedLang) ->
 					async {
-						val cleanText = it.text.toString().replace(Regex("[\\n\\s]+"), "")
-						if (cleanText.length < 2) return@async null
-
-						// Skip sound effects (short Japanese-only strings)
-						val isLikelySFX = cleanText.length <= 4 && 
-							cleanText.all { c -> c in '\u30A0'..'\u30FF' || c in '\u3040'..'\u309F' || c == 'っ' || c == 'ッ' || c == 'ー' }
-						if (isLikelySFX) return@async null
-
 						val translatedText = translatedTexts?.getOrNull(index) ?: try {
 							when (engine) {
-								TranslationEngine.ML_KIT -> mlKitTranslator?.translate(cleanText)?.await()
-								TranslationEngine.DEEPL -> translateWithDeepL(cleanText, targetLanguage)
-								TranslationEngine.GROQ -> translateWithGroq(cleanText, targetLanguage)
+								TranslationEngine.ML_KIT -> {
+									val translator = if (isMultiLatinSource && detectedLang != null) {
+										getDynamicMlKitTranslator(detectedLang)
+									} else mlKitTranslator
+									translator?.translate(cleanText)?.await()
+								}
+								TranslationEngine.DEEPL -> translateWithDeepL(cleanText, targetLangNorm)
+								TranslationEngine.GROQ -> translateWithGroq(cleanText, sourceLang, targetLangNorm)
 							}
 						} catch (e: Exception) {
 							null
 						}
 
 						if (translatedText.isNullOrBlank()) return@async null
+						val trimmedTranslation = translatedText.trim()
+						// Guard against no-op / same-language echoes and empty punctuation noise
+						if (trimmedTranslation.equals(cleanText.trim(), ignoreCase = true)) return@async null
+						if (isPureNoiseOrPunctuation(trimmedTranslation)) return@async null
 
 						val bubbleRect = tightTextBounds(it.boundingBox, ocrBitmap.width, ocrBitmap.height)
-						
-						// Map back to captured bitmap coordinates
-						val rectInBitmap = RectF(
-							bubbleRect.left / ocrScale,
-							bubbleRect.top / ocrScale,
-							bubbleRect.right / ocrScale,
-							bubbleRect.bottom / ocrScale
-						)
-
-						// Map back to view coordinates using captureScale
-						val rectInView = RectF(
-							rectInBitmap.left / captureScale,
-							rectInBitmap.top / captureScale,
-							rectInBitmap.right / captureScale,
-							rectInBitmap.bottom / captureScale
-						)
-
-						// ABSOLUTE IMAGE ANCHORING:
-						// Convert view coordinates to actual source image coordinates
-						val sourceRect = RectF(
-							(rectInView.left - vTranslateX) / viewScale,
-							(rectInView.top - vTranslateY) / viewScale,
-							(rectInView.right - vTranslateX) / viewScale,
-							(rectInView.bottom - vTranslateY) / viewScale
-						)
-						
-						// Safety guard: skip giant broken OCR blocks (>65% width or >45% height)
-						// Real speech bubbles are rarely this large compared to the page.
-						// Compare in the same view coordinate space so zoom level (viewScale) does not skew results.
-						val viewW = bitmap.width / captureScale
-						val viewH = bitmap.height / captureScale
-						if (rectInView.width() > viewW * 0.50f || 
-							rectInView.height() > viewH * 0.35f) return@async null
-
 						val bubbleRectInOriginal = Rect(
 							(bubbleRect.left / ocrScale).toInt(),
 							(bubbleRect.top / ocrScale).toInt(),
@@ -314,10 +421,38 @@ class AiFeatureManager @Inject constructor(
 							(bubbleRect.bottom / ocrScale).toInt()
 						)
 						val backgroundColor = detectBackgroundColor(bubbleRectInOriginal, bitmap)
+						val safeFitRect = measureSafeBubbleInterior(bubbleRect, cleanOcrSource, backgroundColor)
+						
+						// Map both tight erasure rect and contour-contained fit rect back to source image coordinates
+						fun toSourceRect(r: Rect): RectF {
+							val rectInViewX1 = (r.left / ocrScale) / captureScale
+							val rectInViewY1 = (r.top / ocrScale) / captureScale
+							val rectInViewX2 = (r.right / ocrScale) / captureScale
+							val rectInViewY2 = (r.bottom / ocrScale) / captureScale
+							return RectF(
+								(rectInViewX1 - vTranslateX) / viewScale,
+								(rectInViewY1 - vTranslateY) / viewScale,
+								(rectInViewX2 - vTranslateX) / viewScale,
+								(rectInViewY2 - vTranslateY) / viewScale
+							)
+						}
+
+						val sourceRect = toSourceRect(bubbleRect)
+						val fitSourceRect = toSourceRect(safeFitRect)
+						
+						// Safety guard: skip giant broken OCR blocks (>50% width or >35% height)
+						// Compare in the same view coordinate space so zoom level (viewScale) does not skew results.
+						val rectInViewW = (bubbleRect.width() / ocrScale) / captureScale
+						val rectInViewH = (bubbleRect.height() / ocrScale) / captureScale
+						val viewW = bitmap.width / captureScale
+						val viewH = bitmap.height / captureScale
+						if (rectInViewW > viewW * 0.50f || 
+							rectInViewH > viewH * 0.35f) return@async null
 
 						TranslatedBlock(
-							text = translatedText,
+							text = trimmedTranslation,
 							boundingBox = sourceRect,
+							fitBounds = fitSourceRect,
 							backgroundColor = backgroundColor
 						)
 					}
@@ -332,6 +467,7 @@ class AiFeatureManager @Inject constructor(
 				}
 			} finally {
 				mlKitTranslator?.close()
+				dynamicTranslators.values.forEach { runCatching { it.close() } }
 				if (cleanOcrSource != bitmap && !cleanOcrSource.isRecycled) cleanOcrSource.recycle()
 				if (ocrBitmap != bitmap && !ocrBitmap.isRecycled) ocrBitmap.recycle()
 				globalMutex.withLock {
@@ -363,6 +499,7 @@ class AiFeatureManager @Inject constructor(
 					// If the new block is highly engulfed by an existing bubble (e.g., > 40%), merge them
 					if (overlapArea > blockArea * 0.4f) {
 						val newBounds = RectF(existing.boundingBox).apply { union(block.boundingBox) }
+						val newFitBounds = RectF(existing.fitBounds).apply { union(block.fitBounds) }
 						// Combine the text before caching
 						val newText = if (existing.text.contains(block.text) || block.text.contains(existing.text)) {
 							// Simple deduplication if one text is a subset of another (common with OCR fragments)
@@ -370,7 +507,7 @@ class AiFeatureManager @Inject constructor(
 						} else {
 							existing.text + " " + block.text
 						}
-						resolved[i] = existing.copy(text = newText, boundingBox = newBounds)
+						resolved[i] = existing.copy(text = newText, boundingBox = newBounds, fitBounds = newFitBounds)
 						merged = true
 						break
 					}
@@ -383,9 +520,15 @@ class AiFeatureManager @Inject constructor(
 		return resolved
 	}
 
-	private suspend fun translateBatchWithGroq(texts: List<String>, targetLanguage: String): List<String>? = withContext(Dispatchers.IO) {
+	private suspend fun translateBatchWithGroq(texts: List<String>, sourceLanguage: String, targetLanguage: String): List<String>? = withContext(Dispatchers.IO) {
 		val apiKey = settings.groqApiKey ?: return@withContext null
+		val srcName = if (sourceLanguage == "la") "source" else getLanguageName(sourceLanguage)
 		val langName = getLanguageName(targetLanguage)
+		val furiganaNote = if (sourceLanguage == "ja") {
+			"The following Japanese texts were extracted using OCR that may mix furigana into kanji (e.g., reading 漢字 as 漢か字んじ) and fragment sentences. Step 1: Strip misplaced furigana and fix grammar."
+		} else {
+			"The following $srcName texts were extracted using OCR from manga/comic speech bubbles. Step 1: Fix minor OCR artifacts."
+		}
 		
 		val input = buildJsonObject {
 			putJsonArray("texts") {
@@ -400,13 +543,10 @@ class AiFeatureManager @Inject constructor(
 				add(buildJsonObject {
 					put("role", "system")
 					put("content", """
-						You are an expert manga translator and OCR corrector. 
-						The following Japanese texts were extracted using a basic OCR tool that often mixes furigana into the kanji (e.g., reading 漢字 as 漢か字んじ) and fragments sentences.
-						
-						Step 1: Mentally strip out the misplaced furigana and fix the Japanese grammar.
-						Step 2: Translate the corrected text into natural $langName.
+						You are an expert manga translator and OCR corrector.
+						$furiganaNote
+						Step 2: Translate the corrected text into natural $langName. If an entry is already in $langName, return it unchanged.
 						Step 3: Keep the tone casual and appropriate for manga.
-						
 						Return a JSON object with a 'translations' array containing ONLY the final translated strings in the same order as the input.
 					""".trimIndent())
 				})
@@ -463,9 +603,15 @@ class AiFeatureManager @Inject constructor(
 			}
 	}
 
-	private suspend fun translateWithGroq(text: String, targetLanguage: String): String? = withContext(Dispatchers.IO) {
+	private suspend fun translateWithGroq(text: String, sourceLanguage: String, targetLanguage: String): String? = withContext(Dispatchers.IO) {
 		val apiKey = settings.groqApiKey ?: return@withContext null
+		val srcName = if (sourceLanguage == "la") "source" else getLanguageName(sourceLanguage)
 		val langName = getLanguageName(targetLanguage)
+		val furiganaNote = if (sourceLanguage == "ja") {
+			"The following Japanese text was extracted using OCR that may mix furigana into kanji (e.g., reading 漢字 as 漢か字んじ). Step 1: Strip misplaced furigana and fix grammar."
+		} else {
+			"The following $srcName text was extracted using OCR from a manga/comic speech bubble. Step 1: Fix minor OCR artifacts."
+		}
 		
 		val body = buildJsonObject {
 			put("model", "llama-3.1-8b-instant")
@@ -473,13 +619,10 @@ class AiFeatureManager @Inject constructor(
 				add(buildJsonObject {
 					put("role", "system")
 					put("content", """
-						You are an expert manga translator and OCR corrector. 
-						The following Japanese text was extracted using a basic OCR tool that often mixes furigana into the kanji (e.g., reading 漢字 as 漢か字んじ).
-						
-						Step 1: Mentally strip out the misplaced furigana and fix the Japanese grammar.
-						Step 2: Translate the corrected text into natural $langName.
+						You are an expert manga translator and OCR corrector.
+						$furiganaNote
+						Step 2: Translate the corrected text into natural $langName. If it is already in $langName, return it unchanged.
 						Step 3: Keep the tone casual and appropriate for manga.
-						
 						Only return the translated text.
 					""".trimIndent())
 				})
@@ -525,6 +668,7 @@ class AiFeatureManager @Inject constructor(
 	private fun mergeNearbyBlocks(
 		blocks: List<com.google.mlkit.vision.text.Text.TextBlock>,
 		bitmap: Bitmap,
+		preferVertical: Boolean = false,
 	): List<IntermediateBlock> {
 		if (blocks.isEmpty()) return emptyList()
 
@@ -533,10 +677,10 @@ class AiFeatureManager @Inject constructor(
 		var horizontalCount = 0
 		for (block in blocks) {
 			val rect = block.boundingBox ?: continue
-			if (rect.height() > rect.width() * 1.2f) verticalCount++
+			if (rect.height() > rect.width() * 1.15f) verticalCount++
 			else if (rect.width() > rect.height() * 1.2f) horizontalCount++
 		}
-		val isLikelyVertical = verticalCount > horizontalCount
+		val isLikelyVertical = if (verticalCount == horizontalCount) preferVertical else verticalCount > horizontalCount
 
 		val sorted = if (isLikelyVertical) {
 			blocks.sortedWith(
@@ -559,7 +703,7 @@ class AiFeatureManager @Inject constructor(
 			var isMerged = false
 			for (i in merged.indices.reversed()) {
 				val m = merged[i]
-				if (areBlocksClose(m.boundingBox, rect, isLikelyVertical) &&
+				if (areBlocksClose(m.boundingBox, rect, isLikelyVertical, bitmap.width, bitmap.height) &&
 					!hasDarkDividerBetween(m.boundingBox, rect, bitmap, isLikelyVertical)
 				) {
 					if (isLikelyVertical) {
@@ -582,55 +726,95 @@ class AiFeatureManager @Inject constructor(
 
 	/**
 	 * Samples pixels along the gap between two candidate text blocks.
-	 * If a dark speech-bubble outline or panel border sits between them, NEVER merge them.
+	 * Uses 9 evenly spaced sample lines plus a continuous-column/row check so isolated furigana
+	 * or ellipsis dots inside the SAME speech bubble never falsely split the bubble, while a true
+	 * black bubble outline or panel border reliably blocks merging.
 	 */
 	private fun hasDarkDividerBetween(r1: Rect, r2: Rect, bitmap: Bitmap, isVertical: Boolean): Boolean {
 		val w = bitmap.width
 		val h = bitmap.height
 		if (w <= 0 || h <= 0) return false
-		var darkHits = 0
+		val lumThreshold = 105.0
+		val sampleCount = 9
 		if (isVertical) {
-			val gapLeft = minOf(r1.right, r2.right)
-			val gapRight = maxOf(r1.left, r2.left)
+			val gapLeft = minOf(r1.right, r2.right).coerceIn(0, w - 1)
+			val gapRight = maxOf(r1.left, r2.left).coerceIn(0, w - 1)
 			if (gapRight <= gapLeft) return false
 			val yStart = maxOf(r1.top, r2.top).coerceIn(0, h - 1)
 			val yEnd = minOf(r1.bottom, r2.bottom).coerceIn(yStart, h - 1)
-			val sampleYs = intArrayOf(yStart + (yEnd - yStart) / 3, (yStart + yEnd) / 2, yEnd - (yEnd - yStart) / 3)
-			for (y in sampleYs) {
-				val py = y.coerceIn(0, h - 1)
-				for (x in gapLeft.coerceIn(0, w - 1)..gapRight.coerceIn(0, w - 1)) {
+			val span = yEnd - yStart
+			if (span < 6) return false
+
+			var rowHits = 0
+			for (s in 0 until sampleCount) {
+				val py = (yStart + span * s / (sampleCount - 1)).coerceIn(0, h - 1)
+				for (x in gapLeft..gapRight) {
 					val c = bitmap.getPixel(x, py)
 					val lum = 0.299 * Color.red(c) + 0.587 * Color.green(c) + 0.114 * Color.blue(c)
-					if (lum < 120.0) {
-						darkHits++
+					if (lum < lumThreshold) {
+						rowHits++
 						break
 					}
 				}
 			}
-			return darkHits >= 2
+			if (rowHits >= 7) return true
+
+			// Check for a continuous dark vertical line (panel border) spanning >= 65% of overlap
+			val stepY = (span / 24).coerceAtLeast(1)
+			val checkedRows = ((span) / stepY) + 1
+			for (x in gapLeft..gapRight) {
+				var darkInCol = 0
+				var y = yStart
+				while (y <= yEnd) {
+					val c = bitmap.getPixel(x, y)
+					val lum = 0.299 * Color.red(c) + 0.587 * Color.green(c) + 0.114 * Color.blue(c)
+					if (lum < lumThreshold) darkInCol++
+					y += stepY
+				}
+				if (darkInCol >= checkedRows * 0.65f) return true
+			}
+			return false
 		} else {
-			val gapTop = minOf(r1.bottom, r2.bottom)
-			val gapBottom = maxOf(r1.top, r2.top)
+			val gapTop = minOf(r1.bottom, r2.bottom).coerceIn(0, h - 1)
+			val gapBottom = maxOf(r1.top, r2.top).coerceIn(0, h - 1)
 			if (gapBottom <= gapTop) return false
 			val xStart = maxOf(r1.left, r2.left).coerceIn(0, w - 1)
 			val xEnd = minOf(r1.right, r2.right).coerceIn(xStart, w - 1)
-			val sampleXs = intArrayOf(xStart + (xEnd - xStart) / 3, (xStart + xEnd) / 2, xEnd - (xEnd - xStart) / 3)
-			for (x in sampleXs) {
-				val px = x.coerceIn(0, w - 1)
-				for (y in gapTop.coerceIn(0, h - 1)..gapBottom.coerceIn(0, h - 1)) {
+			val span = xEnd - xStart
+			if (span < 6) return false
+
+			var colHits = 0
+			for (s in 0 until sampleCount) {
+				val px = (xStart + span * s / (sampleCount - 1)).coerceIn(0, w - 1)
+				for (y in gapTop..gapBottom) {
 					val c = bitmap.getPixel(px, y)
 					val lum = 0.299 * Color.red(c) + 0.587 * Color.green(c) + 0.114 * Color.blue(c)
-					if (lum < 120.0) {
-						darkHits++
+					if (lum < lumThreshold) {
+						colHits++
 						break
 					}
 				}
 			}
-			return darkHits >= 2
+			if (colHits >= 7) return true
+
+			val stepX = (span / 24).coerceAtLeast(1)
+			val checkedCols = (span / stepX) + 1
+			for (y in gapTop..gapBottom) {
+				var darkInRow = 0
+				var x = xStart
+				while (x <= xEnd) {
+					val c = bitmap.getPixel(x, y)
+					val lum = 0.299 * Color.red(c) + 0.587 * Color.green(c) + 0.114 * Color.blue(c)
+					if (lum < lumThreshold) darkInRow++
+					x += stepX
+				}
+				if (darkInRow >= checkedCols * 0.65f) return true
+			}
+			return false
 		}
 	}
 
-	private fun areBlocksClose(r1: Rect, r2: Rect, isVertical: Boolean): Boolean {
+	private fun areBlocksClose(r1: Rect, r2: Rect, isVertical: Boolean, imgW: Int, imgH: Int): Boolean {
 		if (isVertical) {
 			val verticalOverlap = minOf(r1.bottom, r2.bottom) - maxOf(r1.top, r2.top)
 			val minH = minOf(r1.height(), r2.height()).coerceAtLeast(1)
@@ -641,19 +825,22 @@ class AiFeatureManager @Inject constructor(
 			if (horizontalOverlap < minW * 0.25f) return false
 		}
 
-		val avgH = (r1.height() + r2.height()) / 2f
-		val avgW = (r1.width() + r2.width()) / 2f
+		// Use the smaller (single-column / single-line) dimension rather than avg so a growing
+		// merged bubble never snowballs into grabbing separate adjacent speech bubbles.
+		val minW = minOf(r1.width(), r2.width()).coerceAtLeast(1)
+		val minH = minOf(r1.height(), r2.height()).coerceAtLeast(1)
 		
 		return if (isVertical) {
-			// Use column width (avgW) instead of tall column height (avgH) so adjacent bubbles never fuse
-			val thresholdX = (avgW * 0.70f).toInt().coerceIn(8, 28)
-			val thresholdY = (avgH * 0.08f).toInt().coerceIn(2, 10)
+			val maxCapX = (imgW * 0.045f).toInt().coerceAtLeast(36)
+			val thresholdX = (minW * 0.85f).toInt().coerceIn(10, maxCapX)
+			val thresholdY = (minH * 0.08f).toInt().coerceIn(2, 12)
 			val expanded = Rect(r1)
 			expanded.inset(-thresholdX, -thresholdY)
 			Rect.intersects(expanded, r2)
 		} else {
-			val thresholdX = (avgW * 0.08f).toInt().coerceIn(2, 10)
-			val thresholdY = (avgH * 0.70f).toInt().coerceIn(8, 28)
+			val maxCapY = (imgH * 0.035f).toInt().coerceAtLeast(32)
+			val thresholdX = (minW * 0.08f).toInt().coerceIn(2, 12)
+			val thresholdY = (minH * 0.85f).toInt().coerceIn(10, maxCapY)
 			val expanded = Rect(r1)
 			expanded.inset(-thresholdX, -thresholdY)
 			Rect.intersects(expanded, r2)
@@ -675,6 +862,117 @@ class AiFeatureManager @Inject constructor(
 		)
 	}
 
+	/**
+	 * Dynamically finds the inscribed interior of an enclosed speech bubble using MIN-of-3 parallel
+	 * rays in each cardinal direction.
+	 * - Enclosed white/black bubbles: expands generously up to the real inner border (minus margin)
+	 *   so narrow vertical Japanese text translates into comfortably sized, balanced English.
+	 * - Open white backgrounds or broken bubble outlines: stays tightly clamped to textRect so
+	 *   overlays never flood onto faces or artwork.
+	 */
+	private fun measureSafeBubbleInterior(textRect: Rect, bitmap: Bitmap, bgColor: Int): Rect {
+		val w = bitmap.width
+		val h = bitmap.height
+		if (w <= 0 || h <= 0) return Rect(textRect)
+		val bgLum = 0.299 * Color.red(bgColor) + 0.587 * Color.green(bgColor) + 0.114 * Color.blue(bgColor)
+		// Only expand inside uniform solid light/dark speech bubbles; never over textured screentones
+		if (bgLum in 65.0..200.0) return Rect(textRect)
+
+		val l = textRect.left.coerceIn(0, w - 1)
+		val t = textRect.top.coerceIn(0, h - 1)
+		val r = textRect.right.coerceIn(l + 1, w)
+		val b = textRect.bottom.coerceIn(t + 1, h)
+		val tw = (r - l).coerceAtLeast(1)
+		val th = (b - t).coerceAtLeast(1)
+		val tolerance = 48.0
+		val edgeMargin = 6
+
+		fun pixelLum(x: Int, y: Int): Double {
+			val c = bitmap.getPixel(x.coerceIn(0, w - 1), y.coerceIn(0, h - 1))
+			return 0.299 * Color.red(c) + 0.587 * Color.green(c) + 0.114 * Color.blue(c)
+		}
+
+		fun castHorizontal(dir: Int, maxDist: Int): Pair<Int, Boolean> {
+			val ys = intArrayOf(
+				(t + (th * 0.25f).toInt()).coerceIn(0, h - 1),
+				((t + b) / 2).coerceIn(0, h - 1),
+				(t + (th * 0.75f).toInt()).coerceIn(0, h - 1),
+			)
+			val startX = if (dir > 0) r else l
+			var best = maxDist
+			var wallHits = 0
+			for (y in ys) {
+				var dist = maxDist
+				for (step in 1..maxDist) {
+					val x = startX + dir * step
+					if (x < 0 || x >= w) {
+						dist = (step - 4).coerceAtLeast(0)
+						wallHits++
+						break
+					}
+					if (kotlin.math.abs(pixelLum(x, y) - bgLum) > tolerance) {
+						if (step <= 3) continue
+						dist = (step - edgeMargin).coerceAtLeast(0)
+						wallHits++
+						break
+					}
+				}
+				best = minOf(best, dist)
+			}
+			return best to (wallHits == ys.size)
+		}
+
+		fun castVertical(dir: Int, maxDist: Int): Pair<Int, Boolean> {
+			val xs = intArrayOf(
+				(l + (tw * 0.25f).toInt()).coerceIn(0, w - 1),
+				((l + r) / 2).coerceIn(0, w - 1),
+				(l + (tw * 0.75f).toInt()).coerceIn(0, w - 1),
+			)
+			val startY = if (dir > 0) b else t
+			var best = maxDist
+			var wallHits = 0
+			for (x in xs) {
+				var dist = maxDist
+				for (step in 1..maxDist) {
+					val y = startY + dir * step
+					if (y < 0 || y >= h) {
+						dist = (step - 4).coerceAtLeast(0)
+						wallHits++
+						break
+					}
+					if (kotlin.math.abs(pixelLum(x, y) - bgLum) > tolerance) {
+						if (step <= 3) continue
+						dist = (step - edgeMargin).coerceAtLeast(0)
+						wallHits++
+						break
+					}
+				}
+				best = minOf(best, dist)
+			}
+			return best to (wallHits == xs.size)
+		}
+
+		val maxX = minOf((w * 0.22f).toInt(), maxOf((tw * 2.2f).toInt(), 110))
+		val maxY = minOf((h * 0.10f).toInt(), maxOf((th * 0.45f).toInt(), 45))
+
+		val (rawLeft, hitLeft) = castHorizontal(-1, maxX)
+		val (rawRight, hitRight) = castHorizontal(1, maxX)
+		val (rawTop, hitTop) = castVertical(-1, maxY)
+		val (rawBottom, hitBottom) = castVertical(1, maxY)
+
+		val dl = if (hitLeft && hitRight) rawLeft else minOf(rawLeft, (tw * 0.20f).toInt())
+		val dr = if (hitLeft && hitRight) rawRight else minOf(rawRight, (tw * 0.20f).toInt())
+		val dt = if (hitTop && hitBottom) rawTop else minOf(rawTop, (th * 0.12f).toInt())
+		val db = if (hitTop && hitBottom) rawBottom else minOf(rawBottom, (th * 0.12f).toInt())
+
+		return Rect(
+			(l - dl).coerceAtLeast(0),
+			(t - dt).coerceAtLeast(0),
+			(r + dr).coerceAtMost(w),
+			(b + db).coerceAtMost(h),
+		)
+	}
+
 	private fun detectBubbleBounds(textRect: Rect, bitmap: Bitmap): Rect {
 		return tightTextBounds(textRect, bitmap.width, bitmap.height)
 	}
@@ -687,11 +985,11 @@ class AiFeatureManager @Inject constructor(
 		
 		val canvas = android.graphics.Canvas(bmOut)
 		val paint = android.graphics.Paint()
-		// Refined contrast matrix: moderate scale, smaller offset
+		// Balanced contrast matrix: sharpens gray/faint hand-lettered manga text without crushing thin kana strokes
 		val colorMatrix = android.graphics.ColorMatrix(floatArrayOf(
-			1.8f, 0f, 0f, 0f, -60f,
-			0f, 1.8f, 0f, 0f, -60f,
-			0f, 0f, 1.8f, 0f, -60f,
+			1.55f, 0f, 0f, 0f, -35f,
+			0f, 1.55f, 0f, 0f, -35f,
+			0f, 0f, 1.55f, 0f, -35f,
 			0f, 0f, 0f, 1f, 0f
 		))
 		paint.colorFilter = android.graphics.ColorMatrixColorFilter(colorMatrix)
@@ -773,5 +1071,6 @@ class AiFeatureManager @Inject constructor(
 data class TranslatedBlock(
 	val text: String,
 	val boundingBox: RectF,
+	val fitBounds: RectF = boundingBox,
 	val backgroundColor: Int = Color.WHITE
 )
