@@ -191,21 +191,23 @@ class ReaderActivity :
         screenOrientationHelper.applySettings()
         viewModel.isBookmarkAdded.observe(this) { viewBinding.actionsView.isBookmarkAdded = it }
         imageUpscalerEngine.progress.observe(this) { up ->
-            val container = viewBinding.layoutUpscaleProgress
+            val container = viewBinding.layoutUpscaleProgress ?: return@observe
+            val statusView = viewBinding.textViewUpscaleStatus
+            val wavyView = viewBinding.progressUpscaleWavy
             if (up.isActive && settings.aiUpscalingEnabled) {
                 val label = when (up.phase) {
                     ImageUpscalerEngine.Phase.SAVING -> getString(R.string.ai_upscaling_saving, up.pageIndex + 1)
                     else -> getString(R.string.ai_upscaling_page, up.pageIndex + 1, up.percent)
                 }
-                viewBinding.textViewUpscaleStatus.text = label
-                viewBinding.progressUpscaleWavy.progress = up.percent / 100f
+                statusView?.text = label
+                wavyView?.progress = up.percent / 100f
                 if (!container.isVisible) {
                     container.alpha = 0f
                     container.isVisible = true
                     container.animate().alpha(1f).setDuration(180L).start()
                 }
             } else if (container.isVisible) {
-                viewBinding.progressUpscaleWavy.progress = 1f
+                wavyView?.progress = 1f
                 container.animate().alpha(0f).setDuration(240L).withEndAction {
                     container.isVisible = false
                 }.start()

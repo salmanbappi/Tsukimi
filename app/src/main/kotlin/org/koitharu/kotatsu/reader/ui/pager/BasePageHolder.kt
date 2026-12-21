@@ -301,7 +301,7 @@ abstract class BasePageHolder<B : ViewBinding>(
 			is PageState.Loaded -> {
 				bindingInfo.textViewStatus.setText(R.string.preparing_)
 				applyMask(state.mask)
-				val srcUri = state.source.uri
+				val srcUri = (state.source as? ImageSource.Uri)?.uri
 				lastLoadedSourceUri = srcUri
 				val cachedUpscaled = if (appSettings.aiUpscalingEnabled && srcUri != null) {
 					imageUpscalerEngine.getCachedFile(srcUri)
@@ -353,8 +353,7 @@ abstract class BasePageHolder<B : ViewBinding>(
 			withContext(Dispatchers.Main) {
 				if (boundData?.id == page.id && appSettings.aiUpscalingEnabled && ssiv.isReady) {
 					upscaledPageId = page.id
-					val prevState = ssiv.getState()
-					ssiv.setImage(ImageSource.uri(android.net.Uri.fromFile(enhancedFile)), prevState)
+					ssiv.setImage(ImageSource.uri(android.net.Uri.fromFile(enhancedFile)))
 				}
 			}
 		}
