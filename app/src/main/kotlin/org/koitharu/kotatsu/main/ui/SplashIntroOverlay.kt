@@ -11,7 +11,6 @@ import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffXfermode
-import android.graphics.RadialGradient
 import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.SweepGradient
@@ -50,9 +49,6 @@ class SplashIntroOverlay private constructor(
 	private val maskPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
 		xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN)
 	}
-	private val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG)
-	private var cachedGlowRadius = -1f
-	private var cachedGlowShader: RadialGradient? = null
 	private val sweepMatrix = Matrix()
 	private val destRect = RectF()
 
@@ -139,31 +135,8 @@ class SplashIntroOverlay private constructor(
 		val cy = h / 2f
 		destRect.set(left, top, left + size, top + size)
 
-		// Seamless ambient moonlight halo matching windowSplashScreenAnimatedIcon at 00:00
-		val glowRadius = size * 0.78f
-		if (cachedGlowShader == null || cachedGlowRadius != glowRadius) {
-			cachedGlowRadius = glowRadius
-			cachedGlowShader = RadialGradient(
-				cx,
-				cy,
-				glowRadius,
-				intArrayOf(
-					Color.argb(46, 214, 228, 255),
-					Color.argb(18, 214, 228, 255),
-					Color.argb(0, 214, 228, 255),
-				),
-				floatArrayOf(0f, 0.45f, 1f),
-				Shader.TileMode.CLAMP,
-			)
-			glowPaint.shader = cachedGlowShader
-		}
-		// Gently pulse the mist as the moon sweeps in, then settle softly behind the finished mark
-		val breathT = (timelineMs / 1600f).coerceIn(0f, 1f)
-		glowPaint.alpha = (255 * (0.88f + 0.12f * kotlin.math.sin(breathT * Math.PI).toFloat())).toInt().coerceIn(0, 255)
-		canvas.drawCircle(cx, cy, glowRadius, glowPaint)
-
-		// Stage 1: Crescent moon arc sweeps in counter-clockwise from its top tip (0..1200ms)
-		val moonRaw = (timelineMs / 1200f).coerceIn(0f, 1f)
+		// Stage 1: Crescent moon arc sweeps in counter-clockwise from its top tip (0..950ms)
+		val moonRaw = (timelineMs / 950f).coerceIn(0f, 1f)
 		val moonT = easeOutCubic.getInterpolation(moonRaw)
 		if (moonBmp != null && moonT > 0.005f) {
 			val saved = canvas.saveLayer(destRect, null)
@@ -185,8 +158,8 @@ class SplashIntroOverlay private constructor(
 			canvas.restoreToCount(saved)
 		}
 
-		// Stage 2: Calligraphy kanji 月 brushes downward with feathered edge + subtle lift (650..1650ms)
-		val kanjiRaw = ((timelineMs - 650f) / 1000f).coerceIn(0f, 1f)
+		// Stage 2: Calligraphy kanji 月 brushes downward with feathered edge + subtle lift (480..1250ms)
+		val kanjiRaw = ((timelineMs - 480f) / 770f).coerceIn(0f, 1f)
 		val kanjiT = easeOutCubic.getInterpolation(kanjiRaw)
 		if (kanjiBmp != null && kanjiT > 0.005f) {
 			val lift = (1f - kanjiT) * (size * 0.035f)
@@ -211,8 +184,8 @@ class SplashIntroOverlay private constructor(
 			canvas.restoreToCount(saved)
 		}
 
-		// Stage 3: Hanko seal stamps into place with subtle overshoot settle (1500..2000ms)
-		val sealRaw = ((timelineMs - 1500f) / 500f).coerceIn(0f, 1f)
+		// Stage 3: Hanko seal stamps into place with subtle overshoot settle (1100..1520ms)
+		val sealRaw = ((timelineMs - 1100f) / 420f).coerceIn(0f, 1f)
 		if (sealBmp != null && sealRaw > 0.005f) {
 			val sT = sealOvershoot.getInterpolation(sealRaw)
 			val sealScale = 1.42f - 0.42f * sT
@@ -227,8 +200,8 @@ class SplashIntroOverlay private constructor(
 	}
 
 	companion object {
-		private const val TOTAL_ANIM_MS = 2850L
-		private const val EXIT_FADE_MS = 480L
+		private const val TOTAL_ANIM_MS = 2350L
+		private const val EXIT_FADE_MS = 380L
 		private const val MAX_FRAME_DELTA_MS = 32L
 		private var hasPlayedInProcess = false
 
