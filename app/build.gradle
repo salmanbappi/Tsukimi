@@ -39,6 +39,7 @@ android {
 
     defaultConfig {
         applicationId 'com.tsukimi.app'
+        manifestPlaceholders = [appLinkHost: "tsukimi.app"]
         minSdk 23
         targetSdk 36
         versionCode 1151
