@@ -95,8 +95,12 @@ class WrapActivity : AppCompatActivity() {
 
 	override fun finish() {
 		super.finish()
-		@Suppress("DEPRECATION")
-		overridePendingTransition(0, android.R.anim.fade_out)
+		if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+			overrideActivityTransition(OVERRIDE_TRANSITION_CLOSE, 0, android.R.anim.fade_out)
+		} else {
+			@Suppress("DEPRECATION")
+			overridePendingTransition(0, android.R.anim.fade_out)
+		}
 	}
 
 	companion object {

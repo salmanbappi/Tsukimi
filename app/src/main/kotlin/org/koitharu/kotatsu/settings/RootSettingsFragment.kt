@@ -1,12 +1,8 @@
 package org.koitharu.kotatsu.settings
 
-import android.graphics.drawable.GradientDrawable
-import android.graphics.drawable.LayerDrawable
 import android.os.Bundle
 import android.view.View
 import androidx.annotation.StringRes
-import androidx.core.content.ContextCompat
-import androidx.core.graphics.drawable.DrawableCompat
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.preference.Preference
@@ -15,7 +11,6 @@ import org.koitharu.kotatsu.BuildConfig
 import org.koitharu.kotatsu.R
 import org.koitharu.kotatsu.core.nav.router
 import org.koitharu.kotatsu.core.prefs.AppSettings
-import org.koitharu.kotatsu.core.prefs.ColorScheme
 import org.koitharu.kotatsu.wrap.domain.WrapAvailability
 import org.koitharu.kotatsu.core.ui.BasePreferenceFragment
 import org.koitharu.kotatsu.core.util.ext.addMenuProvider
@@ -47,7 +42,6 @@ class RootSettingsFragment : BasePreferenceFragment(0) {
 			isVisible = false
 			title = getString(R.string.wrap_banner_title, WrapAvailability.WRAP_YEAR)
 		}
-		applyExpressiveIconBackgrounds()
 	}
 
 	override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -94,49 +88,6 @@ class RootSettingsFragment : BasePreferenceFragment(0) {
 
 	private fun bindPreferenceSummary(key: String, @StringRes vararg items: Int) {
 		findPreference<Preference>(key)?.summary = items.joinToString { getString(it) }
-	}
-
-	private fun applyExpressiveIconBackgrounds() {
-		if (settings.colorScheme != ColorScheme.EXPRESSIVE) {
-			return
-		}
-		val context = requireContext()
-		val iconColors = arrayOf(
-			KEY_WRAP to R.color.settings_icon_suggestions,
-			"reader" to R.color.settings_icon_reader,
-			"appearance" to R.color.settings_icon_appearance,
-			AppSettings.KEY_REMOTE_SOURCES to R.color.settings_icon_sources,
-			AppSettings.KEY_SUGGESTIONS to R.color.settings_icon_suggestions,
-			"tracker" to R.color.settings_icon_tracker,
-			"downloads" to R.color.settings_icon_downloads,
-			"userdata" to R.color.settings_icon_backup,
-			"accounts" to R.color.settings_icon_services,
-			"community" to R.color.settings_icon_community,
-			"notifications" to R.color.settings_icon_notifications,
-			"privacy" to R.color.settings_icon_privacy,
-			"network" to R.color.settings_icon_network,
-			"about" to R.color.settings_icon_about,
-		)
-		val density = resources.displayMetrics.density
-		val size = (40f * density).toInt()
-		val iconInset = (8f * density).toInt()
-		val foregroundColor = ContextCompat.getColor(context, android.R.color.white)
-
-		iconColors.forEach { (key, backgroundColorRes) ->
-			val preference = findPreference<Preference>(key) ?: return@forEach
-			val icon = preference.icon ?: return@forEach
-			val background = GradientDrawable().apply {
-				shape = GradientDrawable.OVAL
-				setColor(ContextCompat.getColor(context, backgroundColorRes))
-				setSize(size, size)
-			}
-			val foreground = DrawableCompat.wrap(icon.mutate()).also {
-				DrawableCompat.setTint(it, foregroundColor)
-			}
-			preference.icon = LayerDrawable(arrayOf(background, foreground)).apply {
-				setLayerInset(1, iconInset, iconInset, iconInset, iconInset)
-			}
-		}
 	}
 
 	private companion object {

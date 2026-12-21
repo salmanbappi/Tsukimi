@@ -129,6 +129,7 @@ class AiFeatureManager @Inject constructor(
 			} finally {
 				translator.close()
 			}
+			Unit
 		}.onFailure { e ->
 			Log.e("AiFeatureManager", "ML Kit model download failed", e)
 		}

@@ -58,9 +58,13 @@ class SearchMenuProvider(
 				kind = newKind,
 				contentFilter = viewModel.contentFilter.value,
 			)
-			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+				activity.overrideActivityTransition(android.app.Activity.OVERRIDE_TRANSITION_OPEN, android.R.anim.fade_in, android.R.anim.fade_out, 0)
+			} else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+				@Suppress("DEPRECATION")
 				activity.overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out, 0)
 			} else {
+				@Suppress("DEPRECATION")
 				activity.overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
 			}
 			activity.finishAfterTransition()

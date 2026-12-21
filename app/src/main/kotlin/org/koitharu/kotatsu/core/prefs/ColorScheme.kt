@@ -30,7 +30,7 @@ enum class ColorScheme(
 
 		val default: ColorScheme
 			get() = if (DynamicColors.isDynamicColorAvailable()) {
-				EXPRESSIVE
+				MONET
 			} else {
 				DEFAULT
 			}
