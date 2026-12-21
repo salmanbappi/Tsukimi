@@ -192,14 +192,16 @@ class AiFeatureManager @Inject constructor(
 				Math.min(1f, maxDim.toFloat() / Math.max(bitmap.width, bitmap.height))
 			} else 1f
 			
-			val ocrBitmap = if (ocrScale < 1f) {
+			val cleanOcrSource = if (ocrScale < 1f) {
 				val targetW = (bitmap.width * ocrScale).toInt().coerceAtLeast(1)
 				val targetH = (bitmap.height * ocrScale).toInt().coerceAtLeast(1)
-				val scaled = Bitmap.createScaledBitmap(bitmap, targetW, targetH, true)
-				enhanceForOcr(scaled)
+				Bitmap.createScaledBitmap(bitmap, targetW, targetH, true)
 			} else {
-				enhanceForOcr(bitmap.copy(bitmap.config ?: Bitmap.Config.ARGB_8888, true))
+				bitmap
 			}
+			val ocrBitmap = enhanceForOcr(
+				cleanOcrSource.copy(cleanOcrSource.config ?: Bitmap.Config.ARGB_8888, true)
+			)
 
 			val sourceLang = settings.aiSourceLang
 			val mlKitSource = toMlKitLanguage(sourceLang)
@@ -270,7 +272,7 @@ class AiFeatureManager @Inject constructor(
 
 						if (translatedText.isNullOrBlank()) return@async null
 
-						val bubbleRect = detectBubbleBounds(it.boundingBox, ocrBitmap)
+						val bubbleRect = tightTextBounds(it.boundingBox, ocrBitmap.width, ocrBitmap.height)
 						
 						// Map back to captured bitmap coordinates
 						val rectInBitmap = RectF(
@@ -330,7 +332,8 @@ class AiFeatureManager @Inject constructor(
 				}
 			} finally {
 				mlKitTranslator?.close()
-				if (ocrBitmap != bitmap && ocrBitmap.width > 1) ocrBitmap.recycle()
+				if (cleanOcrSource != bitmap && !cleanOcrSource.isRecycled) cleanOcrSource.recycle()
+				if (ocrBitmap != bitmap && !ocrBitmap.isRecycled) ocrBitmap.recycle()
 				globalMutex.withLock {
 					translationMutexes.remove(pageKey)
 				}
@@ -608,94 +611,23 @@ class AiFeatureManager @Inject constructor(
 		}
 	}
 	
+	/**
+	 * Tightly wraps the OCR text bounding box with a small padding strictly to cover original
+	 * strokes without bleeding across speech bubble borders, faces, or neighboring panels.
+	 */
+	private fun tightTextBounds(textRect: Rect, imgW: Int, imgH: Int): Rect {
+		val padX = (textRect.width() * 0.12f).toInt().coerceIn(6, 16)
+		val padY = (textRect.height() * 0.08f).toInt().coerceIn(6, 14)
+		return Rect(
+			(textRect.left - padX).coerceAtLeast(0),
+			(textRect.top - padY).coerceAtLeast(0),
+			(textRect.right + padX).coerceAtMost(imgW),
+			(textRect.bottom + padY).coerceAtMost(imgH),
+		)
+	}
+
 	private fun detectBubbleBounds(textRect: Rect, bitmap: Bitmap): Rect {
-		try {
-			val width = bitmap.width
-			val height = bitmap.height
-			val centerX = textRect.centerX()
-			val centerY = textRect.centerY()
-
-			if (centerX !in 0 until width || centerY !in 0 until height) return textRect
-
-			// Determine local "lightness" to handle off-white pages
-			val centerPixel = bitmap.getPixel(centerX, centerY)
-			val centerLum = 0.299 * Color.red(centerPixel) + 0.587 * Color.green(centerPixel) + 0.114 * Color.blue(centerPixel)
-			val localThreshold = (centerLum * 0.92).coerceAtLeast(180.0).coerceAtMost(215.0)
-
-			// Allow bubbles to expand reasonably based on text size
-			val maxExpandX = (textRect.width() * 0.7).toInt().coerceAtMost(width / 4).coerceAtLeast(40)
-			val maxExpandY = (textRect.height() * 0.6).toInt().coerceAtMost(height / 6).coerceAtLeast(40)
-
-			fun scan(startX: Int, startY: Int, dx: Int, dy: Int, maxDist: Int): Int {
-				var x = startX
-				var y = startY
-				var dist = 0
-				var tolerance = 3 
-				var lastValidDist = 0
-				
-				while (dist < maxDist) {
-					x += dx
-					y += dy
-					if (x !in 0 until width || y !in 0 until height) break
-					
-					if (isPixelLight(bitmap, x, y, localThreshold)) {
-						dist++
-						lastValidDist = dist
-						tolerance = 3
-					} else {
-						if (tolerance > 0) {
-							dist++
-							tolerance--
-						} else {
-							break
-						}
-					}
-				}
-				return lastValidDist
-			}
-
-			// ... (scanning logic remains the same)
-
-			// Dense scanning (5 points) for better irregular bubble fitting
-			val leftDist = maxOf(
-				scan(textRect.left, textRect.top, -1, 0, maxExpandX),
-				scan(textRect.left, textRect.top + textRect.height() / 4, -1, 0, maxExpandX),
-				scan(textRect.left, centerY, -1, 0, maxExpandX),
-				scan(textRect.left, textRect.bottom - textRect.height() / 4, -1, 0, maxExpandX),
-				scan(textRect.left, textRect.bottom, -1, 0, maxExpandX)
-			)
-			val rightDist = maxOf(
-				scan(textRect.right, textRect.top, 1, 0, maxExpandX),
-				scan(textRect.right, textRect.top + textRect.height() / 4, 1, 0, maxExpandX),
-				scan(textRect.right, centerY, 1, 0, maxExpandX),
-				scan(textRect.right, textRect.bottom - textRect.height() / 4, 1, 0, maxExpandX),
-				scan(textRect.right, textRect.bottom, 1, 0, maxExpandX)
-			)
-			val topDist = maxOf(
-				scan(textRect.left, textRect.top, 0, -1, maxExpandY),
-				scan(textRect.left + textRect.width() / 4, textRect.top, 0, -1, maxExpandY),
-				scan(centerX, textRect.top, 0, -1, maxExpandY),
-				scan(textRect.right - textRect.width() / 4, textRect.top, 0, -1, maxExpandY),
-				scan(textRect.right, textRect.top, 0, -1, maxExpandY)
-			)
-			val bottomDist = maxOf(
-				scan(textRect.left, textRect.bottom, 0, 1, maxExpandY),
-				scan(textRect.left + textRect.width() / 4, textRect.bottom, 0, 1, maxExpandY),
-				scan(centerX, textRect.bottom, 0, 1, maxExpandY),
-				scan(textRect.right - textRect.width() / 4, textRect.bottom, 0, 1, maxExpandY),
-				scan(textRect.right, textRect.bottom, 0, 1, maxExpandY)
-			)
-
-			val safetyMargin = 8 // Ensure no stroke edges peek out
-			return Rect(
-				textRect.left - leftDist - safetyMargin,
-				textRect.top - topDist - safetyMargin,
-				textRect.right + rightDist + safetyMargin,
-				textRect.bottom + bottomDist + safetyMargin
-			)
-		} catch (e: Exception) {
-			return textRect
-		}
+		return tightTextBounds(textRect, bitmap.width, bitmap.height)
 	}
 
 	private fun enhanceForOcr(src: Bitmap): Bitmap {
@@ -720,38 +652,54 @@ class AiFeatureManager @Inject constructor(
 	}
 
 	private fun detectBackgroundColor(rect: Rect, bitmap: Bitmap): Int {
-		// Sample pixels just inside the detected bounds to find the bubble color
-		// AVOID the center to prevent sampling the original text itself
-		val samples = mutableListOf<Int>()
-		val insetX = (rect.width() * 0.05).toInt().coerceAtLeast(1)
-		val insetY = (rect.height() * 0.05).toInt().coerceAtLeast(1)
-		
-		try {
-			// Sample corners and mid-edges (8 points total)
-			samples.add(bitmap.getPixel(rect.left + insetX, rect.top + insetY))
-			samples.add(bitmap.getPixel(rect.right - insetX, rect.top + insetY))
-			samples.add(bitmap.getPixel(rect.left + insetX, rect.bottom - insetY))
-			samples.add(bitmap.getPixel(rect.right - insetX, rect.bottom - insetY))
-			samples.add(bitmap.getPixel(rect.centerX(), rect.top + insetY))
-			samples.add(bitmap.getPixel(rect.centerX(), rect.bottom - insetY))
-			samples.add(bitmap.getPixel(rect.left + insetX, rect.centerY()))
-			samples.add(bitmap.getPixel(rect.right - insetX, rect.centerY()))
-		} catch (e: Exception) {
-			return Color.WHITE
+		// Sample 12 perimeter points inside the tight text rect and take median luminance
+		// so a single dark hair/screentone pixel never turns a white speech bubble muddy gray.
+		val lums = mutableListOf<Double>()
+		val colors = mutableListOf<Int>()
+		val w = bitmap.width
+		val h = bitmap.height
+		val left = rect.left.coerceIn(0, (w - 1).coerceAtLeast(0))
+		val right = rect.right.coerceIn(left, (w - 1).coerceAtLeast(0))
+		val top = rect.top.coerceIn(0, (h - 1).coerceAtLeast(0))
+		val bottom = rect.bottom.coerceIn(top, (h - 1).coerceAtLeast(0))
+		val cx = (left + right) / 2
+		val cy = (top + bottom) / 2
+		val qx1 = left + (right - left) / 4
+		val qx3 = right - (right - left) / 4
+		val qy1 = top + (bottom - top) / 4
+		val qy3 = bottom - (bottom - top) / 4
+
+		val pts = listOf(
+			left to top, right to top, left to bottom, right to bottom,
+			cx to top, cx to bottom, left to cy, right to cy,
+			qx1 to top, qx3 to top, qx1 to bottom, qx3 to bottom,
+		)
+		for ((px, py) in pts) {
+			if (px !in 0 until w || py !in 0 until h) continue
+			val c = bitmap.getPixel(px, py)
+			val lum = 0.299 * Color.red(c) + 0.587 * Color.green(c) + 0.114 * Color.blue(c)
+			lums.add(lum)
+			colors.add(c)
 		}
+		if (lums.isEmpty()) return Color.WHITE
+
+		val sortedLums = lums.sorted()
+		val medianLum = sortedLums[sortedLums.size / 2]
+		// Standard manga speech bubbles are white — snap light bubbles cleanly to pure white
+		// so overlays never look like dirty gray boxes over artwork.
+		if (medianLum >= 165.0) return Color.WHITE
+		if (medianLum <= 70.0) return Color.rgb(20, 20, 24)
+
+		val lightCount = lums.count { it >= 150.0 }
+		if (lightCount >= lums.size * 0.4) return Color.WHITE
 
 		var r = 0; var g = 0; var b = 0
-		for (c in samples) {
+		for (c in colors) {
 			r += Color.red(c)
 			g += Color.green(c)
 			b += Color.blue(c)
 		}
-		r /= samples.size
-		g /= samples.size
-		b /= samples.size
-		
-		// Force 100% opacity (no transparent Japanese text leakage)
-		return Color.rgb(r, g, b)
+		return Color.rgb(r / colors.size, g / colors.size, b / colors.size)
 	}
 
 	private fun isPixelLight(bitmap: Bitmap, x: Int, y: Int, threshold: Double = 210.0): Boolean {

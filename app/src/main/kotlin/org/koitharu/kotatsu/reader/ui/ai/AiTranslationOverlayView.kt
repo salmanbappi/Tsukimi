@@ -99,21 +99,22 @@ class AiTranslationOverlayView @JvmOverloads constructor(
 			
 			if (sourceW <= 0 || sourceH <= 0) continue
 
-			// Calculate padding in source pixels (tighter for better fit)
-			val paddingX = sourceW * 0.04f
-			val paddingY = sourceH * 0.04f
-			val availableWidth = (sourceW - 2 * paddingX).toInt().coerceAtLeast(1)
-			val availableHeight = (sourceH - 2 * paddingY).toInt().coerceAtLeast(1)
+			// Tight erasure rect covers only the Japanese text bounds;
+			// the rendered pill wraps tightly around the English text itself.
+			val padX = (sourceW * 0.06f).coerceIn(4f, 14f)
+			val padY = (sourceH * 0.05f).coerceIn(4f, 12f)
+			val maxBubbleW = (sourceW * 1.45f).coerceAtLeast(sourceW)
+			val availableWidth = (maxBubbleW - 2 * padX).toInt().coerceAtLeast(1)
+			val availableHeight = (sourceH - 2 * padY).toInt().coerceAtLeast(1)
 
 			val words = text.split(Regex("\\s+"))
 			
-			// Auto-size font based on source pixels (starting at a more reasonable size)
-			var textSize = (sourceH * 0.18f).coerceAtMost(sourceW * 0.25f).coerceAtMost(40f)
+			// Auto-size font based on compact text footprint (readable without ballooning)
+			var textSize = min(sourceH * 0.28f, maxBubbleW * 0.22f).coerceIn(11f, 34f)
 			val minTextSize = 10f
 			val step = 1f
 			
 			var finalLayout: StaticLayout? = null
-			var finalYOffset = 0f
 
 			val paint = TextPaint(baseTextPaint)
 
@@ -128,14 +129,13 @@ class AiTranslationOverlayView @JvmOverloads constructor(
 
 				val builder = StaticLayout.Builder.obtain(text, 0, text.length, paint, availableWidth)
 					.setAlignment(Layout.Alignment.ALIGN_CENTER)
-					.setLineSpacing(0f, 1.0f) // Standard line spacing to prevent clipping
+					.setLineSpacing(0f, 1.05f)
 					.setIncludePad(false)
 					.setBreakStrategy(Layout.BREAK_STRATEGY_BALANCED)
 
 				val layout = builder.build()
 				if (layout.height <= availableHeight) {
 					finalLayout = layout
-					finalYOffset = (availableHeight - layout.height) / 2f
 					break
 				}
 				textSize -= step
@@ -145,32 +145,52 @@ class AiTranslationOverlayView @JvmOverloads constructor(
 				paint.textSize = minTextSize
 				finalLayout = StaticLayout.Builder.obtain(text, 0, text.length, paint, availableWidth)
 					.setAlignment(Layout.Alignment.ALIGN_CENTER)
+					.setLineSpacing(0f, 1.05f)
+					.setIncludePad(false)
 					.setBreakStrategy(Layout.BREAK_STRATEGY_BALANCED)
 					.build()
-				finalYOffset = max(0f, (availableHeight - finalLayout.height) / 2f)
 			}
 
-			// Pre-calculate text color based on background luminance
+			// Compute the tightest actual line width so short phrases ("Oh, true.", "I'm sorry.")
+			// get a compact bubble instead of a giant empty skyscraper.
+			var maxLineW = 0f
+			for (l in 0 until finalLayout.lineCount) {
+				maxLineW = max(maxLineW, finalLayout.getLineWidth(l))
+			}
+			val tightW = max(sourceW, maxLineW + 2 * padX)
+			val tightH = max(finalLayout.height + 2 * padY, min(sourceH, finalLayout.height + 4 * padY))
+			val cx = sourceRect.centerX()
+			val cy = sourceRect.centerY()
+			val fittedRect = RectF(
+				cx - tightW / 2f,
+				cy - tightH / 2f,
+				cx + tightW / 2f,
+				cy + tightH / 2f,
+			)
+			val textOffsetX = (tightW - finalLayout.width) / 2f
+			val textOffsetY = (tightH - finalLayout.height) / 2f
+
+			// Crisp high-contrast text color based on background luminance
 			val r = Color.red(block.backgroundColor)
 			val g = Color.green(block.backgroundColor)
 			val b = Color.blue(block.backgroundColor)
 			val lum = 0.299 * r + 0.587 * g + 0.114 * b
-			val textColor = if (lum > 160) Color.BLACK else Color.WHITE
+			val textColor = if (lum > 150) Color.BLACK else Color.WHITE
 			
 			finalLayout.paint.style = Paint.Style.FILL
 			finalLayout.paint.color = textColor
 
 			val picture = Picture()
-			val picCanvas = picture.beginRecording(sourceW.toInt(), sourceH.toInt())
-			picCanvas.translate(paddingX, paddingY + finalYOffset)
+			val picCanvas = picture.beginRecording(tightW.toInt().coerceAtLeast(1), tightH.toInt().coerceAtLeast(1))
+			picCanvas.translate(textOffsetX, textOffsetY)
 			finalLayout.draw(picCanvas)
 			picture.endRecording()
 
 			preparedBlocks.add(PreparedBlock(
-				sourceRect = sourceRect,
+				sourceRect = fittedRect,
 				picture = picture,
 				backgroundColor = block.backgroundColor,
-				sourceCornerRadius = min(sourceW, sourceH) * 0.20f
+				sourceCornerRadius = min(tightW, tightH) * 0.22f
 			))
 		}
 	}
