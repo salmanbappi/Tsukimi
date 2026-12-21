@@ -1,8 +1,5 @@
 package org.koitharu.kotatsu.main.ui
 
-import android.animation.Animator
-import android.animation.AnimatorListenerAdapter
-import android.animation.ValueAnimator
 import android.app.Activity
 import android.content.Context
 import android.graphics.Bitmap
@@ -18,9 +15,9 @@ import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.SweepGradient
 import android.os.Bundle
+import android.os.SystemClock
 import android.view.View
 import android.view.ViewGroup
-import android.view.animation.LinearInterpolator
 import android.view.animation.OvershootInterpolator
 import android.view.animation.PathInterpolator
 import android.widget.FrameLayout
@@ -35,6 +32,9 @@ import kotlin.math.min
  *   1. Crescent moon arc paints smoothly counter-clockwise from its top tip (SweepGradient mask).
  *   2. Calligraphy kanji 月 brushes downward with a feathered ink edge and gentle lift.
  *   3. Hanko seal stamps into place with a refined overshoot settle.
+ *
+ * Uses a clamped per-frame delta clock (max 32ms/frame) instead of wall-clock ValueAnimator
+ * so heavy MainActivity onCreate/inflation work NEVER jumps past the opening brushstrokes.
  */
 class SplashIntroOverlay private constructor(
 	context: Context,
@@ -53,10 +53,32 @@ class SplashIntroOverlay private constructor(
 	private val destRect = RectF()
 
 	private var timelineMs = 0f
-	private var animator: ValueAnimator? = null
+	private var lastFrameMs = 0L
+	private var running = false
 	private var dismissed = false
 	private val easeOutCubic = PathInterpolator(0.22f, 1f, 0.36f, 1f)
-	private val sealOvershoot = OvershootInterpolator(1.7f)
+	private val sealOvershoot = OvershootInterpolator(1.65f)
+
+	private val frameTick = object : Runnable {
+		override fun run() {
+			if (!running || dismissed) return
+			val now = SystemClock.uptimeMillis()
+			if (lastFrameMs == 0L) {
+				lastFrameMs = now
+			} else {
+				// Clamp delta so any main-thread cold-start hiccup NEVER skips the opening animation
+				val dt = (now - lastFrameMs).coerceIn(0L, MAX_FRAME_DELTA_MS)
+				lastFrameMs = now
+				timelineMs += dt.toFloat()
+			}
+			invalidate()
+			if (timelineMs >= TOTAL_ANIM_MS.toFloat()) {
+				dismiss()
+			} else {
+				postOnAnimation(this)
+			}
+		}
+	}
 
 	init {
 		setLayerType(LAYER_TYPE_HARDWARE, null)
@@ -70,29 +92,19 @@ class SplashIntroOverlay private constructor(
 	}.getOrNull()
 
 	private fun startImmediately() {
-		if (dismissed || animator != null) return
-		animator = ValueAnimator.ofFloat(0f, TOTAL_ANIM_MS.toFloat()).apply {
-			duration = TOTAL_ANIM_MS
-			interpolator = LinearInterpolator()
-			addUpdateListener { va ->
-				timelineMs = va.animatedValue as Float
-				invalidate()
-			}
-			addListener(object : AnimatorListenerAdapter() {
-				override fun onAnimationEnd(animation: Animator) {
-					dismiss()
-				}
-			})
-			start()
-		}
+		if (dismissed || running) return
+		running = true
+		lastFrameMs = 0L
+		timelineMs = 0f
 		invalidate()
+		postOnAnimation(frameTick)
 	}
 
 	private fun dismiss() {
 		if (dismissed) return
 		dismissed = true
-		animator?.cancel()
-		animator = null
+		running = false
+		removeCallbacks(frameTick)
 		animate()
 			.alpha(0f)
 			.setDuration(EXIT_FADE_MS)
@@ -104,8 +116,8 @@ class SplashIntroOverlay private constructor(
 	}
 
 	override fun onDetachedFromWindow() {
-		animator?.cancel()
-		animator = null
+		running = false
+		removeCallbacks(frameTick)
 		animate().cancel()
 		super.onDetachedFromWindow()
 	}
@@ -123,21 +135,18 @@ class SplashIntroOverlay private constructor(
 		val cy = h / 2f
 		destRect.set(left, top, left + size, top + size)
 
-		// Stage 1: Crescent moon arc sweeps in counter-clockwise from its top tip (0..800ms)
-		val moonRaw = ((timelineMs - 0f) / 800f).coerceIn(0f, 1f)
+		// Stage 1: Crescent moon arc sweeps in counter-clockwise from its top tip (0..1200ms)
+		val moonRaw = (timelineMs / 1200f).coerceIn(0f, 1f)
 		val moonT = easeOutCubic.getInterpolation(moonRaw)
 		if (moonBmp != null && moonT > 0.005f) {
 			val saved = canvas.saveLayer(destRect, null)
 			bmpPaint.alpha = 255
 			canvas.drawBitmap(moonBmp, null, destRect, bmpPaint)
 			if (moonT < 0.995f) {
-				// Flip horizontally around cx so sweep goes counter-clockwise along the crescent
 				val endPos = (moonT * 0.90f).coerceIn(0.01f, 0.98f)
 				val feather = 0.14f
 				val colors = intArrayOf(Color.WHITE, Color.WHITE, Color.TRANSPARENT, Color.TRANSPARENT)
 				val stops = floatArrayOf(0f, (endPos - feather).coerceAtLeast(0f), endPos, 1f)
-				// Draw sweep starting at the upper-right tip (300 deg / 1 o'clock), sweeping counter-clockwise
-				// across 12 -> 9 -> 6 -> 3 o'clock along the exact sumi-e crescent brushstroke.
 				val shader = SweepGradient(cx, cy, colors, stops)
 				sweepMatrix.reset()
 				sweepMatrix.setScale(-1f, 1f, cx, cy)
@@ -149,8 +158,8 @@ class SplashIntroOverlay private constructor(
 			canvas.restoreToCount(saved)
 		}
 
-		// Stage 2: Calligraphy kanji 月 brushes downward with feathered edge + subtle lift (420..1080ms)
-		val kanjiRaw = ((timelineMs - 420f) / 660f).coerceIn(0f, 1f)
+		// Stage 2: Calligraphy kanji 月 brushes downward with feathered edge + subtle lift (650..1650ms)
+		val kanjiRaw = ((timelineMs - 650f) / 1000f).coerceIn(0f, 1f)
 		val kanjiT = easeOutCubic.getInterpolation(kanjiRaw)
 		if (kanjiBmp != null && kanjiT > 0.005f) {
 			val lift = (1f - kanjiT) * (size * 0.035f)
@@ -175,12 +184,11 @@ class SplashIntroOverlay private constructor(
 			canvas.restoreToCount(saved)
 		}
 
-		// Stage 3: Hanko seal stamps into place with subtle overshoot settle (940..1320ms)
-		val sealRaw = ((timelineMs - 940f) / 380f).coerceIn(0f, 1f)
+		// Stage 3: Hanko seal stamps into place with subtle overshoot settle (1500..2000ms)
+		val sealRaw = ((timelineMs - 1500f) / 500f).coerceIn(0f, 1f)
 		if (sealBmp != null && sealRaw > 0.005f) {
 			val sT = sealOvershoot.getInterpolation(sealRaw)
 			val sealScale = 1.42f - 0.42f * sT
-			// Pivot right at the hanko seal's visual center (~0.705, 0.66)
 			val px = destRect.left + destRect.width() * 0.705f
 			val py = destRect.top + destRect.height() * 0.66f
 			canvas.save()
@@ -192,8 +200,9 @@ class SplashIntroOverlay private constructor(
 	}
 
 	companion object {
-		private const val TOTAL_ANIM_MS = 1950L
-		private const val EXIT_FADE_MS = 380L
+		private const val TOTAL_ANIM_MS = 2850L
+		private const val EXIT_FADE_MS = 480L
+		private const val MAX_FRAME_DELTA_MS = 32L
 		private var hasPlayedInProcess = false
 
 		fun attachIfNeeded(activity: Activity, savedInstanceState: Bundle?) {
