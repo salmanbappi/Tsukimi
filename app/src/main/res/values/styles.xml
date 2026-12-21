@@ -778,19 +778,16 @@
 	-->
 	<style name="ShapeAppearanceOverlay.Kotatsu.Community.Score" parent="">
 		<item name="cornerFamily">rounded</item>
-		<item name="cornerSize">50%</item>
+		<item name="cornerSize">4dp</item>
 	</style>
 
 	<style name="ShapeAppearanceOverlay.Kotatsu.Community.Comments" parent="">
 		<item name="cornerFamily">rounded</item>
-		<item name="cornerSizeTopLeft">18dp</item>
-		<item name="cornerSizeTopRight">18dp</item>
-		<item name="cornerSizeBottomRight">18dp</item>
-		<item name="cornerSizeBottomLeft">6dp</item>
+		<item name="cornerSize">4dp</item>
 	</style>
 
 	<style name="ShapeAppearanceOverlay.Kotatsu.Cover" parent="">
-		<item name="cornerSize">12dp</item>
+		<item name="cornerSize">8dp</item>
 	</style>
 
 	<style name="ShapeAppearanceOverlay.Kotatsu.Cover.Medium" parent="">
@@ -801,10 +798,9 @@
 		<item name="cornerSize">4dp</item>
 	</style>
 
-	<!-- Cover thumbnail inside the "content unavailable" dialog: rounder than a list cover so it sits
-	     comfortably against the dialog's own corner radius. -->
+	<!-- Cover thumbnail inside the "content unavailable" dialog: standard Material 8dp radius. -->
 	<style name="ShapeAppearanceOverlay.Kotatsu.Cover.Large" parent="">
-		<item name="cornerSize">20dp</item>
+		<item name="cornerSize">8dp</item>
 	</style>
 
 	<style name="ShapeAppearanceOverlay.Kotatsu.Circle" parent="">

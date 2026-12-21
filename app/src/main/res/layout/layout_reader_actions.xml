@@ -126,7 +126,6 @@
 		<com.google.android.material.button.MaterialButton
 			android:id="@+id/button_comments"
 			style="?materialIconButtonStyle"
-			app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.Kotatsu.Community.Comments"
 			android:layout_width="48dp"
 			android:layout_height="48dp"
 			android:layout_gravity="center"
