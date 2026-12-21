@@ -35,6 +35,9 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -49,6 +52,7 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
+import java.util.concurrent.TimeUnit
 import org.koitharu.kotatsu.core.model.TranslationEngine
 import org.koitharu.kotatsu.core.network.BaseHttpClient
 import org.koitharu.kotatsu.core.prefs.AppSettings
@@ -78,7 +82,17 @@ class AiFeatureManager @Inject constructor(
 ) : SharedPreferences.OnSharedPreferenceChangeListener {
 
 	private val json = Json { ignoreUnknownKeys = true }
-	private val providerClient = AiProviderClient(settings, client)
+	// Dedicated clean HTTP client without manga scraper interceptors (CloudFlareInterceptor,
+	// RateLimitInterceptor, manga CookieJar) so DeepL / Groq / OpenAI / Gemini / Anthropic
+	// API requests never stall, get rate-limited internally, or leak scraper headers.
+	private val apiClient = OkHttpClient.Builder()
+		.connectTimeout(20, TimeUnit.SECONDS)
+		.readTimeout(45, TimeUnit.SECONDS)
+		.writeTimeout(30, TimeUnit.SECONDS)
+		.build()
+	private val providerClient = AiProviderClient(settings, apiClient)
+	private val _translationErrors = MutableSharedFlow<String>(extraBufferCapacity = 4)
+	val translationErrors: SharedFlow<String> = _translationErrors.asSharedFlow()
 	private val recognizers = mutableMapOf<String, TextRecognizer>()
 	private val chapterMemories = LruCache<String, LinkedHashMap<Int, String>>(12)
 
@@ -531,29 +545,37 @@ class AiFeatureManager @Inject constructor(
 						storyMemory = storyMemory,
 						numberedImageBase64 = numberedImage,
 					)
-					if (batch?.memoryNote != null && parsedKey != null) {
+					if (batch == null) {
+						providerClient.lastErrorMessage?.let { _translationErrors.tryEmit(it) }
+					} else if (batch.memoryNote != null && parsedKey != null) {
 						saveStoryMemory(parsedKey.first, parsedKey.second, batch.memoryNote)
 					}
 					batch?.translations
 				} else null
 
+				// Batch ALL bubbles on a page into ONE DeepL request (prevents HTTP 429 burst errors
+				// and passes sibling lines as context so pronouns/tone translate accurately).
+				val deeplBatchResult = if (engine == TranslationEngine.DEEPL && candidateBlocks.isNotEmpty()) {
+					translateBatchWithDeepL(
+						texts = candidateBlocks.map { it.second },
+						sourceLanguage = sourceLang,
+						targetLanguage = targetLangNorm,
+					)
+				} else null
+
 				val translationJobs = candidateBlocks.mapIndexed { index, (it, cleanText, detectedLang) ->
 					async {
-						val translatedText = if (engine.isLlm) {
-							llmBatchResult?.get(index + 1)
-						} else try {
-							when (engine) {
-								TranslationEngine.ML_KIT -> {
-									val translator = if (isMultiLatinSource && detectedLang != null) {
-										getDynamicMlKitTranslator(detectedLang)
-									} else mlKitTranslator
-									translator?.translate(cleanText)?.await()
-								}
-								TranslationEngine.DEEPL -> translateWithDeepL(cleanText, targetLangNorm)
-								else -> null
+						val translatedText = when {
+							engine.isLlm -> llmBatchResult?.get(index + 1)
+							engine == TranslationEngine.DEEPL -> deeplBatchResult?.getOrNull(index)
+							else -> try {
+								val translator = if (isMultiLatinSource && detectedLang != null) {
+									getDynamicMlKitTranslator(detectedLang)
+								} else mlKitTranslator
+								translateWithMlKitClean(translator, cleanText, sourceLang)
+							} catch (e: Exception) {
+								null
 							}
-						} catch (e: Exception) {
-							null
 						}
 
 						if (translatedText.isNullOrBlank()) return@async null
@@ -669,31 +691,128 @@ class AiFeatureManager @Inject constructor(
 		return resolved
 	}
 
-	private suspend fun translateWithDeepL(text: String, targetLanguage: String): String? = withContext(Dispatchers.IO) {
-		val apiKey = settings.deeplApiKey ?: return@withContext null
+	/**
+	 * Normalizes manga OCR quirks specifically for ML Kit's compact offline translation model:
+	 * - Collapses elongated Japanese/Korean cries & vowels (え〜〜〜っ -> えっ, すごーーい -> すごい)
+	 * - Strips stray OCR symbols & decorative punctuation that break offline seq2seq decoding
+	 * - Splits multi-sentence bubbles on 。/！/？ so each sentence translates crisply
+	 */
+	private suspend fun translateWithMlKitClean(
+		translator: Translator?,
+		rawText: String,
+		sourceLang: String,
+	): String? {
+		if (translator == null) return null
+		val cleaned = normalizeMangaTextForMlKit(rawText, sourceLang)
+		if (cleaned.isBlank()) return null
+		if (sourceLang != "ja" && sourceLang != "zh") {
+			return translator.translate(cleaned).await()
+		}
+		// Split on sentence-ending punctuation while retaining the mark so ML Kit translates
+		// short natural sentences instead of choking on one run-on block.
+		val parts = Regex("[^。！？!?]+[。！？!?]*").findAll(cleaned)
+			.map { it.value.trim() }
+			.filter { it.isNotEmpty() }
+			.toList()
+		if (parts.size <= 1) {
+			return translator.translate(cleaned).await()
+		}
+		return parts.mapNotNull { seg ->
+			runCatching { translator.translate(seg).await()?.trim() }.getOrNull()
+		}.filter { it.isNotEmpty() }.joinToString(" ").ifBlank { null }
+	}
+
+	private fun normalizeMangaTextForMlKit(text: String, sourceLang: String): String {
+		var s = text
+			.replace(Regex("[><|_■□◆◇♥♡♪☆★○●◎「」『』]"), "")
+			.replace('〜', 'ー')
+			.replace('～', 'ー')
+			.replace("・・・", "…")
+			.replace("...", "…")
+		if (sourceLang == "ja") {
+			// Replace kanji '一' mistakenly read instead of katakana prolongation mark 'ー' between kana
+			s = s.replace(Regex("(?<=[\u3040-\u30FF])一(?=[\u3040-\u30FF])"), "ー")
+			// Collapse elongated vowels/cries (e.g., えーーーっ -> えっ, ああああ -> ああ)
+			s = s.replace(Regex("ー{2,}"), "ー")
+			s = s.replace(Regex("([あ-んア-ン])\\1{2,}"), "$1$1")
+			s = s.replace(Regex("…{2,}"), "…")
+			s = s.replace(Regex("[、]{2,}"), "、")
+			// Remove trailing lone ASCII artifact characters (e.g. "w" misread from a swoosh)
+			s = s.replace(Regex("\\s+[a-zA-Z]$"), "")
+		}
+		return s.trim()
+	}
+
+	private suspend fun translateBatchWithDeepL(
+		texts: List<String>,
+		sourceLanguage: String,
+		targetLanguage: String,
+	): List<String>? = withContext(Dispatchers.IO) {
+		val apiKey = settings.deeplApiKey
+		if (apiKey.isNullOrBlank()) {
+			_translationErrors.tryEmit("DeepL: missing API key")
+			return@withContext null
+		}
 		val isFree = apiKey.endsWith(":fx")
 		val url = if (isFree) "https://api-free.deepl.com/v2/translate" else "https://api.deepl.com/v2/translate"
-		
-		val body = buildJsonObject {
-			putJsonArray("text") { add(text) }
-			put("target_lang", targetLanguage.uppercase())
+		val targetCode = when (val upper = targetLanguage.uppercase().substringBefore('-')) {
+			"EN" -> "EN-US"
+			"PT" -> "PT-BR"
+			else -> upper
 		}
-		
+		val sourceCode = when (sourceLanguage.lowercase().substringBefore('-')) {
+			"ja" -> "JA"
+			"ko" -> "KO"
+			"zh" -> "ZH"
+			"fr" -> "FR"
+			"es" -> "ES"
+			"de" -> "DE"
+			"it" -> "IT"
+			"ru" -> "RU"
+			"pt" -> "PT"
+			"en" -> "EN"
+			else -> null
+		}
+
+		val body = buildJsonObject {
+			putJsonArray("text") { texts.forEach { add(it) } }
+			put("target_lang", targetCode)
+			if (sourceCode != null) put("source_lang", sourceCode)
+			if (texts.size > 1) {
+				put("context", texts.joinToString(" ").take(500))
+			}
+		}
+
 		val request = Request.Builder()
 			.url(url)
 			.addHeader("Authorization", "DeepL-Auth-Key $apiKey")
-			.post(body.toString().toRequestBody("application/json".toMediaType()))
+			.post(body.toString().toRequestBody("application/json; charset=utf-8".toMediaType()))
 			.build()
-			
-			try {
-				client.newCall(request).execute().use { response ->
-					if (!response.isSuccessful) return@withContext null
-					val jsonResult = json.parseToJsonElement(response.body?.string() ?: "")
-					jsonResult.jsonObject["translations"]?.jsonArray?.get(0)?.jsonObject?.get("text")?.jsonPrimitive?.content
+
+		try {
+			apiClient.newCall(request).execute().use { response ->
+				val rawBody = response.body?.string().orEmpty()
+				if (!response.isSuccessful) {
+					val reason = when (response.code) {
+						401, 403 -> "invalid API key (check Free :fx vs Pro)"
+						456 -> "character quota exceeded"
+						429 -> "rate limited"
+						else -> rawBody.take(80).replace('\n', ' ').trim()
+					}
+					Log.w("AiFeatureManager", "DeepL HTTP ${response.code}: $reason")
+					_translationErrors.tryEmit("DeepL HTTP ${response.code}: $reason")
+					return@withContext null
 				}
-			} catch (e: Exception) {
-				null
+				val jsonResult = json.parseToJsonElement(rawBody)
+				jsonResult.jsonObject["translations"]?.jsonArray?.mapNotNull { elem ->
+					elem.jsonObject["text"]?.jsonPrimitive?.content
+				}
 			}
+		} catch (e: Exception) {
+			Log.w("AiFeatureManager", "DeepL request failed", e)
+			_translationErrors.tryEmit("DeepL error: ${e.message?.take(60) ?: "network failure"}")
+			null
+		}
 	}
 
 	private fun getLanguageName(code: String): String {
@@ -744,7 +863,7 @@ class AiFeatureManager @Inject constructor(
 
 		for (block in sorted) {
 			val rect = block.boundingBox ?: continue
-			val text = block.text
+			val text = extractCleanBlockText(block, isLikelyVertical, preferVertical)
 
 			var isMerged = false
 			for (i in merged.indices.reversed()) {
@@ -768,6 +887,37 @@ class AiFeatureManager @Inject constructor(
 			}
 		}
 		return merged
+	}
+
+	/**
+	 * Strips tiny ruby/furigana lines from a Japanese manga TextBlock using line geometry:
+	 * furigana columns sit beside main kanji columns at roughly 35-55% of the main column width
+	 * and contain only kana. Dropping them dramatically improves offline ML Kit translation.
+	 */
+	private fun extractCleanBlockText(
+		block: com.google.mlkit.vision.text.Text.TextBlock,
+		isVertical: Boolean,
+		isCjkVerticalHint: Boolean,
+	): String {
+		if (!isCjkVerticalHint || block.lines.size <= 1) return block.text
+		val lineThicknesses = block.lines.mapNotNull { line ->
+			val b = line.boundingBox ?: return@mapNotNull null
+			(if (isVertical) b.width() else b.height()).takeIf { it > 0 }
+		}
+		val maxThickness = lineThicknesses.maxOrNull() ?: return block.text
+		val furiganaCutoff = maxThickness * 0.58f
+		val kept = block.lines.filter { line ->
+			val b = line.boundingBox ?: return@filter true
+			val thickness = if (isVertical) b.width() else b.height()
+			val raw = line.text.trim()
+			val isKanaOnly = raw.isNotEmpty() && raw.all { c ->
+				c in '\u3040'..'\u309F' || c in '\u30A0'..'\u30FF' || c == 'ー' || c == '・'
+			}
+			// Drop thin kana-only lines (furigana) while keeping all kanji and main-size lines
+			!(isKanaOnly && thickness < furiganaCutoff)
+		}
+		if (kept.isEmpty()) return block.text
+		return kept.joinToString(if (isVertical) "\n" else " ") { it.text }
 	}
 
 	/**

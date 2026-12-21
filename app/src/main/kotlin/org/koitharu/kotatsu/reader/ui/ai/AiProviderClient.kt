@@ -46,6 +46,10 @@ class AiProviderClient(
 		val fetchedAtMs: Long,
 	)
 
+	@Volatile
+	var lastErrorMessage: String? = null
+		private set
+
 	private val json = Json { ignoreUnknownKeys = true }
 	private val modelCache = ConcurrentHashMap<String, CachedModels>()
 	private val jsonMedia = "application/json; charset=utf-8".toMediaType()
@@ -230,13 +234,24 @@ class AiProviderClient(
 		storyMemory: String,
 		numberedImageBase64: String?,
 	): LlmBatchResult? = withContext(Dispatchers.IO) {
+		lastErrorMessage = null
 		if (items.isEmpty() || !engine.isLlm) return@withContext null
 		val apiKey = settings.getApiKeyForEngine(engine)
 		val baseUrl = effectiveBaseUrl(engine)
-		if (engine != TranslationEngine.CUSTOM && apiKey.isNullOrBlank()) return@withContext null
-		if (baseUrl.isBlank()) return@withContext null
+		if (engine != TranslationEngine.CUSTOM && apiKey.isNullOrBlank()) {
+			lastErrorMessage = "${engine.name}: missing API key"
+			return@withContext null
+		}
+		if (baseUrl.isBlank()) {
+			lastErrorMessage = "${engine.name}: missing base URL"
+			return@withContext null
+		}
 
-		var model = resolveActiveModel(engine) ?: return@withContext null
+		var model = resolveActiveModel(engine)
+		if (model.isNullOrBlank()) {
+			lastErrorMessage = "${engine.name}: could not fetch models (check API key/URL)"
+			return@withContext null
+		}
 		val useImageInitially = settings.isAiVisionModeEnabled && !numberedImageBase64.isNullOrBlank()
 
 		val systemPrompt = buildSystemPrompt(
@@ -350,11 +365,14 @@ class AiProviderClient(
 		systemPrompt: String,
 		userJson: String,
 		imageBase64: String?,
+		useResponseFormat: Boolean = true,
 	): RequestAttempt {
 		val url = if (baseUrl.endsWith("/chat/completions")) baseUrl else "$baseUrl/chat/completions"
 		val body = buildJsonObject {
 			put("model", model)
-			put("response_format", buildJsonObject { put("type", "json_object") })
+			if (useResponseFormat) {
+				put("response_format", buildJsonObject { put("type", "json_object") })
+			}
 			putJsonArray("messages") {
 				add(buildJsonObject {
 					put("role", "system")
@@ -391,17 +409,45 @@ class AiProviderClient(
 		if (!apiKey.isNullOrBlank()) {
 			reqBuilder.addHeader("Authorization", "Bearer $apiKey")
 		}
+		if (baseUrl.contains("openrouter.ai", ignoreCase = true)) {
+			reqBuilder.addHeader("HTTP-Referer", "https://github.com/salmanbappi/Tsukimi")
+			reqBuilder.addHeader("X-Title", "Tsukimi")
+		}
 		client.newCall(reqBuilder.build()).execute().use { resp ->
+			val rawBody = resp.body?.string().orEmpty()
 			if (!resp.isSuccessful) {
-				Log.w(TAG, "OpenAI-compat HTTP ${resp.code} for $model: ${resp.body?.string()?.take(220)}")
+				Log.w(TAG, "OpenAI-compat HTTP ${resp.code} for $model: ${rawBody.take(220)}")
+				// Many OpenAI-compatible/custom endpoints reject response_format: json_object with HTTP 400
+				if (resp.code == 400 && useResponseFormat && imageBase64.isNullOrBlank()) {
+					return callOpenAiCompatible(baseUrl, apiKey, model, systemPrompt, userJson, null, useResponseFormat = false)
+				}
+				lastErrorMessage = formatHttpError(baseUrl, resp.code, rawBody)
 				return RequestAttempt(null, resp.code)
 			}
-			val root = json.parseToJsonElement(resp.body?.string().orEmpty()).jsonObject
+			val root = json.parseToJsonElement(rawBody).jsonObject
 			val content = root["choices"]?.jsonArray?.firstOrNull()?.jsonObject
 				?.get("message")?.jsonObject?.get("content")?.jsonPrimitive?.content
 				?: return RequestAttempt(null, resp.code)
 			return RequestAttempt(parseBatchJson(content), resp.code)
 		}
+	}
+
+	private fun formatHttpError(label: String, code: Int, rawBody: String): String {
+		val host = when {
+			label.contains("groq", true) -> "Groq"
+			label.contains("openai", true) -> "OpenAI"
+			label.contains("openrouter", true) -> "OpenRouter"
+			label.contains("anthropic", true) -> "Anthropic"
+			label.contains("googleapis", true) -> "Gemini"
+			else -> "API"
+		}
+		val reason = when (code) {
+			401, 403 -> "invalid or unauthorized API key"
+			404 -> "model or endpoint not found"
+			429 -> "rate limited / quota exceeded"
+			else -> rawBody.take(80).replace('\n', ' ').trim()
+		}
+		return "$host HTTP $code: $reason"
 	}
 
 	private fun callGemini(
@@ -444,11 +490,13 @@ class AiProviderClient(
 			.post(body.toString().toRequestBody(jsonMedia))
 			.build()
 		client.newCall(req).execute().use { resp ->
+			val rawBody = resp.body?.string().orEmpty()
 			if (!resp.isSuccessful) {
-				Log.w(TAG, "Gemini HTTP ${resp.code} for $model: ${resp.body?.string()?.take(220)}")
+				Log.w(TAG, "Gemini HTTP ${resp.code} for $model: ${rawBody.take(220)}")
+				lastErrorMessage = formatHttpError(baseUrl, resp.code, rawBody)
 				return RequestAttempt(null, resp.code)
 			}
-			val root = json.parseToJsonElement(resp.body?.string().orEmpty()).jsonObject
+			val root = json.parseToJsonElement(rawBody).jsonObject
 			val content = root["candidates"]?.jsonArray?.firstOrNull()?.jsonObject
 				?.get("content")?.jsonObject?.get("parts")?.jsonArray?.firstOrNull()?.jsonObject
 				?.get("text")?.jsonPrimitive?.content
@@ -499,11 +547,13 @@ class AiProviderClient(
 			.post(body.toString().toRequestBody(jsonMedia))
 			.build()
 		client.newCall(req).execute().use { resp ->
+			val rawBody = resp.body?.string().orEmpty()
 			if (!resp.isSuccessful) {
-				Log.w(TAG, "Anthropic HTTP ${resp.code} for $model: ${resp.body?.string()?.take(220)}")
+				Log.w(TAG, "Anthropic HTTP ${resp.code} for $model: ${rawBody.take(220)}")
+				lastErrorMessage = formatHttpError(baseUrl, resp.code, rawBody)
 				return RequestAttempt(null, resp.code)
 			}
-			val root = json.parseToJsonElement(resp.body?.string().orEmpty()).jsonObject
+			val root = json.parseToJsonElement(rawBody).jsonObject
 			val content = root["content"]?.jsonArray?.firstOrNull()?.jsonObject
 				?.get("text")?.jsonPrimitive?.content
 				?: return RequestAttempt(null, resp.code)

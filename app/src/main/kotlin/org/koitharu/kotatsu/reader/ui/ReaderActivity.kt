@@ -85,6 +85,7 @@ import org.koitharu.kotatsu.reader.ui.erase.EraseController
 import org.koitharu.kotatsu.reader.ui.erase.ErasePageTarget
 import org.koitharu.kotatsu.reader.ui.pager.ReaderPage
 import org.koitharu.kotatsu.reader.ui.pager.ReaderUiState
+import org.koitharu.kotatsu.reader.ui.ai.AiFeatureManager
 import org.koitharu.kotatsu.reader.ui.tapgrid.TapGridDispatcher
 import org.koitharu.kotatsu.reader.ui.upscale.ImageUpscalerEngine
 import java.util.concurrent.TimeUnit
@@ -127,6 +128,9 @@ class ReaderActivity :
 
     @Inject
     lateinit var imageUpscalerEngine: ImageUpscalerEngine
+
+    @Inject
+    lateinit var aiFeatureManager: AiFeatureManager
 
     private val idlingDetector = IdlingDetector(TimeUnit.SECONDS.toMillis(10), this)
 
@@ -190,6 +194,13 @@ class ReaderActivity :
         idlingDetector.bindToLifecycle(this)
         screenOrientationHelper.applySettings()
         viewModel.isBookmarkAdded.observe(this) { viewBinding.actionsView.isBookmarkAdded = it }
+        aiFeatureManager.translationErrors.observe(this) { msg ->
+            if (settings.isAiTranslationEnabled) {
+                Snackbar.make(viewBinding.container, msg, Snackbar.LENGTH_LONG)
+                    .setAnchorView(viewBinding.toolbarDocked)
+                    .show()
+            }
+        }
         imageUpscalerEngine.progress.observe(this) { up ->
             val container = viewBinding.layoutUpscaleProgress ?: return@observe
             val statusView = viewBinding.textViewUpscaleStatus
