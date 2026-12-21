@@ -217,6 +217,38 @@
 			android:summary="@string/ai_translation_summary"
 			android:title="@string/ai_translation" />
 
+		<SwitchPreferenceCompat
+			android:defaultValue="false"
+			android:dependency="ai_translation_enabled"
+			android:icon="@drawable/ic_text_translate"
+			android:key="ai_auto_translate"
+			android:summary="@string/ai_auto_translate_summary"
+			android:title="@string/ai_auto_translate" />
+
+		<ListPreference
+			android:defaultValue="ML_KIT"
+			android:dependency="ai_translation_enabled"
+			android:entries="@array/ai_engine_entries"
+			android:entryValues="@array/ai_engine_values"
+			android:icon="@drawable/ic_text_translate"
+			android:key="ai_translation_engine"
+			android:title="@string/ai_engine"
+			app:useSimpleSummaryProvider="true" />
+
+		<EditTextPreference
+			android:dependency="ai_translation_enabled"
+			android:icon="@drawable/ic_text_translate"
+			android:key="ai_translation_groq_key"
+			android:title="@string/ai_groq_api_key"
+			app:useSimpleSummaryProvider="true" />
+
+		<EditTextPreference
+			android:dependency="ai_translation_enabled"
+			android:icon="@drawable/ic_text_translate"
+			android:key="ai_translation_deepl_key"
+			android:title="@string/ai_deepl_api_key"
+			app:useSimpleSummaryProvider="true" />
+
 		<ListPreference
 			android:defaultValue="ja"
 			android:dependency="ai_translation_enabled"

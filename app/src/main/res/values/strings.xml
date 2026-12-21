@@ -1272,6 +1272,20 @@ Optional — skip it and you appear as anon.</string>
 	<string name="ai_translation">AI Live Translation</string>
 	<string name="ai_translation_summary">Translate manga text on screen in real-time</string>
 	<string name="ai_engine">Translation Engine</string>
+	<string name="ai_auto_translate">Auto-Translate Pages</string>
+	<string name="ai_auto_translate_summary">Automatically translate each page as you read</string>
+	<string name="ai_groq_api_key">Groq API Key</string>
+	<string name="ai_deepl_api_key">DeepL API Key</string>
+	<string-array name="ai_engine_entries">
+		<item>Local Model (ML Kit)</item>
+		<item>DeepL API</item>
+		<item>Groq AI API</item>
+	</string-array>
+	<string-array name="ai_engine_values" translatable="false">
+		<item>ML_KIT</item>
+		<item>DEEPL</item>
+		<item>GROQ</item>
+	</string-array>
 	<string name="ai_source_lang">OCR Source Language</string>
 	<string name="ai_target_lang">Target Language</string>
 	<string-array name="ai_source_lang_entries">
