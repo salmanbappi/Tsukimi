@@ -295,21 +295,21 @@ class AiProviderClient(
 		storyMemory: String,
 	): String {
 		val furiganaHint = if (isJapaneseSource) {
-			"Strip misplaced furigana mixed into kanji and fix vertical OCR splits."
+			"Ignore furigana beside kanji and mentally rejoin vertical columns."
 		} else {
 			"Fix minor OCR artifacts."
 		}
 		val visionHint = if (hasImage) {
-			"The attached grayscale manga page has numbered markers (1, 2, ...) matching each item id `i`. Use the speaker's face, gender, expression, bubble tail, and scene to pick exact pronouns, tone, and meaning."
+			"IMAGE-FIRST MODE: The attached grayscale manga page has red numbered badges (1, 2, ...) matching each item id `i`. Read the ACTUAL $sourceLanguageName text directly inside the speech bubble beside badge `i` in the image—treat the supplied `t` OCR text ONLY as a noisy fallback hint (OCR frequently misreads kanji and mixes furigana). Use the speaker's face, gender, expression, held objects, bubble tail, and scene to determine exact meaning (for example, これやる while handing something over means \"Here, take this\", not \"I'll do it\")."
 		} else {
-			"Infer speaker tone and pronouns from dialogue flow."
+			"Infer speaker tone, gender, and pronouns from dialogue flow."
 		}
 		val memorySection = if (storyMemory.isNotBlank()) {
 			"\nPrior story context (names/pronouns/scene):\n$storyMemory"
 		} else ""
 
 		return buildString {
-			append("You are an expert manga translator. Translate $sourceLanguageName dialogue into natural, concise $targetLanguageName suitable for speech bubbles. ")
+			append("You are an expert manga localizer. Translate $sourceLanguageName dialogue into natural, idiomatic, spoken $targetLanguageName that reads like professional comic lettering—never stiff word-for-word phrasing. Keep lines concise to fit inside speech bubbles. ")
 			append(furiganaHint)
 			append(' ')
 			append(visionHint)
@@ -372,7 +372,7 @@ class AiProviderClient(
 								put("type", "image_url")
 								put("image_url", buildJsonObject {
 									put("url", "data:image/jpeg;base64,$imageBase64")
-									put("detail", "low")
+									put("detail", "auto")
 								})
 							})
 						}

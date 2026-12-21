@@ -49,8 +49,11 @@
 				style="@style/PreferenceSummaryTextStyle"
 				android:layout_width="wrap_content"
 				android:layout_height="wrap_content"
+				android:layout_marginStart="12dp"
+				android:ellipsize="end"
+				android:maxWidth="140dp"
 				android:singleLine="true"
-				android:textAlignment="viewStart"
+				android:textAlignment="viewEnd"
 				android:textColor="?android:attr/textColorSecondary" />
 
 		</LinearLayout>

@@ -1293,8 +1293,8 @@ Optional — skip it and you appear as anon.</string>
 	<string name="ai_model_refresh_failed">Failed to fetch models — check API key or URL</string>
 	<string name="ai_vision_mode">Visual Context Analysis (Numbered Bubbles)</string>
 	<string name="ai_vision_mode_summary">Send a compact grayscale panel with numbered bubble markers so the AI sees who is speaking</string>
-	<string name="ai_context_pages">Story Context Window (Pages)</string>
-	<string name="ai_context_pages_summary">Keep compact speaker &amp; plot memory from the last %1$d pages (minimal tokens)</string>
+	<string name="ai_context_pages">Story Context Window</string>
+	<string name="ai_context_pages_summary">%1$d pages</string>
 	<string name="ai_download_model">Offline Translation Model</string>
 	<string name="ai_download_model_summary">Tap to download ML Kit offline model</string>
 	<string name="ai_model_downloaded">Downloaded and ready for offline use</string>

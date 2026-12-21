@@ -319,13 +319,13 @@ class AiFeatureManager @Inject constructor(
 	}
 
 	/**
-	 * Renders a compact grayscale JPEG (max 768px edge, quality 65%) with high-contrast numbered
-	 * marker badges (1, 2, ...) drawn beside each detected speech bubble so vision models know
-	 * exactly which character is speaking while minimizing token usage by ~85%.
+	 * Renders a sharp compact grayscale JPEG (max 1024px edge, quality 75%) with high-contrast numbered
+	 * marker badges (1, 2, ...) drawn beside each detected speech bubble so vision models can READ
+	 * the actual kanji/dialogue straight from the image and identify exactly who is speaking.
 	 */
 	private fun renderNumberedPanelJpeg(source: Bitmap, blockRects: List<Rect>): String? {
 		if (source.width <= 0 || source.height <= 0 || blockRects.isEmpty()) return null
-		val maxDim = 768
+		val maxDim = 1024
 		val scale = minOf(1f, maxDim.toFloat() / maxOf(source.width, source.height))
 		val outW = (source.width * scale).toInt().coerceAtLeast(1)
 		val outH = (source.height * scale).toInt().coerceAtLeast(1)
@@ -337,7 +337,7 @@ class AiFeatureManager @Inject constructor(
 			}
 			canvas.drawBitmap(source, null, Rect(0, 0, outW, outH), grayPaint)
 
-			val badgeRadius = (minOf(outW, outH) * 0.024f).coerceIn(11f, 20f)
+			val badgeRadius = (minOf(outW, outH) * 0.022f).coerceIn(11f, 22f)
 			val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
 				color = Color.rgb(220, 40, 40)
 				style = Paint.Style.FILL
@@ -364,7 +364,7 @@ class AiFeatureManager @Inject constructor(
 			}
 
 			val out = ByteArrayOutputStream()
-			tagged.compress(Bitmap.CompressFormat.JPEG, 65, out)
+			tagged.compress(Bitmap.CompressFormat.JPEG, 75, out)
 			Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
 		} catch (e: Exception) {
 			Log.w("AiFeatureManager", "Failed to render numbered panel image", e)
