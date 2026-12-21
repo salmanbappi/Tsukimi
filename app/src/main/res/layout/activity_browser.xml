@@ -4,34 +4,16 @@
 	xmlns:app="http://schemas.android.com/apk/res-auto"
 	xmlns:tools="http://schemas.android.com/tools"
 	android:layout_width="match_parent"
-	android:layout_height="match_parent">
-
-	<WebView
-		android:id="@+id/webView"
-		android:layout_width="0dp"
-		android:layout_height="0dp"
-		app:layout_constraintBottom_toBottomOf="parent"
-		app:layout_constraintEnd_toEndOf="parent"
-		app:layout_constraintStart_toStartOf="parent"
-		app:layout_constraintTop_toBottomOf="@id/appbar" />
-
-	<com.google.android.material.progressindicator.LinearProgressIndicator
-		android:id="@+id/progressBar"
-		android:layout_width="0dp"
-		android:layout_height="wrap_content"
-		android:indeterminate="true"
-		android:visibility="gone"
-		app:layout_constraintEnd_toEndOf="parent"
-		app:layout_constraintStart_toStartOf="parent"
-		app:layout_constraintTop_toBottomOf="@id/appbar"
-		app:trackCornerRadius="0dp"
-		tools:visibility="visible" />
+	android:layout_height="match_parent"
+	android:background="?attr/colorSurface">
 
 	<com.google.android.material.appbar.AppBarLayout
 		android:id="@+id/appbar"
 		android:layout_width="0dp"
 		android:layout_height="wrap_content"
+		android:background="?attr/colorSurface"
 		android:fitsSystemWindows="false"
+		app:elevation="0dp"
 		app:layout_constraintEnd_toEndOf="parent"
 		app:layout_constraintStart_toStartOf="parent"
 		app:layout_constraintTop_toTopOf="parent">
@@ -39,9 +21,128 @@
 		<com.google.android.material.appbar.MaterialToolbar
 			android:id="@id/toolbar"
 			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			app:layout_scrollFlags="scroll|enterAlways" />
+			android:layout_height="?attr/actionBarSize"
+			app:contentInsetStartWithNavigation="0dp"
+			app:subtitleTextAppearance="?attr/textAppearanceBodySmall"
+			app:subtitleTextColor="?attr/colorOnSurfaceVariant"
+			app:titleTextAppearance="?attr/textAppearanceTitleMedium"
+			app:titleTextColor="?attr/colorOnSurface" />
+
+		<com.google.android.material.divider.MaterialDivider
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content" />
 
 	</com.google.android.material.appbar.AppBarLayout>
+
+	<com.google.android.material.progressindicator.LinearProgressIndicator
+		android:id="@+id/progressBar"
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		android:indeterminate="true"
+		android:visibility="gone"
+		app:indicatorColor="?attr/colorPrimary"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintTop_toBottomOf="@id/appbar"
+		app:trackColor="?attr/colorSurfaceVariant"
+		app:trackCornerRadius="0dp"
+		app:trackThickness="2dp"
+		tools:visibility="visible" />
+
+	<WebView
+		android:id="@+id/webView"
+		android:layout_width="0dp"
+		android:layout_height="0dp"
+		app:layout_constraintBottom_toTopOf="@id/browser_bottom_divider"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintTop_toBottomOf="@id/appbar" />
+
+	<com.google.android.material.divider.MaterialDivider
+		android:id="@+id/browser_bottom_divider"
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		android:visibility="gone"
+		app:layout_constraintBottom_toTopOf="@id/browser_bottom_bar"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintStart_toStartOf="parent"
+		tools:visibility="visible" />
+
+	<!-- Standard Google Chrome Custom Tab style bottom action bar (56dp height, 48dp touch targets) -->
+	<LinearLayout
+		android:id="@+id/browser_bottom_bar"
+		android:layout_width="0dp"
+		android:layout_height="56dp"
+		android:background="?attr/colorSurfaceContainer"
+		android:gravity="center_vertical"
+		android:orientation="horizontal"
+		android:paddingHorizontal="8dp"
+		android:visibility="gone"
+		app:layout_constraintBottom_toBottomOf="parent"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintStart_toStartOf="parent"
+		tools:visibility="visible">
+
+		<com.google.android.material.button.MaterialButton
+			android:id="@+id/button_browser_back"
+			style="@style/Widget.Material3.Button.IconButton"
+			android:layout_width="0dp"
+			android:layout_height="48dp"
+			android:layout_weight="1"
+			android:contentDescription="@string/back"
+			app:icon="@drawable/abc_ic_ab_back_material"
+			app:iconGravity="textStart"
+			app:iconPadding="0dp"
+			app:iconTint="?attr/colorOnSurfaceVariant" />
+
+		<com.google.android.material.button.MaterialButton
+			android:id="@+id/button_browser_forward"
+			style="@style/Widget.Material3.Button.IconButton"
+			android:layout_width="0dp"
+			android:layout_height="48dp"
+			android:layout_weight="1"
+			android:contentDescription="@string/forward"
+			app:icon="@drawable/ic_arrow_forward"
+			app:iconGravity="textStart"
+			app:iconPadding="0dp"
+			app:iconTint="?attr/colorOnSurfaceVariant" />
+
+		<com.google.android.material.button.MaterialButton
+			android:id="@+id/button_browser_reload"
+			style="@style/Widget.Material3.Button.IconButton"
+			android:layout_width="0dp"
+			android:layout_height="48dp"
+			android:layout_weight="1"
+			android:contentDescription="@string/refresh"
+			app:icon="@drawable/ic_sync"
+			app:iconGravity="textStart"
+			app:iconPadding="0dp"
+			app:iconTint="?attr/colorOnSurfaceVariant" />
+
+		<com.google.android.material.button.MaterialButton
+			android:id="@+id/button_browser_share"
+			style="@style/Widget.Material3.Button.IconButton"
+			android:layout_width="0dp"
+			android:layout_height="48dp"
+			android:layout_weight="1"
+			android:contentDescription="@string/share"
+			app:icon="@drawable/ic_share_material"
+			app:iconGravity="textStart"
+			app:iconPadding="0dp"
+			app:iconTint="?attr/colorOnSurfaceVariant" />
+
+		<com.google.android.material.button.MaterialButton
+			android:id="@+id/button_browser_external"
+			style="@style/Widget.Material3.Button.IconButton"
+			android:layout_width="0dp"
+			android:layout_height="48dp"
+			android:layout_weight="1"
+			android:contentDescription="@string/open_in_browser"
+			app:icon="@drawable/ic_open_external"
+			app:iconGravity="textStart"
+			app:iconPadding="0dp"
+			app:iconTint="?attr/colorOnSurfaceVariant" />
+
+	</LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
