@@ -42,7 +42,7 @@ class DetectReaderModeUseCase @Inject constructor(
 		if (manga.isTextContent()) {
 			return defaultMode // no image to measure, and fetching the chapter here would be for nothing
 		}
-		if (!settings.isReaderModeDetectionEnabled || defaultMode == ReaderMode.WEBTOON) {
+		if (!settings.isReaderModeDetectionEnabled) {
 			return defaultMode
 		}
 		val chapter = state?.let { manga.findChapterById(it.chapterId) }
@@ -58,7 +58,8 @@ class DetectReaderModeUseCase @Inject constructor(
 		}
 		return runCatchingCancellable {
 			val isWebtoon = guessMangaIsWebtoon(repo, pages)
-			if (isWebtoon) ReaderMode.WEBTOON else defaultMode
+			val mangaFallback = if (defaultMode == ReaderMode.WEBTOON) ReaderMode.STANDARD else defaultMode
+			if (isWebtoon) ReaderMode.WEBTOON else mangaFallback
 		}.onSuccess {
 			dataRepository.saveReaderMode(manga, it)
 		}.onFailure {
@@ -67,16 +68,37 @@ class DetectReaderModeUseCase @Inject constructor(
 	}
 
 	/**
-	 * Automatic determine type of manga by page size
-	 * @return ReaderMode.WEBTOON if page is wide
+	 * Automatically determines Webtoon vs Manga by sampling up to 3 interior pages
+	 * and taking the median aspect ratio so a single cover or credits page never skews detection.
 	 */
 	private suspend fun guessMangaIsWebtoon(repository: MangaRepository, pages: List<MangaPage>): Boolean {
-		val pageIndex = (pages.size * 0.3).roundToInt()
-		val page = requireNotNull(pages.getOrNull(pageIndex)) { "No pages" }
+		val sampleIndices = if (pages.size >= 5) {
+			listOf(
+				(pages.size * 0.2).roundToInt(),
+				(pages.size * 0.5).roundToInt(),
+				(pages.size * 0.8).roundToInt(),
+			).distinct()
+		} else {
+			listOf((pages.size * 0.3).roundToInt())
+		}
+		val ratios = mutableListOf<Double>()
+		for (idx in sampleIndices) {
+			val page = pages.getOrNull(idx) ?: continue
+			val size = runCatchingCancellable { measurePageSize(repository, page) }.getOrNull() ?: continue
+			if (size.width > 0 && size.height > 0) {
+				ratios.add(size.height.toDouble() / size.width.toDouble())
+			}
+		}
+		if (ratios.isEmpty()) error("Unable to measure any page dimensions")
+		ratios.sort()
+		val medianRatio = ratios[ratios.size / 2]
+		return medianRatio >= MIN_WEBTOON_RATIO
+	}
+
+	private suspend fun measurePageSize(repository: MangaRepository, page: MangaPage): Size {
 		val url = repository.getPageUrl(page)
 		val uri = url.toUri()
-
-		val size = when {
+		return when {
 			uri.isZipUri() -> runInterruptible(Dispatchers.IO) {
 				ZipFile(uri.schemeSpecificPart).use { zip ->
 					val entry = zip.getEntry(uri.fragment)
@@ -101,7 +123,6 @@ class DetectReaderModeUseCase @Inject constructor(
 				}
 			}
 		}
-		return size.width * MIN_WEBTOON_RATIO < size.height
 	}
 
 	companion object {

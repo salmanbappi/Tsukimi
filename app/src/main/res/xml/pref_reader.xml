@@ -249,6 +249,83 @@
 			android:title="@string/ai_deepl_api_key"
 			app:useSimpleSummaryProvider="true" />
 
+		<EditTextPreference
+			android:dependency="ai_translation_enabled"
+			android:icon="@drawable/ic_text_translate"
+			android:key="ai_translation_openai_key"
+			android:title="@string/ai_openai_api_key"
+			app:useSimpleSummaryProvider="true" />
+
+		<EditTextPreference
+			android:dependency="ai_translation_enabled"
+			android:icon="@drawable/ic_text_translate"
+			android:key="ai_translation_gemini_key"
+			android:title="@string/ai_gemini_api_key"
+			app:useSimpleSummaryProvider="true" />
+
+		<EditTextPreference
+			android:dependency="ai_translation_enabled"
+			android:icon="@drawable/ic_text_translate"
+			android:key="ai_translation_anthropic_key"
+			android:title="@string/ai_anthropic_api_key"
+			app:useSimpleSummaryProvider="true" />
+
+		<EditTextPreference
+			android:dependency="ai_translation_enabled"
+			android:icon="@drawable/ic_text_translate"
+			android:key="ai_translation_openrouter_key"
+			android:title="@string/ai_openrouter_api_key"
+			app:useSimpleSummaryProvider="true" />
+
+		<EditTextPreference
+			android:dependency="ai_translation_enabled"
+			android:icon="@drawable/ic_text_translate"
+			android:key="ai_translation_custom_url"
+			android:title="@string/ai_custom_api_url"
+			app:useSimpleSummaryProvider="true" />
+
+		<EditTextPreference
+			android:dependency="ai_translation_enabled"
+			android:icon="@drawable/ic_text_translate"
+			android:key="ai_translation_custom_key"
+			android:title="@string/ai_custom_api_key"
+			app:useSimpleSummaryProvider="true" />
+
+		<ListPreference
+			android:dependency="ai_translation_enabled"
+			android:icon="@drawable/ic_auto_fix"
+			android:key="ai_translation_model"
+			android:persistent="false"
+			android:summary="@string/ai_model_auto"
+			android:title="@string/ai_model" />
+
+		<Preference
+			android:dependency="ai_translation_enabled"
+			android:icon="@drawable/ic_sync"
+			android:key="ai_refresh_models"
+			android:persistent="false"
+			android:summary="@string/ai_model_refresh_summary"
+			android:title="@string/ai_model_refresh" />
+
+		<SwitchPreferenceCompat
+			android:defaultValue="true"
+			android:dependency="ai_translation_enabled"
+			android:icon="@drawable/ic_eye"
+			android:key="ai_vision_mode"
+			android:summary="@string/ai_vision_mode_summary"
+			android:title="@string/ai_vision_mode" />
+
+		<org.koitharu.kotatsu.settings.utils.SliderPreference
+			android:dependency="ai_translation_enabled"
+			android:icon="@drawable/ic_book_page"
+			android:key="ai_context_pages"
+			android:stepSize="1"
+			android:title="@string/ai_context_pages"
+			android:valueFrom="3"
+			android:valueTo="10"
+			app:defaultValue="5"
+			app:tickVisible="true" />
+
 		<ListPreference
 			android:defaultValue="ja"
 			android:dependency="ai_translation_enabled"

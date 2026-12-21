@@ -74,6 +74,16 @@ class ReaderSettingsFragment :
 			summaryProvider = MultiSummaryProvider(R.string.disabled)
 		}
 		findPreference<SliderPreference>(AppSettings.KEY_WEBTOON_ZOOM_OUT)?.summaryProvider = PercentSummaryProvider()
+		findPreference<SliderPreference>(AppSettings.KEY_AI_CONTEXT_PAGES)?.summaryProvider = Preference.SummaryProvider<SliderPreference> { pref ->
+			getString(R.string.ai_context_pages_summary, pref.value.toInt().coerceIn(3, 10))
+		}
+		findPreference<ListPreference>(AppSettings.KEY_AI_MODEL_SELECTOR)?.setOnPreferenceChangeListener { pref, newValue ->
+			val modelId = (newValue as? String)?.trim()?.takeIf { it.isNotEmpty() }
+			settings.setSelectedModelForEngine(settings.aiTranslationEngine, modelId)
+			pref.summary = modelId ?: getString(R.string.ai_model_auto)
+			aiFeatureManager.clearCache()
+			true
+		}
 		updateReaderModeDependency()
 	}
 
@@ -106,6 +116,11 @@ class ReaderSettingsFragment :
 				true
 			}
 
+			KEY_AI_REFRESH_MODELS -> {
+				refreshAvailableModels(forceNotify = true)
+				true
+			}
+
 			else -> super.onPreferenceTreeClick(preference)
 		}
 	}
@@ -115,11 +130,21 @@ class ReaderSettingsFragment :
 			AppSettings.KEY_READER_MODE -> updateReaderModeDependency()
 			AppSettings.KEY_AI_TRANSLATION,
 			AppSettings.KEY_AI_TRANSLATION_ENGINE,
+			AppSettings.KEY_AI_TRANSLATION_GROQ_KEY,
+			AppSettings.KEY_AI_TRANSLATION_OPENAI_KEY,
+			AppSettings.KEY_AI_TRANSLATION_GEMINI_KEY,
+			AppSettings.KEY_AI_TRANSLATION_ANTHROPIC_KEY,
+			AppSettings.KEY_AI_TRANSLATION_OPENROUTER_KEY,
+			AppSettings.KEY_AI_TRANSLATION_CUSTOM_KEY,
+			AppSettings.KEY_AI_TRANSLATION_CUSTOM_URL,
 			AppSettings.KEY_AI_SOURCE_LANG,
 			AppSettings.KEY_AI_TARGET_LANG -> {
 				updateAiSettingsVisibility()
 				if (settings.isAiTranslationEnabled && settings.aiTranslationEngine == TranslationEngine.ML_KIT) {
 					refreshLocalModelStatus()
+				}
+				if (settings.isAiTranslationEnabled && settings.aiTranslationEngine.isLlm && key != AppSettings.KEY_AI_SOURCE_LANG && key != AppSettings.KEY_AI_TARGET_LANG) {
+					refreshAvailableModels(forceNotify = false)
 				}
 			}
 		}
@@ -127,7 +152,7 @@ class ReaderSettingsFragment :
 
 	private fun updateReaderModeDependency() {
 		findPreference<Preference>(AppSettings.KEY_READER_MODE_DETECT)?.run {
-			isEnabled = settings.defaultReaderMode != ReaderMode.WEBTOON
+			isEnabled = true
 		}
 	}
 
@@ -138,10 +163,78 @@ class ReaderSettingsFragment :
 			enabled && engine == TranslationEngine.GROQ
 		findPreference<Preference>(AppSettings.KEY_AI_TRANSLATION_DEEPL_KEY)?.isVisible =
 			enabled && engine == TranslationEngine.DEEPL
+		findPreference<Preference>(AppSettings.KEY_AI_TRANSLATION_OPENAI_KEY)?.isVisible =
+			enabled && engine == TranslationEngine.OPENAI
+		findPreference<Preference>(AppSettings.KEY_AI_TRANSLATION_GEMINI_KEY)?.isVisible =
+			enabled && engine == TranslationEngine.GEMINI
+		findPreference<Preference>(AppSettings.KEY_AI_TRANSLATION_ANTHROPIC_KEY)?.isVisible =
+			enabled && engine == TranslationEngine.ANTHROPIC
+		findPreference<Preference>(AppSettings.KEY_AI_TRANSLATION_OPENROUTER_KEY)?.isVisible =
+			enabled && engine == TranslationEngine.OPENROUTER
+		findPreference<Preference>(AppSettings.KEY_AI_TRANSLATION_CUSTOM_URL)?.isVisible =
+			enabled && engine == TranslationEngine.CUSTOM
+		findPreference<Preference>(AppSettings.KEY_AI_TRANSLATION_CUSTOM_KEY)?.isVisible =
+			enabled && engine == TranslationEngine.CUSTOM
+		findPreference<ListPreference>(AppSettings.KEY_AI_MODEL_SELECTOR)?.run {
+			isVisible = enabled && engine.isLlm
+			val selected = settings.getSelectedModelForEngine(engine)
+			summary = selected ?: getString(R.string.ai_model_auto)
+		}
+		findPreference<Preference>(KEY_AI_REFRESH_MODELS)?.isVisible =
+			enabled && engine.isLlm
+		findPreference<Preference>(AppSettings.KEY_AI_VISION_MODE)?.isVisible =
+			enabled && engine.isLlm
+		findPreference<Preference>(AppSettings.KEY_AI_CONTEXT_PAGES)?.isVisible =
+			enabled && engine.isLlm
 		findPreference<Preference>(KEY_AI_DOWNLOAD_LOCAL_MODEL)?.isVisible =
 			enabled && engine == TranslationEngine.ML_KIT
 		if (enabled && engine == TranslationEngine.ML_KIT) {
 			refreshLocalModelStatus()
+		} else if (enabled && engine.isLlm) {
+			refreshAvailableModels(forceNotify = false)
+		}
+	}
+
+	private fun refreshAvailableModels(forceNotify: Boolean) {
+		if (view == null) return
+		val engine = settings.aiTranslationEngine
+		if (!engine.isLlm) return
+		val modelPref = findPreference<ListPreference>(AppSettings.KEY_AI_MODEL_SELECTOR) ?: return
+		val refreshPref = findPreference<Preference>(KEY_AI_REFRESH_MODELS)
+		if (settings.getApiKeyForEngine(engine).isNullOrBlank() && engine != TranslationEngine.CUSTOM) {
+			modelPref.entries = arrayOf(getString(R.string.ai_model_auto))
+			modelPref.entryValues = arrayOf("")
+			modelPref.summary = getString(R.string.ai_model_auto)
+			return
+		}
+		if (forceNotify) {
+			refreshPref?.isEnabled = false
+			refreshPref?.setSummary(R.string.ai_model_loading)
+		}
+		viewLifecycleOwner.lifecycleScope.launch {
+			val models = aiFeatureManager.fetchAvailableModels(engine)
+			refreshPref?.isEnabled = true
+			if (models.isNotEmpty()) {
+				val entries = (listOf(getString(R.string.ai_model_auto)) + models).toTypedArray()
+				val values = (listOf("") + models).toTypedArray()
+				modelPref.entries = entries
+				modelPref.entryValues = values
+				val current = settings.getSelectedModelForEngine(engine)
+				val effectiveValue = if (current != null && models.contains(current)) current else ""
+				modelPref.value = effectiveValue
+				modelPref.summary = if (effectiveValue.isNotEmpty()) effectiveValue else getString(R.string.ai_model_auto)
+				refreshPref?.summary = getString(R.string.ai_model_refresh_done, models.size)
+				if (forceNotify) {
+					view?.let {
+						Snackbar.make(it, getString(R.string.ai_model_refresh_done, models.size), Snackbar.LENGTH_SHORT).show()
+					}
+				}
+			} else {
+				refreshPref?.setSummary(R.string.ai_model_refresh_failed)
+				if (forceNotify) {
+					view?.let { Snackbar.make(it, R.string.ai_model_refresh_failed, Snackbar.LENGTH_LONG).show() }
+				}
+			}
 		}
 	}
 
@@ -173,5 +266,6 @@ class ReaderSettingsFragment :
 
 	private companion object {
 		const val KEY_AI_DOWNLOAD_LOCAL_MODEL = "ai_download_local_model"
+		const val KEY_AI_REFRESH_MODELS = "ai_refresh_models"
 	}
 }

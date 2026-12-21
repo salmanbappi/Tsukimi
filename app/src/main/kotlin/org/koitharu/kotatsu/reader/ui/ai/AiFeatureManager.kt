@@ -3,11 +3,18 @@ package org.koitharu.kotatsu.reader.ui.ai
 import android.content.Context
 import android.content.SharedPreferences
 import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.ColorMatrix
+import android.graphics.ColorMatrixColorFilter
+import android.graphics.Paint
 import android.graphics.Rect
 import android.graphics.RectF
+import android.graphics.Typeface
+import android.util.Base64
 import android.util.Log
 import android.util.LruCache
+import java.io.ByteArrayOutputStream
 import com.google.mlkit.common.model.DownloadConditions
 import com.google.mlkit.common.model.RemoteModelManager
 import com.google.mlkit.nl.languageid.LanguageIdentification
@@ -69,7 +76,14 @@ class AiFeatureManager @Inject constructor(
 ) : SharedPreferences.OnSharedPreferenceChangeListener {
 
 	private val json = Json { ignoreUnknownKeys = true }
+	private val providerClient = AiProviderClient(settings, client)
 	private val recognizers = mutableMapOf<String, TextRecognizer>()
+	private val chapterMemories = LruCache<String, LinkedHashMap<Int, String>>(12)
+
+	suspend fun fetchAvailableModels(
+		engine: TranslationEngine,
+		forceRefresh: Boolean = true,
+	): List<String> = providerClient.fetchAvailableModels(engine, forceRefresh)
 	private val languageIdentifier by lazy {
 		LanguageIdentification.getClient(
 			LanguageIdentificationOptions.Builder()
@@ -237,9 +251,23 @@ class AiFeatureManager @Inject constructor(
 			AppSettings.KEY_AI_TRANSLATION_ENGINE,
 			AppSettings.KEY_AI_TRANSLATION_DEEPL_KEY,
 			AppSettings.KEY_AI_TRANSLATION_GROQ_KEY,
+			AppSettings.KEY_AI_TRANSLATION_OPENAI_KEY,
+			AppSettings.KEY_AI_TRANSLATION_GEMINI_KEY,
+			AppSettings.KEY_AI_TRANSLATION_ANTHROPIC_KEY,
+			AppSettings.KEY_AI_TRANSLATION_OPENROUTER_KEY,
+			AppSettings.KEY_AI_TRANSLATION_CUSTOM_KEY,
+			AppSettings.KEY_AI_TRANSLATION_CUSTOM_URL,
+			AppSettings.KEY_AI_VISION_MODE,
+			AppSettings.KEY_AI_CONTEXT_PAGES,
 			AppSettings.KEY_AI_SEAMLESS_TRANSLATION,
 			AppSettings.KEY_AI_SOURCE_LANG,
-			AppSettings.KEY_AI_TARGET_LANG -> clearCache()
+			AppSettings.KEY_AI_TARGET_LANG -> {
+				providerClient.clearModelCache()
+				clearCache()
+			}
+			else -> if (key != null && key.startsWith(AppSettings.KEY_AI_MODEL_PREFIX)) {
+				clearCache()
+			}
 		}
 	}
 
@@ -249,6 +277,101 @@ class AiFeatureManager @Inject constructor(
 
 	fun clearCache() {
 		translationCache.evictAll()
+		synchronized(chapterMemories) {
+			chapterMemories.evictAll()
+		}
+	}
+
+	private fun parsePageKey(pageKey: String): Pair<String, Int>? {
+		val sep = pageKey.lastIndexOf('_')
+		if (sep <= 0 || sep >= pageKey.lastIndex) return null
+		val chapterId = pageKey.substring(0, sep)
+		val pageIndex = pageKey.substring(sep + 1).toIntOrNull() ?: return null
+		return chapterId to pageIndex
+	}
+
+	private fun buildStoryContext(chapterId: String, currentPageIndex: Int, windowPages: Int): String {
+		val entries = synchronized(chapterMemories) {
+			val map = chapterMemories.get(chapterId) ?: return ""
+			map.entries
+				.filter { (idx, _) -> idx < currentPageIndex && idx >= currentPageIndex - windowPages }
+				.sortedBy { it.key }
+				.map { (idx, note) -> "P${idx + 1}: $note" }
+		}
+		if (entries.isEmpty()) return ""
+		val joined = entries.joinToString("\n")
+		return if (joined.length > 1200) joined.takeLast(1200) else joined
+	}
+
+	private fun saveStoryMemory(chapterId: String, pageIndex: Int, note: String) {
+		val trimmed = note.trim().take(240)
+		if (trimmed.isEmpty()) return
+		synchronized(chapterMemories) {
+			val map = chapterMemories.get(chapterId) ?: LinkedHashMap<Int, String>().also {
+				chapterMemories.put(chapterId, it)
+			}
+			map[pageIndex] = trimmed
+			while (map.size > 12) {
+				val firstKey = map.entries.firstOrNull()?.key ?: break
+				map.remove(firstKey)
+			}
+		}
+	}
+
+	/**
+	 * Renders a compact grayscale JPEG (max 768px edge, quality 65%) with high-contrast numbered
+	 * marker badges (1, 2, ...) drawn beside each detected speech bubble so vision models know
+	 * exactly which character is speaking while minimizing token usage by ~85%.
+	 */
+	private fun renderNumberedPanelJpeg(source: Bitmap, blockRects: List<Rect>): String? {
+		if (source.width <= 0 || source.height <= 0 || blockRects.isEmpty()) return null
+		val maxDim = 768
+		val scale = minOf(1f, maxDim.toFloat() / maxOf(source.width, source.height))
+		val outW = (source.width * scale).toInt().coerceAtLeast(1)
+		val outH = (source.height * scale).toInt().coerceAtLeast(1)
+		val tagged = Bitmap.createBitmap(outW, outH, Bitmap.Config.ARGB_8888)
+		return try {
+			val canvas = Canvas(tagged)
+			val grayPaint = Paint(Paint.FILTER_BITMAP_FLAG).apply {
+				colorFilter = ColorMatrixColorFilter(ColorMatrix().apply { setSaturation(0f) })
+			}
+			canvas.drawBitmap(source, null, Rect(0, 0, outW, outH), grayPaint)
+
+			val badgeRadius = (minOf(outW, outH) * 0.024f).coerceIn(11f, 20f)
+			val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+				color = Color.rgb(220, 40, 40)
+				style = Paint.Style.FILL
+			}
+			val ringPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+				color = Color.WHITE
+				style = Paint.Style.STROKE
+				strokeWidth = (badgeRadius * 0.2f).coerceAtLeast(1.5f)
+			}
+			val numPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+				color = Color.WHITE
+				textAlign = Paint.Align.CENTER
+				textSize = badgeRadius * 1.25f
+				typeface = Typeface.DEFAULT_BOLD
+			}
+			val textHalfH = (numPaint.descent() + numPaint.ascent()) / 2f
+
+			blockRects.forEachIndexed { idx, rect ->
+				val cx = (rect.left * scale).coerceIn(badgeRadius + 2f, outW - badgeRadius - 2f)
+				val cy = (rect.top * scale).coerceIn(badgeRadius + 2f, outH - badgeRadius - 2f)
+				canvas.drawCircle(cx, cy, badgeRadius, bgPaint)
+				canvas.drawCircle(cx, cy, badgeRadius, ringPaint)
+				canvas.drawText((idx + 1).toString(), cx, cy - textHalfH, numPaint)
+			}
+
+			val out = ByteArrayOutputStream()
+			tagged.compress(Bitmap.CompressFormat.JPEG, 65, out)
+			Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
+		} catch (e: Exception) {
+			Log.w("AiFeatureManager", "Failed to render numbered panel image", e)
+			null
+		} finally {
+			if (!tagged.isRecycled) tagged.recycle()
+		}
 	}
 
 	suspend fun translatePage(
@@ -386,13 +509,37 @@ class AiFeatureManager @Inject constructor(
 					Triple(block, cleanText, detectedLang)
 				}
 
-				val translatedTexts = if (engine == TranslationEngine.GROQ && candidateBlocks.size > 1) {
-					translateBatchWithGroq(candidateBlocks.map { it.second }, sourceLang, targetLangNorm)
+				val parsedKey = parsePageKey(pageKey)
+				val storyMemory = if (engine.isLlm && parsedKey != null) {
+					buildStoryContext(parsedKey.first, parsedKey.second, settings.aiContextPages)
+				} else ""
+
+				val llmBatchResult = if (engine.isLlm && candidateBlocks.isNotEmpty()) {
+					val numberedImage = if (settings.isAiVisionModeEnabled) {
+						renderNumberedPanelJpeg(cleanOcrSource, candidateBlocks.map { it.first.boundingBox })
+					} else null
+					val srcLabel = if (sourceLang == "la") "source" else getLanguageName(sourceLang)
+					val dstLabel = getLanguageName(targetLangNorm)
+					val batch = providerClient.translateBatch(
+						engine = engine,
+						sourceLanguageName = srcLabel,
+						targetLanguageName = dstLabel,
+						isJapaneseSource = sourceLang == "ja",
+						items = candidateBlocks.mapIndexed { idx, (_, text, _) -> (idx + 1) to text },
+						storyMemory = storyMemory,
+						numberedImageBase64 = numberedImage,
+					)
+					if (batch?.memoryNote != null && parsedKey != null) {
+						saveStoryMemory(parsedKey.first, parsedKey.second, batch.memoryNote)
+					}
+					batch?.translations
 				} else null
 
 				val translationJobs = candidateBlocks.mapIndexed { index, (it, cleanText, detectedLang) ->
 					async {
-						val translatedText = translatedTexts?.getOrNull(index) ?: try {
+						val translatedText = if (engine.isLlm) {
+							llmBatchResult?.get(index + 1)
+						} else try {
 							when (engine) {
 								TranslationEngine.ML_KIT -> {
 									val translator = if (isMultiLatinSource && detectedLang != null) {
@@ -401,7 +548,7 @@ class AiFeatureManager @Inject constructor(
 									translator?.translate(cleanText)?.await()
 								}
 								TranslationEngine.DEEPL -> translateWithDeepL(cleanText, targetLangNorm)
-								TranslationEngine.GROQ -> translateWithGroq(cleanText, sourceLang, targetLangNorm)
+								else -> null
 							}
 						} catch (e: Exception) {
 							null
@@ -520,62 +667,6 @@ class AiFeatureManager @Inject constructor(
 		return resolved
 	}
 
-	private suspend fun translateBatchWithGroq(texts: List<String>, sourceLanguage: String, targetLanguage: String): List<String>? = withContext(Dispatchers.IO) {
-		val apiKey = settings.groqApiKey ?: return@withContext null
-		val srcName = if (sourceLanguage == "la") "source" else getLanguageName(sourceLanguage)
-		val langName = getLanguageName(targetLanguage)
-		val furiganaNote = if (sourceLanguage == "ja") {
-			"The following Japanese texts were extracted using OCR that may mix furigana into kanji (e.g., reading 漢字 as 漢か字んじ) and fragment sentences. Step 1: Strip misplaced furigana and fix grammar."
-		} else {
-			"The following $srcName texts were extracted using OCR from manga/comic speech bubbles. Step 1: Fix minor OCR artifacts."
-		}
-		
-		val input = buildJsonObject {
-			putJsonArray("texts") {
-				texts.forEach { add(it) }
-			}
-		}
-
-		val body = buildJsonObject {
-			put("model", "llama-3.1-8b-instant")
-			put("response_format", buildJsonObject { put("type", "json_object") })
-			putJsonArray("messages") {
-				add(buildJsonObject {
-					put("role", "system")
-					put("content", """
-						You are an expert manga translator and OCR corrector.
-						$furiganaNote
-						Step 2: Translate the corrected text into natural $langName. If an entry is already in $langName, return it unchanged.
-						Step 3: Keep the tone casual and appropriate for manga.
-						Return a JSON object with a 'translations' array containing ONLY the final translated strings in the same order as the input.
-					""".trimIndent())
-				})
-				add(buildJsonObject {
-					put("role", "user")
-					put("content", input.toString())
-				})
-			}
-		}
-		
-		val request = Request.Builder()
-			.url("https://api.groq.com/openai/v1/chat/completions")
-			.addHeader("Authorization", "Bearer $apiKey")
-			.post(body.toString().toRequestBody("application/json".toMediaType()))
-			.build()
-			
-			try {
-				client.newCall(request).execute().use { response ->
-					if (!response.isSuccessful) return@withContext null
-					val jsonResult = json.parseToJsonElement(response.body?.string() ?: "")
-					val content = jsonResult.jsonObject["choices"]?.jsonArray?.get(0)?.jsonObject?.get("message")?.jsonObject?.get("content")?.jsonPrimitive?.content ?: return@withContext null
-					val batchResult = json.parseToJsonElement(content).jsonObject["translations"]?.jsonArray
-					batchResult?.map { it.jsonPrimitive.content }
-				}
-			} catch (e: Exception) {
-				null
-			}
-	}
-
 	private suspend fun translateWithDeepL(text: String, targetLanguage: String): String? = withContext(Dispatchers.IO) {
 		val apiKey = settings.deeplApiKey ?: return@withContext null
 		val isFree = apiKey.endsWith(":fx")
@@ -597,53 +688,6 @@ class AiFeatureManager @Inject constructor(
 					if (!response.isSuccessful) return@withContext null
 					val jsonResult = json.parseToJsonElement(response.body?.string() ?: "")
 					jsonResult.jsonObject["translations"]?.jsonArray?.get(0)?.jsonObject?.get("text")?.jsonPrimitive?.content
-				}
-			} catch (e: Exception) {
-				null
-			}
-	}
-
-	private suspend fun translateWithGroq(text: String, sourceLanguage: String, targetLanguage: String): String? = withContext(Dispatchers.IO) {
-		val apiKey = settings.groqApiKey ?: return@withContext null
-		val srcName = if (sourceLanguage == "la") "source" else getLanguageName(sourceLanguage)
-		val langName = getLanguageName(targetLanguage)
-		val furiganaNote = if (sourceLanguage == "ja") {
-			"The following Japanese text was extracted using OCR that may mix furigana into kanji (e.g., reading 漢字 as 漢か字んじ). Step 1: Strip misplaced furigana and fix grammar."
-		} else {
-			"The following $srcName text was extracted using OCR from a manga/comic speech bubble. Step 1: Fix minor OCR artifacts."
-		}
-		
-		val body = buildJsonObject {
-			put("model", "llama-3.1-8b-instant")
-			putJsonArray("messages") {
-				add(buildJsonObject {
-					put("role", "system")
-					put("content", """
-						You are an expert manga translator and OCR corrector.
-						$furiganaNote
-						Step 2: Translate the corrected text into natural $langName. If it is already in $langName, return it unchanged.
-						Step 3: Keep the tone casual and appropriate for manga.
-						Only return the translated text.
-					""".trimIndent())
-				})
-				add(buildJsonObject {
-					put("role", "user")
-					put("content", text)
-				})
-			}
-		}
-		
-		val request = Request.Builder()
-			.url("https://api.groq.com/openai/v1/chat/completions")
-			.addHeader("Authorization", "Bearer $apiKey")
-			.post(body.toString().toRequestBody("application/json".toMediaType()))
-			.build()
-			
-			try {
-				client.newCall(request).execute().use { response ->
-					if (!response.isSuccessful) return@withContext null
-					val jsonResult = json.parseToJsonElement(response.body?.string() ?: "")
-					jsonResult.jsonObject["choices"]?.jsonArray?.get(0)?.jsonObject?.get("message")?.jsonObject?.get("content")?.jsonPrimitive?.content?.trim()
 				}
 			} catch (e: Exception) {
 				null

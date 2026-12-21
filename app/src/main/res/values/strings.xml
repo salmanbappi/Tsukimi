@@ -1278,6 +1278,23 @@ Optional — skip it and you appear as anon.</string>
 	<string name="ai_auto_translate_summary">Automatically translate each page as you read</string>
 	<string name="ai_groq_api_key">Groq API Key</string>
 	<string name="ai_deepl_api_key">DeepL API Key</string>
+	<string name="ai_openai_api_key">OpenAI (ChatGPT) API Key</string>
+	<string name="ai_gemini_api_key">Google AI Studio (Gemini) API Key</string>
+	<string name="ai_anthropic_api_key">Anthropic (Claude) API Key</string>
+	<string name="ai_openrouter_api_key">OpenRouter API Key</string>
+	<string name="ai_custom_api_url">Custom OpenAI-Compatible Base URL</string>
+	<string name="ai_custom_api_key">Custom API Key</string>
+	<string name="ai_model">AI Model</string>
+	<string name="ai_model_auto">Auto-select best model</string>
+	<string name="ai_model_loading">Discovering models from API…</string>
+	<string name="ai_model_refresh">Refresh Models</string>
+	<string name="ai_model_refresh_summary">Query the active provider API for available models</string>
+	<string name="ai_model_refresh_done">Found %1$d available models</string>
+	<string name="ai_model_refresh_failed">Failed to fetch models — check API key or URL</string>
+	<string name="ai_vision_mode">Visual Context Analysis (Numbered Bubbles)</string>
+	<string name="ai_vision_mode_summary">Send a compact grayscale panel with numbered bubble markers so the AI sees who is speaking</string>
+	<string name="ai_context_pages">Story Context Window (Pages)</string>
+	<string name="ai_context_pages_summary">Keep compact speaker &amp; plot memory from the last %1$d pages (minimal tokens)</string>
 	<string name="ai_download_model">Offline Translation Model</string>
 	<string name="ai_download_model_summary">Tap to download ML Kit offline model</string>
 	<string name="ai_model_downloaded">Downloaded and ready for offline use</string>
@@ -1311,11 +1328,21 @@ Optional — skip it and you appear as anon.</string>
 		<item>Local Model (ML Kit)</item>
 		<item>DeepL API</item>
 		<item>Groq AI API</item>
+		<item>OpenAI (ChatGPT)</item>
+		<item>Google AI Studio (Gemini)</item>
+		<item>Anthropic (Claude)</item>
+		<item>OpenRouter (Multi-Provider)</item>
+		<item>Custom OpenAI-Compatible API</item>
 	</string-array>
 	<string-array name="ai_engine_values" translatable="false">
 		<item>ML_KIT</item>
 		<item>DEEPL</item>
 		<item>GROQ</item>
+		<item>OPENAI</item>
+		<item>GEMINI</item>
+		<item>ANTHROPIC</item>
+		<item>OPENROUTER</item>
+		<item>CUSTOM</item>
 	</string-array>
 	<string name="ai_source_lang">OCR Source Language</string>
 	<string name="ai_target_lang">Target Language</string>

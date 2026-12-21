@@ -993,12 +993,64 @@ class AppSettings @Inject constructor(@ApplicationContext context: Context) {
 		set(value) = prefs.edit { putString(KEY_AI_TRANSLATION_ENGINE, value.name) }
 
 	var groqApiKey: String?
-		get() = prefs.getString(KEY_AI_TRANSLATION_GROQ_KEY, null)
-		set(value) = prefs.edit { putString(KEY_AI_TRANSLATION_GROQ_KEY, value) }
+		get() = prefs.getString(KEY_AI_TRANSLATION_GROQ_KEY, null)?.trim()?.takeIf { it.isNotEmpty() }
+		set(value) = prefs.edit { putString(KEY_AI_TRANSLATION_GROQ_KEY, value?.trim()) }
 
 	var deeplApiKey: String?
-		get() = prefs.getString(KEY_AI_TRANSLATION_DEEPL_KEY, null)
-		set(value) = prefs.edit { putString(KEY_AI_TRANSLATION_DEEPL_KEY, value) }
+		get() = prefs.getString(KEY_AI_TRANSLATION_DEEPL_KEY, null)?.trim()?.takeIf { it.isNotEmpty() }
+		set(value) = prefs.edit { putString(KEY_AI_TRANSLATION_DEEPL_KEY, value?.trim()) }
+
+	var openAiApiKey: String?
+		get() = prefs.getString(KEY_AI_TRANSLATION_OPENAI_KEY, null)?.trim()?.takeIf { it.isNotEmpty() }
+		set(value) = prefs.edit { putString(KEY_AI_TRANSLATION_OPENAI_KEY, value?.trim()) }
+
+	var geminiApiKey: String?
+		get() = prefs.getString(KEY_AI_TRANSLATION_GEMINI_KEY, null)?.trim()?.takeIf { it.isNotEmpty() }
+		set(value) = prefs.edit { putString(KEY_AI_TRANSLATION_GEMINI_KEY, value?.trim()) }
+
+	var anthropicApiKey: String?
+		get() = prefs.getString(KEY_AI_TRANSLATION_ANTHROPIC_KEY, null)?.trim()?.takeIf { it.isNotEmpty() }
+		set(value) = prefs.edit { putString(KEY_AI_TRANSLATION_ANTHROPIC_KEY, value?.trim()) }
+
+	var openRouterApiKey: String?
+		get() = prefs.getString(KEY_AI_TRANSLATION_OPENROUTER_KEY, null)?.trim()?.takeIf { it.isNotEmpty() }
+		set(value) = prefs.edit { putString(KEY_AI_TRANSLATION_OPENROUTER_KEY, value?.trim()) }
+
+	var customApiKey: String?
+		get() = prefs.getString(KEY_AI_TRANSLATION_CUSTOM_KEY, null)?.trim()?.takeIf { it.isNotEmpty() }
+		set(value) = prefs.edit { putString(KEY_AI_TRANSLATION_CUSTOM_KEY, value?.trim()) }
+
+	var customApiBaseUrl: String?
+		get() = prefs.getString(KEY_AI_TRANSLATION_CUSTOM_URL, null)?.trim()?.trimEnd('/')?.takeIf { it.isNotEmpty() }
+		set(value) = prefs.edit { putString(KEY_AI_TRANSLATION_CUSTOM_URL, value?.trim()?.trimEnd('/')) }
+
+	fun getApiKeyForEngine(engine: TranslationEngine): String? = when (engine) {
+		TranslationEngine.GROQ -> groqApiKey
+		TranslationEngine.DEEPL -> deeplApiKey
+		TranslationEngine.OPENAI -> openAiApiKey
+		TranslationEngine.GEMINI -> geminiApiKey
+		TranslationEngine.ANTHROPIC -> anthropicApiKey
+		TranslationEngine.OPENROUTER -> openRouterApiKey
+		TranslationEngine.CUSTOM -> customApiKey
+		TranslationEngine.ML_KIT -> null
+	}
+
+	fun getSelectedModelForEngine(engine: TranslationEngine): String? =
+		prefs.getString(modelKeyForEngine(engine), null)?.trim()?.takeIf { it.isNotEmpty() }
+
+	fun setSelectedModelForEngine(engine: TranslationEngine, model: String?) {
+		prefs.edit { putString(modelKeyForEngine(engine), model?.trim()) }
+	}
+
+	fun modelKeyForEngine(engine: TranslationEngine): String = "${KEY_AI_MODEL_PREFIX}${engine.name.lowercase()}"
+
+	var isAiVisionModeEnabled: Boolean
+		get() = prefs.getBoolean(KEY_AI_VISION_MODE, true)
+		set(value) = prefs.edit { putBoolean(KEY_AI_VISION_MODE, value) }
+
+	var aiContextPages: Int
+		get() = prefs.getInt(KEY_AI_CONTEXT_PAGES, 5).coerceIn(3, 10)
+		set(value) = prefs.edit { putInt(KEY_AI_CONTEXT_PAGES, value.coerceIn(3, 10)) }
 
 	var aiSourceLang: String
 		get() = prefs.getString(KEY_AI_SOURCE_LANG, "ja") ?: "ja"
@@ -1302,6 +1354,16 @@ class AppSettings @Inject constructor(@ApplicationContext context: Context) {
 		const val KEY_AI_TRANSLATION_ENGINE = "ai_translation_engine"
 		const val KEY_AI_TRANSLATION_GROQ_KEY = "ai_translation_groq_key"
 		const val KEY_AI_TRANSLATION_DEEPL_KEY = "ai_translation_deepl_key"
+		const val KEY_AI_TRANSLATION_OPENAI_KEY = "ai_translation_openai_key"
+		const val KEY_AI_TRANSLATION_GEMINI_KEY = "ai_translation_gemini_key"
+		const val KEY_AI_TRANSLATION_ANTHROPIC_KEY = "ai_translation_anthropic_key"
+		const val KEY_AI_TRANSLATION_OPENROUTER_KEY = "ai_translation_openrouter_key"
+		const val KEY_AI_TRANSLATION_CUSTOM_KEY = "ai_translation_custom_key"
+		const val KEY_AI_TRANSLATION_CUSTOM_URL = "ai_translation_custom_url"
+		const val KEY_AI_MODEL_PREFIX = "ai_model_"
+		const val KEY_AI_MODEL_SELECTOR = "ai_translation_model"
+		const val KEY_AI_VISION_MODE = "ai_vision_mode"
+		const val KEY_AI_CONTEXT_PAGES = "ai_context_pages"
 		const val KEY_AI_SEAMLESS_TRANSLATION = "ai_seamless_translation"
 		const val KEY_AI_SOURCE_LANG = "ai_source_lang"
 		const val KEY_AI_TARGET_LANG = "ai_target_lang"
