@@ -11,6 +11,7 @@ import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffXfermode
+import android.graphics.RadialGradient
 import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.SweepGradient
@@ -49,6 +50,9 @@ class SplashIntroOverlay private constructor(
 	private val maskPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
 		xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN)
 	}
+	private val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+	private var cachedGlowRadius = -1f
+	private var cachedGlowShader: RadialGradient? = null
 	private val sweepMatrix = Matrix()
 	private val destRect = RectF()
 
@@ -134,6 +138,29 @@ class SplashIntroOverlay private constructor(
 		val cx = w / 2f
 		val cy = h / 2f
 		destRect.set(left, top, left + size, top + size)
+
+		// Seamless ambient moonlight halo matching windowSplashScreenAnimatedIcon at 00:00
+		val glowRadius = size * 0.78f
+		if (cachedGlowShader == null || cachedGlowRadius != glowRadius) {
+			cachedGlowRadius = glowRadius
+			cachedGlowShader = RadialGradient(
+				cx,
+				cy,
+				glowRadius,
+				intArrayOf(
+					Color.argb(46, 214, 228, 255),
+					Color.argb(18, 214, 228, 255),
+					Color.argb(0, 214, 228, 255),
+				),
+				floatArrayOf(0f, 0.45f, 1f),
+				Shader.TileMode.CLAMP,
+			)
+			glowPaint.shader = cachedGlowShader
+		}
+		// Gently pulse the mist as the moon sweeps in, then settle softly behind the finished mark
+		val breathT = (timelineMs / 1600f).coerceIn(0f, 1f)
+		glowPaint.alpha = (255 * (0.88f + 0.12f * kotlin.math.sin(breathT * Math.PI).toFloat())).toInt().coerceIn(0, 255)
+		canvas.drawCircle(cx, cy, glowRadius, glowPaint)
 
 		// Stage 1: Crescent moon arc sweeps in counter-clockwise from its top tip (0..1200ms)
 		val moonRaw = (timelineMs / 1200f).coerceIn(0f, 1f)
