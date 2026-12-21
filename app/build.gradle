@@ -258,7 +258,6 @@ dependencies {
     implementation libs.ssiv
     implementation libs.disk.lru.cache
     implementation libs.markwon
-    implementation libs.kizzyrpc
     implementation libs.injekt.core
     implementation libs.rxjava
     implementation libs.rxandroid
