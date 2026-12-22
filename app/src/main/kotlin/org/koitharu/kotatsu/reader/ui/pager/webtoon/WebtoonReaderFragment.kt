@@ -8,7 +8,6 @@ import android.view.ViewGroup.MarginLayoutParams
 import android.view.animation.DecelerateInterpolator
 import android.widget.TextView
 import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.children
 import androidx.core.view.updateLayoutParams
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.snackbar.Snackbar
@@ -21,11 +20,15 @@ import org.koitharu.kotatsu.R
 import org.koitharu.kotatsu.core.os.NetworkState
 import org.koitharu.kotatsu.core.ui.list.lifecycle.RecyclerViewLifecycleDispatcher
 import org.koitharu.kotatsu.core.util.ext.firstVisibleItemPosition
+import org.koitharu.kotatsu.core.util.ext.isLowRamDevice
 import org.koitharu.kotatsu.core.util.ext.observe
 import org.koitharu.kotatsu.core.util.ext.removeItemDecoration
 import org.koitharu.kotatsu.databinding.FragmentReaderWebtoonBinding
 import org.koitharu.kotatsu.reader.domain.PageLoader
+import org.koitharu.kotatsu.reader.domain.indexOfPosition
+import org.koitharu.kotatsu.reader.ui.ReaderActivity
 import org.koitharu.kotatsu.reader.ui.ReaderState
+import org.koitharu.kotatsu.reader.ui.ReadingPaceHost
 import org.koitharu.kotatsu.reader.ui.pager.BasePageHolder
 import org.koitharu.kotatsu.reader.ui.pager.BaseReaderAdapter
 import org.koitharu.kotatsu.reader.ui.pager.BaseReaderFragment
@@ -58,13 +61,36 @@ class WebtoonReaderFragment : BaseReaderFragment<FragmentReaderWebtoonBinding>()
 		super.onViewBindingCreated(binding, savedInstanceState)
 		with(binding.recyclerView) {
 			setHasFixedSize(true)
+			// One continuous strip: pages joining or leaving it must not fade in and out over what is being read
+			itemAnimator = null
+			// Pages just read stay as they are rather than loading all over again on going back a little. Pages ahead come
+			// from what is laid out in the direction of scrolling. Only as many as memory allows
+			setItemViewCacheSize(if (context.isLowRamDevice()) PAGES_KEPT_LOW_RAM else PAGES_KEPT)
 			adapter = readerAdapter
 			addOnPageScrollListener(this@WebtoonReaderFragment)
 			recyclerLifecycleDispatcher = RecyclerViewLifecycleDispatcher().also {
 				addOnScrollListener(it)
 			}
+			val refreshRateController = (activity as? ReaderActivity)?.refreshRateController
+			if (refreshRateController != null) {
+				addOnScrollListener(
+					object : RecyclerView.OnScrollListener() {
+						override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
+							refreshRateController.onScrollStateChanged(newState != RecyclerView.SCROLL_STATE_IDLE)
+						}
+					},
+				)
+			}
 			setOnPullGestureListener(this@WebtoonReaderFragment)
+			val paceTracker = (activity as? ReadingPaceHost)?.paceTracker
+			paceListener = WebtoonRecyclerView.OnPaceScrollListener { dy, width, height ->
+				val tracker = paceTracker ?: return@OnPaceScrollListener
+				if (!tracker.isAcceptingWebtoonScroll) return@OnPaceScrollListener
+				tracker.setPagePending(hasUndecodedPageOnScreen())
+				tracker.onWebtoonScroll(dy, width, height)
+			}
 		}
+		binding.frame.onScalingChanged = { (activity as? ReadingPaceHost)?.paceTracker?.setScaling(it) }
 		viewModel.isWebtoonZooEnabled.observe(viewLifecycleOwner) {
 			binding.frame.isZoomEnable = it
 		}
@@ -95,7 +121,24 @@ class WebtoonReaderFragment : BaseReaderFragment<FragmentReaderWebtoonBinding>()
 		}
 	}
 
+	/** A page that is at least partly visible and has no decoded image yet. */
+	private fun hasUndecodedPageOnScreen(): Boolean {
+		val rv = viewBinding?.recyclerView ?: return false
+		for (i in 0 until rv.childCount) {
+			val frame = rv.getChildAt(i) as? WebtoonFrameLayout ?: continue
+			if (frame.bottom > 0 && frame.top < rv.height && !frame.target.isReady) {
+				return true
+			}
+		}
+		return false
+	}
+
 	override fun onDestroyView() {
+		viewBinding?.let {
+			it.recyclerView.paceListener = null
+			it.frame.onScalingChanged = null
+		}
+		(activity as? ReadingPaceHost)?.paceTracker?.setScaling(false)
 		recyclerLifecycleDispatcher = null
 		requireViewBinding().recyclerView.adapter = null
 		super.onDestroyView()
@@ -140,9 +183,7 @@ class WebtoonReaderFragment : BaseReaderFragment<FragmentReaderWebtoonBinding>()
 			}
 		}
 		if (pendingState != null) {
-			val position = pages.indexOfFirst {
-				it.chapterId == pendingState.chapterId && it.index == pendingState.page
-			}
+			val position = pages.indexOfPosition(pendingState.chapterId, pendingState.page) ?: -1
 			setItems.join()
 			if (position != -1) {
 				with(requireViewBinding().recyclerView) {
@@ -173,12 +214,8 @@ class WebtoonReaderFragment : BaseReaderFragment<FragmentReaderWebtoonBinding>()
 		)
 	}
 
-	override fun getCurrentHolders(): List<BasePageHolder<*>> {
-		val rv = viewBinding?.recyclerView ?: return emptyList()
-		return rv.children.mapNotNull {
-			rv.getChildViewHolder(it) as? BasePageHolder<*>
-		}.toList()
-	}
+	override fun findPageHolderAt(rawX: Int, rawY: Int): BasePageHolder<*>? =
+		with(viewBinding?.recyclerView) { this?.findPageHolderAt(rawX, rawY) }
 
 	override fun onZoomIn() {
 		viewBinding?.frame?.onZoomIn()
@@ -232,14 +269,14 @@ class WebtoonReaderFragment : BaseReaderFragment<FragmentReaderWebtoonBinding>()
 	}
 
 	override fun onPullTriggeredTop() {
-		(viewBinding ?: return).feedbackTop.fadeOut()
+		(viewBinding ?: return).feedbackTop.hideFeedback()
 		if (canGoPrev) {
 			viewModel.switchChapterBy(-1)
 		}
 	}
 
 	override fun onPullTriggeredBottom() {
-		(viewBinding ?: return).feedbackBottom.fadeOut()
+		(viewBinding ?: return).feedbackBottom.hideFeedback()
 		if (canGoNext) {
 			viewModel.switchChapterBy(1)
 		}
@@ -247,8 +284,8 @@ class WebtoonReaderFragment : BaseReaderFragment<FragmentReaderWebtoonBinding>()
 
 	override fun onPullCancelled() {
 		viewBinding?.apply {
-			feedbackTop.fadeOut()
-			feedbackBottom.fadeOut()
+			feedbackTop.hideFeedback()
+			feedbackBottom.hideFeedback()
 		}
 	}
 
@@ -264,22 +301,43 @@ class WebtoonReaderFragment : BaseReaderFragment<FragmentReaderWebtoonBinding>()
 
 	private fun TextView.updateFeedback(progress: Float) {
 		val clamped = progress.coerceIn(0f, 1.2f)
-		this.alpha = clamped.coerceAtMost(1f)
-		this.scaleX = 0.9f + 0.1f * clamped.coerceAtMost(1f)
-		this.scaleY = this.scaleX
+		val isReady = clamped >= 1f
+		val wasReady = getTag(R.id.tag_pull_feedback_ready) as? Boolean ?: false
+		if (wasReady != isReady) {
+			setTag(R.id.tag_pull_feedback_ready, isReady)
+			setBackgroundResource(
+				if (isReady) {
+					R.drawable.bg_reader_indicator_ready
+				} else {
+					R.drawable.bg_reader_indicator
+				},
+			)
+		}
+		animate().cancel()
+		alpha = if (clamped > 0f) {
+			(0.15f + 0.85f * clamped.coerceAtMost(1f)).coerceAtMost(1f)
+		} else {
+			0f
+		}
+		val scale = 0.9f + 0.1f * clamped.coerceAtMost(1f)
+		scaleX = scale
+		scaleY = scale
 	}
 
-	private fun TextView.fadeOut() {
-		animate().alpha(0f).setDuration(150L).start()
+	private fun TextView.hideFeedback() {
+		animate().cancel()
+		alpha = 0f
 	}
 
 	private fun TextView.setFeedbackText(text: CharSequence) {
-		if (this.alpha <= 0f && text.isNotEmpty()) {
-			this.alpha = 0f
-			this.text = text
-			animate().alpha(1f).setDuration(120L).start()
-		} else {
+		if (this.text != text) {
 			this.text = text
 		}
+	}
+
+	private companion object {
+
+		const val PAGES_KEPT = 4
+		const val PAGES_KEPT_LOW_RAM = 2
 	}
 }

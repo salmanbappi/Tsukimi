@@ -1,6 +1,5 @@
 package org.koitharu.kotatsu.main.ui.welcome
 
-import android.accounts.AccountManager
 import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -16,6 +15,7 @@ import com.google.android.material.chip.Chip
 import com.google.android.material.snackbar.Snackbar
 import dagger.hilt.android.AndroidEntryPoint
 import org.koitharu.kotatsu.R
+import org.koitharu.kotatsu.core.model.isTextContentType
 import org.koitharu.kotatsu.core.model.titleResId
 import org.koitharu.kotatsu.core.nav.router
 import org.koitharu.kotatsu.core.ui.sheet.BaseAdaptiveSheet
@@ -27,13 +27,22 @@ import org.koitharu.kotatsu.core.util.ext.tryLaunch
 import org.koitharu.kotatsu.databinding.SheetWelcomeBinding
 import org.koitharu.kotatsu.filter.ui.model.FilterProperty
 import org.koitharu.kotatsu.parsers.model.ContentType
+import org.koitharu.kotatsu.scrobbling.common.domain.Scrobbler
+import org.koitharu.kotatsu.sync.domain.SyncController
 import java.util.Locale
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class WelcomeSheet : BaseAdaptiveSheet<SheetWelcomeBinding>(), ChipsView.OnChipClickListener, View.OnClickListener,
 	ActivityResultCallback<Uri?> {
 
 	private val viewModel by viewModels<WelcomeViewModel>()
+
+	@Inject
+	lateinit var syncController: SyncController
+
+	@Inject
+	lateinit var scrobblers: Set<@JvmSuppressWildcards Scrobbler>
 
 	private val backupSelectCall = registerForActivityResult(
 		ActivityResultContracts.OpenDocument(),
@@ -48,10 +57,12 @@ class WelcomeSheet : BaseAdaptiveSheet<SheetWelcomeBinding>(), ChipsView.OnChipC
 		super.onViewBindingCreated(binding, savedInstanceState)
 		binding.textViewWelcomeTitle.isGone = resources.getBoolean(R.bool.is_tablet)
 		binding.chipsLocales.onChipClickListener = this
-		binding.chipsType.onChipClickListener = this
+		binding.chipsTypeComics.onChipClickListener = this
+		binding.chipsTypeBooks.onChipClickListener = this
 		binding.chipBackup.setOnClickListener(this)
 		binding.chipSync.setOnClickListener(this)
 		binding.chipDirectories.setOnClickListener(this)
+		binding.chipTrackerImport.setOnClickListener(this)
 
 		viewModel.locales.observe(viewLifecycleOwner, ::onLocalesChanged)
 		viewModel.types.observe(viewLifecycleOwner, ::onTypesChanged)
@@ -83,13 +94,20 @@ class WelcomeSheet : BaseAdaptiveSheet<SheetWelcomeBinding>(), ChipsView.OnChipC
 			}
 
 			R.id.chip_sync -> {
-				val am = AccountManager.get(v.context)
-				val accountType = getString(R.string.account_type_sync)
-				am.addAccount(accountType, accountType, null, null, requireActivity(), null, null)
+				syncController.addAccount(requireActivity()) {}
 			}
 
             R.id.chip_directories -> {
                 router.openDirectoriesSettings()
+            }
+
+            R.id.chip_tracker_import -> {
+                val active = scrobblers.firstOrNull { it.isEnabled }
+                if (active != null) {
+                    router.openTrackerImport(active.scrobblerService)
+                } else {
+                    router.openAccountsSettings()
+                }
             }
 		}
 	}
@@ -114,9 +132,23 @@ class WelcomeSheet : BaseAdaptiveSheet<SheetWelcomeBinding>(), ChipsView.OnChipC
 	}
 
 	private fun onTypesChanged(value: FilterProperty<ContentType>) {
-		val chips = viewBinding?.chipsType ?: return
-		chips.setChips(
-			value.availableItems.map {
+		val binding = viewBinding ?: return
+		val (bookTypes, comicTypes) = value.availableItems.partition { it.isTextContentType() }
+		binding.textViewComicsTypeTitle.isGone = comicTypes.isEmpty()
+		binding.chipsTypeComics.isGone = comicTypes.isEmpty()
+		binding.chipsTypeComics.setChips(
+			comicTypes.map {
+				ChipsView.ChipModel(
+					title = getString(it.titleResId),
+					isChecked = it in value.selectedItems,
+					data = it,
+				)
+			},
+		)
+		binding.textViewBooksTypeTitle.isGone = bookTypes.isEmpty()
+		binding.chipsTypeBooks.isGone = bookTypes.isEmpty()
+		binding.chipsTypeBooks.setChips(
+			bookTypes.map {
 				ChipsView.ChipModel(
 					title = getString(it.titleResId),
 					isChecked = it in value.selectedItems,

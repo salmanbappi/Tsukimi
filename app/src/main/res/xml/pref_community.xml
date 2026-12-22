@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	android:title="@string/community">
+
+	<SwitchPreferenceCompat
+		android:defaultValue="false"
+		android:key="enabled"
+		android:summary="@string/community_enabled_summary"
+		android:title="@string/community_enabled" />
+
+	<PreferenceCategory
+		android:key="account"
+		android:title="@string/community"
+		app:isPreferenceVisible="false"
+		xmlns:app="http://schemas.android.com/apk/res-auto">
+
+		<EditTextPreference
+			android:dependency="enabled"
+			android:key="nickname"
+			android:summary="@string/community_nickname_summary"
+			android:title="@string/community_nickname"
+			app:useSimpleSummaryProvider="false" />
+
+		<Preference
+			android:dependency="enabled"
+			android:key="avatar"
+			android:summary="@string/community_avatar_summary"
+			android:title="@string/community_avatar" />
+
+		<Preference
+			android:dependency="enabled"
+			android:key="server"
+			android:summary="@string/community_server"
+			android:title="@string/community_server" />
+
+		<Preference
+			android:dependency="enabled"
+			android:key="recovery"
+			android:summary="@string/community_recovery_summary"
+			android:title="@string/community_recovery" />
+
+		<Preference
+			android:dependency="enabled"
+			android:key="export"
+			android:summary="@string/community_export_summary"
+			android:title="@string/community_export" />
+
+		<Preference
+			android:dependency="enabled"
+			android:key="delete"
+			android:summary="@string/community_delete_summary"
+			android:title="@string/community_delete" />
+	</PreferenceCategory>
+
+	<Preference
+		android:key="intro"
+		android:summary="@string/community_intro_replay_summary"
+		android:title="@string/community_intro_replay" />
+</PreferenceScreen>

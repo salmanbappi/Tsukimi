@@ -33,6 +33,9 @@ import org.koitharu.kotatsu.list.domain.MangaListMapper
 import org.koitharu.kotatsu.list.domain.QuickFilterListener
 import org.koitharu.kotatsu.list.domain.ReadingProgress
 import org.koitharu.kotatsu.list.ui.MangaListViewModel
+import org.koitharu.kotatsu.search.domain.ScreenFilterLog
+import org.koitharu.kotatsu.search.domain.ScreenSearchQuery
+import org.koitharu.kotatsu.search.ui.suggestion.SearchSuggestionScope
 import org.koitharu.kotatsu.list.ui.model.EmptyState
 import org.koitharu.kotatsu.list.ui.model.InfoModel
 import org.koitharu.kotatsu.list.ui.model.ListHeader
@@ -48,6 +51,7 @@ import org.koitharu.kotatsu.local.domain.model.LocalManga
 import kotlinx.coroutines.flow.SharedFlow
 
 private const val PAGE_SIZE = 16
+private const val GENRES_PICKER_LIMIT = 200
 
 @HiltViewModel
 class HistoryListViewModel @Inject constructor(
@@ -56,6 +60,7 @@ class HistoryListViewModel @Inject constructor(
 	private val mangaListMapper: MangaListMapper,
 	private val markAsReadUseCase: MarkAsReadUseCase,
 	private val quickFilter: HistoryListQuickFilter,
+	private val screenSearchQuery: ScreenSearchQuery,
 	mangaDataRepository: MangaDataRepository,
 	@LocalStorageChanges localStorageChanges: SharedFlow<LocalManga?>,
 ) : MangaListViewModel(settings, mangaDataRepository, localStorageChanges), QuickFilterListener by quickFilter {
@@ -100,11 +105,17 @@ class HistoryListViewModel @Inject constructor(
 		isPaginationReady.set(true)
 	}.catch { e ->
 		emit(listOf(e.toErrorState(canRetry = false)))
-	}.stateIn(viewModelScope + Dispatchers.Default, SharingStarted.Eagerly, listOf(LoadingState))
+	}.stateIn(viewModelScope + Dispatchers.Default, SharingStarted.Eagerly, listOf(LoadingState()))
 
 	override fun onRefresh() = Unit
 
 	override fun onRetry() = Unit
+
+	suspend fun getAvailableGenres(): List<String> = repository.findPopularTagTitles(GENRES_PICKER_LIMIT)
+
+	fun getSelectedGenres(): Set<String> = quickFilter.selectedTagTitles()
+
+	fun setSelectedGenres(genres: Set<String>) = quickFilter.setTagTitles(genres)
 
 	fun clearHistory(minDate: Instant?) {
 		launchJob(Dispatchers.Default) {
@@ -152,10 +163,17 @@ class HistoryListViewModel @Inject constructor(
 		sortOrder,
 		quickFilter.appliedOptions.combineWithSettings(),
 		limit,
-	) { order, filters, limit ->
+		screenSearchQuery.query(SearchSuggestionScope.HISTORY),
+	) { order, filters, limit, searchQuery ->
 		isPaginationReady.set(false)
-		repository.observeAllWithHistory(order, filters, limit)
+		repository.observeAllWithHistory(order, filters, limit, searchQuery)
+			.onEach { ScreenFilterLog.result(SearchSuggestionScope.HISTORY, searchQuery, it.size) }
 	}.flattenLatest()
+
+	override fun clearFilter() {
+		screenSearchQuery.clear(SearchSuggestionScope.HISTORY)
+		quickFilter.clearFilter()
+	}
 
 	private suspend fun mapList(
 		list: List<MangaWithHistory>,
@@ -165,7 +183,10 @@ class HistoryListViewModel @Inject constructor(
 		isIncognito: Boolean,
 	): List<ListModel> {
 		if (list.isEmpty()) {
-			return if (filters.isEmpty()) {
+			// A text filter counts as a filter: showing "what you read will appear here" to someone who
+			// just searched reads as if their history was wiped.
+			val hasFilters = filters.isNotEmpty() || screenSearchQuery.query(SearchSuggestionScope.HISTORY).value.isNotEmpty()
+			return if (!hasFilters) {
 				listOf(getEmptyState(hasFilters = false))
 			} else {
 				listOfNotNull(quickFilter.filterItem(filters), getEmptyState(hasFilters = true))

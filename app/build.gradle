@@ -6,7 +6,31 @@ plugins {
     id 'dagger.hilt.android.plugin'
     id 'androidx.room'
     id 'org.jetbrains.kotlin.plugin.serialization'
+    id 'org.jetbrains.kotlin.plugin.compose'}
+
+// Reads a credential from local.properties, falling back to an environment variable for CI.
+//
+// Properties.load only splits on the first '=', so a base64 token's '=' padding survives untouched
+// and needs no quoting. Quotes would in fact become part of the value, so they are stripped here -
+// along with stray whitespace - to make that paste mistake harmless instead of silently wrong.
+// The key parsers downloaded by the official builds have to be signed with. Its other half is a secret of the
+// parsers repository, PARSERS_SIGNING_KEY.
+def parsersBundlePublicKey = 'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEA4WroqfxGfT+ObvS1ZrFVeTv3fV5kpS6j2CofE+USn0HsGaHAe0t70RdjBlNhOEDCyF8c/49w4S2IXQYpU5paA=='
+
+def readSecret = { String fileKey, String envKey ->
+	def props = new Properties()
+	def file = rootProject.file('local.properties')
+	if (file.exists()) {
+		file.withInputStream { props.load(it) }
+	}
+	def value = (props.getProperty(fileKey) ?: System.getenv(envKey) ?: '').trim()
+	while (value.length() > 1 && (value.startsWith("'") || value.startsWith('"'))
+		&& value.charAt(0) == value.charAt(value.length() - 1)) {
+		value = value.substring(1, value.length() - 1).trim()
+	}
+	return value
 }
+
 
 android {
     compileSdk 36
@@ -15,10 +39,11 @@ android {
 
     defaultConfig {
         applicationId 'com.tsukimi.app'
+        manifestPlaceholders = [appLinkHost: "tsukimi.app"]
         minSdk 23
         targetSdk 36
-        versionCode 1147
-        versionName = '3.0.109'
+        versionCode 1161
+        versionName = '3.0.123'
         generatedDensities = []
         testInstrumentationRunner 'org.koitharu.kotatsu.HiltTestRunner'
         ksp {
@@ -33,6 +58,10 @@ android {
             localProperties.load(new FileInputStream(localPropertiesFile))
         }
         resValue 'string', 'tg_backup_bot_token', localProperties.getProperty('tg_backup_bot_token', '')
+        buildConfigField 'String', 'SENTRY_DSN', '""'
+        buildConfigField 'String', 'APP_LINK_HOST', '"tsukimi.app"'
+        buildConfigField 'String', 'PARSERS_BUNDLE_URL', '""'
+        buildConfigField 'String', 'PARSERS_BUNDLE_KEY', '""'
     }
 
     splits {
@@ -51,12 +80,15 @@ android {
 
     signingConfigs {
         release {
-            storeFile file("keystore/tsukimi.jks")
-            storePassword "salman2005"
-            keyAlias "tsukimi"
-            keyPassword "salman2005"
-            v1SigningEnabled true
-            v2SigningEnabled true
+            def ksFile = file("keystore/tsukimi.jks")
+            if (ksFile.exists()) {
+                storeFile ksFile
+                storePassword "salman2005"
+                keyAlias "tsukimi"
+                keyPassword "salman2005"
+                v1SigningEnabled true
+                v2SigningEnabled true
+            }
         }
     }
 
@@ -68,28 +100,29 @@ android {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.release
+            if (file("keystore/tsukimi.jks").exists()) {
+                signingConfig signingConfigs.release
+            } else {
+                signingConfig signingConfigs.debug
+            }
         }
         nightly {
             initWith release
+            matchingFallbacks = ['release']
             applicationIdSuffix '.nightly'
-            signingConfig signingConfigs.release
-            
-            applicationVariants.all { variant ->
-                if (variant.buildType.name == 'nightly') {
-                    variant.outputs.all { output ->
-                        def now = java.time.LocalDateTime.now()
-                        output.versionCodeOverride = now.format(java.time.format.DateTimeFormatter.ofPattern("yyyyMMdd")).toInteger()
-                        output.versionNameOverride = 'N' + now.format(java.time.format.DateTimeFormatter.ofPattern("yyyyMMdd"))
-                    }
-                }
+            if (file("keystore/tsukimi.jks").exists()) {
+                signingConfig signingConfigs.release
+            } else {
+                signingConfig signingConfigs.debug
             }
         }
     }
 
     buildFeatures {
+        aidl true
         viewBinding true
         buildConfig true
+        compose true
     }
 
     packagingOptions {
@@ -130,8 +163,7 @@ android {
         ]
     }
 
-    room {
-        schemaDirectory "$projectDir/schemas"
+    room {        schemaDirectory "$projectDir/schemas"
     }
 
     lint {
@@ -154,14 +186,20 @@ dependencies {
         parsersVersion = System.getProperty('parsersVersionOverride')
     }
     //noinspection UseTomlInstead
-    implementation("com.github.Kotatsu-Redo:kotatsu-parsers-redo:$parsersVersion") {
+    implementation("com.github.clquwu:kotatsu-parsers-redo:$parsersVersion") {
         exclude group: 'org.json', module: 'json'
     }
-
     coreLibraryDesugaring libs.desugar.jdk.libs
     implementation libs.kotlin.stdlib
     implementation libs.kotlinx.coroutines.android
     implementation libs.kotlinx.coroutines.guava
+
+    implementation platform(libs.androidx.compose.bom)
+    implementation libs.androidx.compose.runtime
+    implementation libs.androidx.compose.ui
+    implementation libs.androidx.compose.foundation
+    implementation libs.androidx.compose.material3
+    implementation libs.androidx.compose.activity
 
     implementation libs.androidx.appcompat
     implementation libs.androidx.core
@@ -214,10 +252,11 @@ dependencies {
     implementation libs.coil.gif
     implementation libs.coil.svg
     implementation libs.avif.decoder
+    implementation libs.jxl.coder
+    implementation 'androidx.compose.material:material-icons-extended'
     implementation libs.ssiv
     implementation libs.disk.lru.cache
     implementation libs.markwon
-    implementation libs.kizzyrpc
     implementation libs.injekt.core
     implementation libs.rxjava
     implementation libs.rxandroid
@@ -227,13 +266,15 @@ dependencies {
     implementation libs.acra.dialog
 
     implementation libs.conscrypt.android
+    implementation libs.sentry.android
+    implementation libs.onnxruntime.android
 
     // AI Features
-    implementation 'com.google.mlkit:text-recognition-japanese:16.0.0'
-    implementation 'com.google.mlkit:text-recognition-chinese:16.0.0'
-    implementation 'com.google.mlkit:text-recognition-korean:16.0.0'
+    implementation 'com.google.mlkit:text-recognition-japanese:16.0.1'
+    implementation 'com.google.mlkit:text-recognition-chinese:16.0.1'
+    implementation 'com.google.mlkit:text-recognition-korean:16.0.1'
     implementation 'com.google.mlkit:text-recognition:16.0.1'
-    implementation 'com.google.mlkit:translate:17.0.1'
+    implementation 'com.google.mlkit:translate:17.0.3'
     implementation 'com.google.mlkit:language-id:17.0.6'
     implementation 'org.tensorflow:tensorflow-lite:2.16.1'
     implementation 'org.tensorflow:tensorflow-lite-gpu:2.16.1'
@@ -242,6 +283,8 @@ dependencies {
 
     debugImplementation libs.leakcanary.android
     debugImplementation libs.workinspector
+    nightlyImplementation libs.leakcanary.android
+    nightlyImplementation libs.workinspector
 
     testImplementation libs.junit
     testImplementation libs.json

@@ -164,7 +164,7 @@
     <string name="close">Sulje</string>
     <string name="chapter_d_of_d">Luku %1$d / %2$d</string>
     <string name="loading_">Ladataan…</string>
-    <string name="remote_sources">Mangalähteet</string>
+    <string name="remote_sources">Lähteet</string>
     <string name="settings">Asetukset</string>
     <string name="list_mode">Luettelotila</string>
     <string name="grid">Ruudukko</string>
@@ -260,4 +260,237 @@
     <string name="select_range">Valitse alue</string>
     <string name="not_found_404">Sisältöä ei löydy tai se on poistettu</string>
     <string name="retry">Yritä uudelleen</string>
+
+    <string name="manage_downloaded_content">Hallitse ladattua sisältöä</string>
+    <string name="manage_downloaded_content_summary">Selaa, lajittele ja siivoa ladattuja mangoja, kirjoja ja romaaneja</string>
+    <string name="manage_downloads_scanning">Skannataan ladattua sisältöä…</string>
+    <string name="manage_downloads_empty_title">Ei ladattua sisältöä</string>
+    <string name="manage_downloads_empty_summary">Ladatut mangat, kirjat ja romaanit näkyvät täällä, jotta näet mikä vie tilaa ja voit vapauttaa sitä.</string>
+    <string name="manage_downloads_hero_label">Ladattu tälle laitteelle</string>
+    <string name="manage_downloads_type_manga">Manga</string>
+    <string name="manage_downloads_type_books">Kirjat ja romaanit</string>
+    <string name="manage_downloads_type_novel">Romaani</string>
+    <string name="manage_downloads_type_book">Kirja</string>
+    <string name="manage_downloads_type_book_format">%1$s-kirja</string>
+    <string name="manage_downloads_storage_split">Mangan sekä kirjojen ja romaanien käyttämä tallennustila</string>
+    <string name="manage_downloads_clean_read">Siivoa luetut luvut</string>
+    <string name="manage_downloads_clean_read_parts">Siivoa luetut luvut ja osat</string>
+    <string name="manage_downloads_delete_all">Poista kaikki</string>
+    <string name="manage_downloads_search_hint">Etsi latauksia</string>
+    <string name="manage_downloads_filter_all">Kaikki</string>
+    <string name="manage_downloads_sort_oldest">Vanhimmat ensin</string>
+    <string name="manage_downloads_sort_largest">Suurimmat</string>
+    <string name="manage_downloads_sort_title">A–Ö</string>
+    <string name="manage_downloads_select">Valitse</string>
+    <string name="manage_downloads_select_all">Valitse kaikki</string>
+    <string name="manage_downloads_deselect_all">Poista valinnat</string>
+    <string name="manage_downloads_select_item">Valitse %1$s</string>
+    <string name="manage_downloads_delete_item">Poista %1$s</string>
+    <string name="manage_downloads_no_match_title">Ei vastaavia latauksia</string>
+    <string name="manage_downloads_no_match_summary">Kokeile toista hakua tai tyyppiä.</string>
+    <string name="manage_downloads_show_everything">Näytä kaikki lataukset</string>
+    <string name="manage_downloads_full_book_file">Koko kirjatiedosto</string>
+    <string name="manage_downloads_read_suffix">%1$s · %2$d luettu</string>
+    <string name="manage_downloads_manage_chapters">Hallitse lukuja</string>
+    <string name="manage_downloads_manage_parts">Hallitse osia</string>
+    <string name="manage_downloads_show_book_file">Näytä kirjatiedosto</string>
+    <string name="manage_downloads_to_free">%1$s vapautettavissa</string>
+    <string name="manage_downloads_clear_selection">Tyhjennä valinta</string>
+    <string name="manage_downloads_delete_manga_title">Poistetaanko manga?</string>
+    <string name="manage_downloads_delete_novel_title">Poistetaanko romaani?</string>
+    <string name="manage_downloads_delete_book_title">Poistetaanko kirja?</string>
+    <string name="manage_downloads_delete_item_message">”%1$s” poistetaan tältä laitteelta ja tilaa vapautuu %2$s. Tätä ei voi kumota.</string>
+    <string name="manage_downloads_delete_all_title">Poistetaanko kaikki lataukset?</string>
+    <string name="manage_downloads_delete_all_manga_title">Poistetaanko kaikki ladatut mangat?</string>
+    <string name="manage_downloads_delete_all_books_title">Poistetaanko kaikki ladatut kirjat ja romaanit?</string>
+    <string name="manage_downloads_select_read">Valitse luetut</string>
+    <string name="manage_downloads_oldest_half">Vanhin puolisko</string>
+    <string name="manage_downloads_selected_of">%1$d / %2$d valittu</string>
+    <string name="manage_downloads_no_chapters">Tästä latauksesta ei löytynyt erillisiä lukuja.</string>
+    <string name="manage_downloads_no_parts">Tästä latauksesta ei löytynyt erillisiä osia.</string>
+    <string name="manage_downloads_single_file_summary">Tämä kirja on tallennettu yhtenä tiedostona, joten sen voi poistaa vain kokonaan.</string>
+    <string name="manage_downloads_delete_entire_manga">Poista koko manga</string>
+    <string name="manage_downloads_delete_entire_novel">Poista koko romaani</string>
+    <string name="manage_downloads_pick_chapters">Valitse poistettavat luvut</string>
+    <string name="manage_downloads_pick_parts">Valitse poistettavat osat</string>
+    <string name="manage_downloads_deleting">Poistetaan…</string>
+    <string name="manage_downloads_delete_failed">Valittuja latauksia ei voitu poistaa</string>
+    <string name="manage_downloads_deleted_item">Poistettu ”%1$s” · %2$s vapautettu</string>
+    <string name="manage_downloads_delete_item_failed">Kohdetta ”%1$s” ei voitu poistaa</string>
+    <string name="manage_downloads_nothing_to_clean">Ei luettua siivottavaa</string>
+    <string name="manage_downloads_clean_failed">Luettuja lukuja ei voitu siivota</string>
+    <string name="manage_downloads_delete_chapters_failed">Valittuja lukuja ei voitu poistaa</string>
+    <string name="manage_downloads_delete_parts_failed">Valittuja osia ei voitu poistaa</string>
+    <string name="book_parts">Osat</string>
+    <string name="book_format">Kirja</string>
+    <string name="single_book_file">Koko kirja</string>
+    <string name="part_d_of_d">Osa %1$d / %2$d</string>
+    <string name="no_book_parts">Ei osia</string>
+    <string name="book_parts_all">Kaikki osat</string>
+    <string name="delete_book">Poista kirja</string>
+    <string name="save_book">Tallenna kirja / romaani</string>
+    <string name="saved_book">Tallennettu kirja</string>
+    <string name="this_book">Tämä kirja</string>
+    <string name="download_option_whole_book">Koko kirja / romaani</string>
+    <string name="download_option_all_parts">Kaikki osat (%s)</string>
+    <string name="book_parts_selection_hint">Valitse tietyt osat ladattavaksi pitämällä osaa painettuna luettelossa</string>
+    <string name="delete_read_parts">Poista luetut osat</string>
+    <string name="no_parts_deleted">Osia ei poistettu</string>
+    <string name="parts_will_removed_background">Valitut osat poistetaan taustalla</string>
+    <plurals name="manage_downloads_item_count">
+        <item quantity="one">%1$d lataus</item>
+        <item quantity="other">%1$d latausta</item>
+    </plurals>
+    <plurals name="manage_downloads_selected_count">
+        <item quantity="one">%1$d valittu</item>
+        <item quantity="other">%1$d valittu</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_manga_count_title">
+        <item quantity="one">Poistetaanko %1$d manga?</item>
+        <item quantity="other">Poistetaanko %1$d mangaa?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_books_count_title">
+        <item quantity="one">Poistetaanko %1$d kirja tai romaani?</item>
+        <item quantity="other">Poistetaanko %1$d kirjaa ja romaania?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_mixed_count_title">
+        <item quantity="one">Poistetaanko %1$d lataus?</item>
+        <item quantity="other">Poistetaanko %1$d latausta?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_message">
+        <item quantity="one">%1$d lataus poistetaan tältä laitteelta ja tilaa vapautuu %2$s. Tätä ei voi kumota.</item>
+        <item quantity="other">%1$d latausta poistetaan tältä laitteelta ja tilaa vapautuu %2$s. Tätä ei voi kumota.</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_chapters">
+        <item quantity="one">Poista %1$d luku</item>
+        <item quantity="other">Poista %1$d lukua</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_parts">
+        <item quantity="one">Poista %1$d osa</item>
+        <item quantity="other">Poista %1$d osaa</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_manga">
+        <item quantity="one">Poistettu %1$d manga · %2$s vapautettu</item>
+        <item quantity="other">Poistettu %1$d mangaa · %2$s vapautettu</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_books">
+        <item quantity="one">Poistettu %1$d kirja tai romaani · %2$s vapautettu</item>
+        <item quantity="other">Poistettu %1$d kirjaa ja romaania · %2$s vapautettu</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_mixed">
+        <item quantity="one">Poistettu %1$d lataus · %2$s vapautettu</item>
+        <item quantity="other">Poistettu %1$d latausta · %2$s vapautettu</item>
+    </plurals>
+    <plurals name="manage_downloads_some_failed">
+        <item quantity="one">%1$d ei voitu poistaa</item>
+        <item quantity="other">%1$d ei voitu poistaa</item>
+    </plurals>
+    <plurals name="manage_downloads_cleaned_chapters">
+        <item quantity="one">Siivottu %1$d luettu luku</item>
+        <item quantity="other">Siivottu %1$d luettua lukua</item>
+    </plurals>
+    <plurals name="manage_downloads_cleaned_chapters_parts">
+        <item quantity="one">Siivottu %1$d luettu luku tai osa</item>
+        <item quantity="other">Siivottu %1$d luettua lukua ja osaa</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_chapters">
+        <item quantity="one">Poistettu %1$d luku · %2$s vapautettu</item>
+        <item quantity="other">Poistettu %1$d lukua · %2$s vapautettu</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_parts">
+        <item quantity="one">Poistettu %1$d osa · %2$s vapautettu</item>
+        <item quantity="other">Poistettu %1$d osaa · %2$s vapautettu</item>
+    </plurals>
+    <plurals name="book_parts">
+        <item quantity="one">%1$d osa</item>
+        <item quantity="other">%1$d osaa</item>
+    </plurals>
+
+    <string name="no_manga_sources">Ei lähteitä</string>
+    <string name="no_manga_sources_text">Ota lähteitä käyttöön lukeaksesi mangaa, romaaneja ja kirjoja verkossa</string>
+    <string name="search_hint">Syötä nimi, genre, tyyppi tai lähde</string>
+    <string name="community_avatar">Profiilikuva</string>
+    <string name="community_avatar_summary">Mukauta kommenttiesi avataria</string>
+    <string name="community_avatar_pending">Tallennettu tälle laitteelle — synkronoidaan automaattisesti, kun palvelin on valmis</string>
+    <string name="community_avatar_pending_summary">%1$s — odottaa synkronointia</string>
+    <string name="community_avatar_title">Profiilikuva</string>
+    <string name="community_avatar_onboarding_title">Valitse profiilikuvasi</string>
+    <string name="community_avatar_onboarding_body">Mukauta kommenttiesi vieressä näkyvää avataria. Voit vaihtaa sen milloin tahansa Yhteisö-asetuksissa.</string>
+    <string name="community_avatar_prompt_title">Uutta: Mukautetut profiilikuvat</string>
+    <string name="community_avatar_prompt_body">Personoi ilmeesi yhteisön kommenteissa Kototorolla, kissoilla, fantasiaväellä ja apuhengillä.</string>
+    <string name="community_avatar_shuffle">Sekoita</string>
+    <string name="community_avatar_presets">Esiasetukset</string>
+    <string name="community_avatar_preview_comment">Sain juuri tämän luvun luettua!</string>
+    <string name="community_avatar_supporter_collection">Tukijakokoelma</string>
+    <string name="community_avatar_supporter_colors">Tukijavärit</string>
+    <string name="community_avatar_crown">Kruunu</string>
+    <string name="community_avatar_crown_off">Pois</string>
+    <string name="community_avatar_crown_on">Pääkruunu</string>
+    <string name="community_avatar_frame">Kehys</string>
+    <string name="community_avatar_supporter_title">Pieni kiitos tukijoille.</string>
+    <string name="community_avatar_supporter_body">Esikatsele vapaasti tai tue projektia käyttääksesi tätä avataria.</string>
+    <string name="community_avatar_use_free">Käytä ilmaista versiota</string>
+    <string name="community_avatar_support_action">Tue projektia</string>
+    <string name="community_avatar_supporter_removed">Tämä malli on saatavilla tukijoille. Ilmainen avatarisi on edelleen käyttövalmis.</string>
+    <string name="community_sponsor_perk">Pienenä kiitoksena tukijat saavat ainutlaatuisia avatar-kehyksiä, pääkruunuja, värejä ja asusteita.</string>
+    <string name="community_donation_reminder">Kotatsu-Redo on ilmainen eikä siinä ole mainoksia. Kaikki lahjoitukset menevät projektille. Pienenä kiitoksena tukijat voivat mukauttaa avatarejaan ainutlaatuisilla malleilla.</string>
+    <string name="no_manga_sources_found">Haullasi ei löytynyt käytettävissä olevia lähteitä</string>
+    <string name="opds_catalogues_short">OPDS</string>
+    <string name="tracked_series">Kaikki seuratut sarjat</string>
+    <string name="tracked_series_summary">Näytä kaikki synkronoidut nimikkeet seurannoistasi</string>
+    <string name="all">Kaikki</string>
+    <string name="books_and_novels">Kirjat ja romaanit</string>
+    <string name="comics_and_manga">Manga ja sarjakuvat</string>
+    <string name="content_type_novels_plural">Romaanit</string>
+    <string name="content_type_books_plural">Kirjat</string>
+    <string name="sources_catalog_show_all_languages">Näytä kaikki kielet</string>
+    <string name="opds_browse_online_sources">Selaa verkossa olevia kirja- ja romaanilähteitä</string>
+    <string name="cover_background_style">Kansitaustan tyyli</string>
+    <string name="cover_bg_style_balanced_bleed">Tasapainoinen häivytys</string>
+    <string name="cover_bg_style_framed_glow">Kehystetty hehku</string>
+    <string name="cover_bg_style_classic_header">Klassinen ylätunniste</string>
+    <string name="cover_background_blur">Kansitaustan sumennus</string>
+    <string name="cover_background_brightness">Kansitaustan kirkkaus</string>
+    <string name="cover_background_bottom_bleed">Alaosan värivuoto</string>
+    <string name="cover_background_bottom_bleed_summary">Anna kannen hienovaraisen sävyn nousta alapaneelin taakse</string>
+    <string name="community_my_comments">Omat kommentit</string>
+    <string name="community_my_comments_overflow_unread">Omat kommentit · %1$d uutta</string>
+    <string name="community_segment_posted">Lähetetyt</string>
+    <string name="community_mark_all_replies_read">Merkitse kaikki vastaukset luetuiksi</string>
+    <string name="community_mark_as_read">Merkitse luetuksi</string>
+    <string name="community_all_caught_up">Kaikki luettu</string>
+    <string name="community_author_you">Sinä</string>
+    <string name="community_your_reply">Vastauksesi</string>
+    <string name="community_replied_to_you">Vastasi sinulle</string>
+    <string name="community_new_badge">Uusi</string>
+    <string name="community_unread_reply_state">Lukematon vastaus</string>
+    <string name="community_open_thread">Avaa ketju</string>
+    <string name="community_unknown_series">Tuntematon sarja</string>
+    <string name="community_chapter_short">Luku %1$s</string>
+    <string name="community_chapter_generic">Luku</string>
+    <string name="community_show_more">Näytä lisää</string>
+    <string name="community_show_less">Näytä vähemmän</string>
+    <string name="community_spoiler_hide">Piilota</string>
+    <string name="community_show_reply_preview">Näytä vastauksen esikatselu</string>
+    <string name="community_open_thread_to_read">Avaa ketju lukeaksesi</string>
+    <string name="community_comment_deleted_snackbar">Kommentti poistettu</string>
+    <string name="community_comment_delete_failed">Kommenttia ei voitu poistaa. Yritä uudelleen.</string>
+    <string name="community_comment_not_found">Tätä kommenttia ei löytynyt ketjusta.</string>
+    <string name="community_offline_banner">Olet offline-tilassa. Näytetään tallennetut kommentit.</string>
+    <string name="community_offline_thread_unavailable">Olet offline-tilassa. Yhdistä uudelleen avataksesi tämän ketjun.</string>
+    <string name="community_empty_all_title">Keskustelusi näkyvät täällä</string>
+    <string name="community_empty_all_body">Tämä laite tallentaa nyt kommenttisi ja vastauksesi. Vanhemmat kommentit voivat ilmestyä, kun käyt niiden ketjuissa uudelleen.</string>
+    <string name="community_empty_posted_title">Ei vielä tallennettuja kommentteja</string>
+    <string name="community_empty_posted_body">Lähettämäsi kommentit ja vastaukset näkyvät täällä.</string>
+    <string name="community_empty_replies_title">Ei vielä vastauksia</string>
+    <string name="community_empty_replies_body">Kun joku vastaa sinulle, löydät hänen viestinsä täältä.</string>
+    <string name="community_back_to_library">Takaisin kirjastoon</string>
+    <plurals name="community_my_comments_unread_desc">
+        <item quantity="one">Omat kommentit, %1$d lukematon vastaus</item>
+        <item quantity="other">Omat kommentit, %1$d lukematonta vastausta</item>
+    </plurals>
+    <plurals name="community_replies_segment_unread_desc">
+        <item quantity="one">Vastaukset, %1$d lukematon</item>
+        <item quantity="other">Vastaukset, %1$d lukematonta</item>
+    </plurals>
 </resources>

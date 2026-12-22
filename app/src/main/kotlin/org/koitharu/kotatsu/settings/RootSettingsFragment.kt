@@ -9,7 +9,9 @@ import androidx.preference.Preference
 import dagger.hilt.android.AndroidEntryPoint
 import org.koitharu.kotatsu.BuildConfig
 import org.koitharu.kotatsu.R
+import org.koitharu.kotatsu.core.nav.router
 import org.koitharu.kotatsu.core.prefs.AppSettings
+import org.koitharu.kotatsu.wrap.domain.WrapAvailability
 import org.koitharu.kotatsu.core.ui.BasePreferenceFragment
 import org.koitharu.kotatsu.core.util.ext.addMenuProvider
 import org.koitharu.kotatsu.core.util.ext.getQuantityStringSafe
@@ -25,14 +27,21 @@ class RootSettingsFragment : BasePreferenceFragment(0) {
 
 	override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
 		addPreferencesFromResource(R.xml.pref_root)
-		bindPreferenceSummary("appearance", R.string.theme, R.string.list_mode, R.string.language)
+		addPreferencesFromResource(R.xml.pref_root_debug)
 		bindPreferenceSummary("reader", R.string.read_mode, R.string.scale_mode, R.string.switch_pages)
-		bindPreferenceSummary("network", R.string.storage_usage, R.string.proxy, R.string.prefetch_content)
+		bindPreferenceSummary("appearance", R.string.theme, R.string.list_mode, R.string.language)
+		bindPreferenceSummary("tracker", R.string.frequency_of_check, R.string.track_sources)
+		bindPreferenceSummary("downloads", R.string.manga_save_location, R.string.storage_usage, R.string.data_removal)
 		bindPreferenceSummary("userdata", R.string.create_or_restore_backup, R.string.periodic_backups)
-		bindPreferenceSummary("downloads", R.string.manga_save_location, R.string.downloads_wifi_only)
-		bindPreferenceSummary("tracker", R.string.track_sources, R.string.notifications_settings)
-		bindPreferenceSummary("services", R.string.suggestions, R.string.sync, R.string.tracking)
+		bindPreferenceSummary("accounts", R.string.sync, R.string.tracking, R.string.discord)
+		bindPreferenceSummary("notifications", R.string.new_chapters, R.string.suggestions)
+		bindPreferenceSummary("privacy", R.string.adult_content, R.string.app_security, R.string.your_activity)
+		bindPreferenceSummary("network", R.string.mobile_data, R.string.proxy, R.string.dns_over_https)
 		findPreference<Preference>("about")?.summary = getString(R.string.app_version, BuildConfig.VERSION_NAME)
+		findPreference<Preference>(KEY_WRAP)?.apply {
+			isVisible = false
+			title = getString(R.string.wrap_banner_title, WrapAvailability.WRAP_YEAR)
+		}
 	}
 
 	override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -47,7 +56,28 @@ class RootSettingsFragment : BasePreferenceFragment(0) {
 				}
 			}
 		}
+		findPreference<Preference>(KEY_WRAP)?.let { pref ->
+			viewModel.isWrapVisible.observe(viewLifecycleOwner) { visible ->
+				pref.isVisible = visible
+			}
+		}
 		addMenuProvider(SettingsSearchMenuProvider(activityViewModel))
+	}
+
+	override fun onResume() {
+		super.onResume()
+		findPreference<Preference>(AppSettings.KEY_SUGGESTIONS)?.setSummary(
+			if (settings.isSuggestionsEnabled) R.string.enabled else R.string.disabled,
+		)
+	}
+
+	override fun onPreferenceTreeClick(preference: Preference): Boolean = when (preference.key) {
+		KEY_WRAP -> {
+			router.showWrapAnnouncement()
+			true
+		}
+
+		else -> super.onPreferenceTreeClick(preference)
 	}
 
 	override fun setTitle(title: CharSequence?) {
@@ -58,5 +88,10 @@ class RootSettingsFragment : BasePreferenceFragment(0) {
 
 	private fun bindPreferenceSummary(key: String, @StringRes vararg items: Int) {
 		findPreference<Preference>(key)?.summary = items.joinToString { getString(it) }
+	}
+
+	private companion object {
+
+		const val KEY_WRAP = "wrap"
 	}
 }

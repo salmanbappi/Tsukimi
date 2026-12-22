@@ -5,14 +5,12 @@ import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.viewModels
 import androidx.preference.ListPreference
-import androidx.preference.MultiSelectListPreference
 import androidx.preference.Preference
 import androidx.preference.TwoStatePreference
 import dagger.hilt.android.AndroidEntryPoint
 import org.koitharu.kotatsu.R
 import org.koitharu.kotatsu.core.nav.router
 import org.koitharu.kotatsu.core.prefs.AppSettings
-import org.koitharu.kotatsu.core.prefs.TriStateOption
 import org.koitharu.kotatsu.core.ui.BasePreferenceFragment
 import org.koitharu.kotatsu.core.util.ext.getQuantityStringSafe
 import org.koitharu.kotatsu.core.util.ext.observe
@@ -31,20 +29,10 @@ class SourcesSettingsFragment : BasePreferenceFragment(R.string.remote_sources),
 		findPreference<ListPreference>(AppSettings.KEY_SOURCES_ORDER)?.run {
 			entryValues = SourcesSortOrder.entries.names()
 			entries = SourcesSortOrder.entries.map { context.getString(it.titleResId) }.toTypedArray()
-			setDefaultValueCompat(SourcesSortOrder.MANUAL.name)
+			setDefaultValueCompat(SourcesSortOrder.SCORE.name)
 		}
-        findPreference<ListPreference>(AppSettings.KEY_INCOGNITO_NSFW)?.run {
-            entryValues = TriStateOption.entries.names()
-            setDefaultValueCompat(TriStateOption.ASK.name)
-        }
-		findPreference<MultiSelectListPreference>(AppSettings.KEY_PREFERRED_LOCALES)?.run {
-			val locales = viewModel.allLocales
-			entryValues = locales.toTypedArray()
-			entries = locales.map {
-				java.util.Locale(it).getDisplayLanguage(java.util.Locale.getDefault())
-					.replaceFirstChar { char -> char.uppercase() }
-			}.toTypedArray()
-		}
+		// Nothing to switch where no parsers are ever downloaded
+		findPreference<Preference>(AppSettings.KEY_PARSERS_AUTO_UPDATE)?.isVisible = viewModel.isParsersUpdateSupported
 	}
 
 	override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -84,16 +72,6 @@ class SourcesSettingsFragment : BasePreferenceFragment(R.string.remote_sources),
 	override fun onPreferenceTreeClick(preference: Preference): Boolean = when (preference.key) {
 		AppSettings.KEY_SOURCES_CATALOG -> {
 			router.openSourcesCatalog()
-			true
-		}
-		
-		"extensions_catalog" -> {
-			router.openExtensionsCatalog()
-			true
-		}
-
-		"extension_repos" -> {
-			router.openExtensionRepos()
 			true
 		}
 

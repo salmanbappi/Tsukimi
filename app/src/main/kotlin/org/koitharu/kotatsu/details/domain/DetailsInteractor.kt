@@ -59,13 +59,14 @@ class DetailsInteractor @Inject constructor(
 	fun observeIncognitoMode(mangaFlow: Flow<Manga?>): Flow<TriStateOption> {
 		return mangaFlow
 			.filterNotNull()
-			.distinctUntilChangedBy { it.isNsfw() }
+			.distinctUntilChangedBy { it.id to it.isNsfw() }
 			.combine(observeIncognitoMode()) { manga, globalIncognito ->
-				when {
-					globalIncognito -> TriStateOption.ENABLED
-					manga.isNsfw() -> settings.incognitoModeForNsfw
-					else -> TriStateOption.DISABLED
-				}
+				resolveIncognitoOption(
+					globalIncognito = globalIncognito,
+					isNsfw = manga.isNsfw(),
+					nsfwOption = settings.incognitoModeForNsfw,
+					isNsfwIncognitoDisabledForManga = settings.isNsfwIncognitoDisabledFor(manga.id),
+				)
 			}
 	}
 
@@ -92,15 +93,22 @@ class DetailsInteractor @Inject constructor(
 
 	suspend fun findRemote(seed: Manga) = localMangaRepository.getRemoteManga(seed)
 
-	suspend fun findSavedManga(manga: Manga, withDetails: Boolean) = localMangaRepository.findSavedManga(manga, withDetails)
-
-	fun observeReadChapters(mangaId: Long): Flow<List<Long>> {
-		return historyRepository.observeReadChapters(mangaId)
-	}
-
-	fun observeReadChaptersEntities(mangaId: Long) = historyRepository.observeReadChaptersEntities(mangaId)
-
 	private fun observeIncognitoMode() = settings.observeAsFlow(AppSettings.KEY_INCOGNITO_MODE) {
 		isIncognitoModeEnabled
+	}
+
+	internal companion object {
+
+		internal fun resolveIncognitoOption(
+			globalIncognito: Boolean,
+			isNsfw: Boolean,
+			nsfwOption: TriStateOption,
+			isNsfwIncognitoDisabledForManga: Boolean,
+		): TriStateOption = when {
+			globalIncognito -> TriStateOption.ENABLED
+			!isNsfw -> TriStateOption.DISABLED
+			nsfwOption == TriStateOption.ASK && isNsfwIncognitoDisabledForManga -> TriStateOption.DISABLED
+			else -> nsfwOption
+		}
 	}
 }

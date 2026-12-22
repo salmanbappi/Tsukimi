@@ -1,6 +1,5 @@
 package org.koitharu.kotatsu.details.ui.pager.chapters
 
-import android.view.HapticFeedbackConstants
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -12,12 +11,9 @@ import androidx.core.view.updatePadding
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import androidx.recyclerview.widget.ItemTouchHelper
-import androidx.appcompat.widget.PopupMenu
 import com.google.android.material.chip.Chip
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import org.koitharu.kotatsu.R
@@ -47,7 +43,6 @@ import org.koitharu.kotatsu.list.ui.model.ListModel
 import org.koitharu.kotatsu.reader.ui.ReaderNavigationCallback
 import org.koitharu.kotatsu.reader.ui.ReaderState
 import kotlin.math.roundToInt
-import javax.inject.Inject
 
 @AndroidEntryPoint
 class ChaptersFragment :
@@ -90,7 +85,6 @@ class ChaptersFragment :
 		with(binding.recyclerViewChapters) {
 			addItemDecoration(TypedListSpacingDecoration(context, true))
 			checkNotNull(selectionController).attachToRecyclerView(this)
-			ItemTouchHelper(ChapterSwipeCallback(viewModel, chaptersAdapter!!)).attachToRecyclerView(this)
 			setHasFixedSize(true)
 			PagerNestedScrollHelper(this).bind(viewLifecycleOwner)
 			adapter = chaptersAdapter
@@ -115,16 +109,6 @@ class ChaptersFragment :
 	}
 
 	override fun onItemClick(item: ChapterListItem, view: View) {
-		view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
-		if (view.id == R.id.button_download) {
-			when {
-				item.isDeletionConfirmation -> viewModel.deleteChapter(requireContext(), item.chapter.id)
-				item.isDownloaded -> viewModel.toggleDeletionConfirmation(item.chapter.id)
-				item.downloadProgress >= 0 -> viewModel.cancelDownload(item.chapter.id)
-				else -> viewModel.download(setOf(item.chapter.id), false)
-			}
-			return
-		}
 		if (selectionController?.onItemClick(item.chapter.id) == true) {
 			return
 		}
@@ -132,51 +116,17 @@ class ChaptersFragment :
 		if (listener != null && listener.onChapterSelected(item.chapter)) {
 			dismissParentDialog()
 		} else {
-			val history = viewModel.mangaHistory.value
-			val (page, scroll) = if (history != null && history.chapterId == item.chapter.id) {
-				history.page to history.scroll
-			} else {
-				(if (item.readPage >= 0) item.readPage else 0) to 0
-			}
 			router.openReader(
 				ReaderIntent.Builder(view.context)
 					.manga(viewModel.getMangaOrNull() ?: return)
-					.state(ReaderState(item.chapter.id, page, scroll))
+					.state(ReaderState(item.chapter.id, 0, 0))
 					.build(),
 			)
 		}
 	}
 
 	override fun onItemLongClick(item: ChapterListItem, view: View): Boolean {
-		view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
-		val controller = selectionController ?: return false
-		if (controller.count > 0) {
-			if (!controller.peekCheckedIds().contains(item.chapter.id)) {
-				controller.onItemClick(item.chapter.id)
-			}
-			val allItems = viewModel.chapters.value
-			val selectedIds = controller.peekCheckedIds()
-			var minIndex = -1
-			var maxIndex = -1
-			for ((index, listItem) in allItems.withIndex()) {
-				if (listItem is ChapterListItem && selectedIds.contains(listItem.chapter.id)) {
-					if (minIndex == -1) minIndex = index
-					maxIndex = index
-				}
-			}
-			if (minIndex != -1 && maxIndex != -1 && minIndex != maxIndex) {
-				val rangeIds = HashSet<Long>()
-				for (i in minIndex..maxIndex) {
-					val listItem = allItems[i]
-					if (listItem is ChapterListItem) {
-						rangeIds.add(listItem.chapter.id)
-					}
-				}
-				controller.addAll(rangeIds)
-			}
-			return true
-		}
-		return controller.onItemLongClick(view, item.chapter.id)
+		return selectionController?.onItemLongClick(view, item.chapter.id) == true
 	}
 
 	override fun onItemContextClick(item: ChapterListItem, view: View): Boolean {

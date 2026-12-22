@@ -44,7 +44,7 @@ class ScrobblingSelectorViewModel @Inject constructor(
 
 	val manga = savedStateHandle.require<ParcelableManga>(AppRouter.KEY_MANGA).manga
 
-	val availableScrobblers = scrobblers.filter { it.isEnabled }
+	val availableScrobblers = scrobblers.filter { it.isEnabled && it.scrobblerService.supportsManga(manga) }
 
 	val selectedScrobblerIndex = MutableStateFlow(0)
 
@@ -78,7 +78,7 @@ class ScrobblingSelectorViewModel @Inject constructor(
 				},
 			)
 		}
-	}.stateIn(viewModelScope + Dispatchers.Default, SharingStarted.Eagerly, listOf(LoadingState))
+	}.stateIn(viewModelScope + Dispatchers.Default, SharingStarted.Eagerly, listOf(LoadingState()))
 
 	val selectedItemId = MutableStateFlow(NO_ID)
 	val onClose = MutableEventFlow<Unit>()
@@ -153,6 +153,9 @@ class ScrobblingSelectorViewModel @Inject constructor(
 		}
 		doneJob = launchLoadingJob(Dispatchers.Default) {
 			val prevInfo = currentScrobbler.getScrobblingInfoOrNull(manga.id)
+			if (prevInfo != null && prevInfo.targetId != targetId) {
+				currentScrobbler.unregisterScrobbling(manga.id)
+			}
 			currentScrobbler.linkManga(manga.id, targetId)
 			val history = historyRepository.getOne(manga)
 			currentScrobbler.updateScrobblingInfo(

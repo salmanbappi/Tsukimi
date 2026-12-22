@@ -1,6 +1,9 @@
 name: Automated Build & Release
 
 on:
+  push:
+    branches:
+      - devel
   workflow_dispatch:
 
 concurrency:

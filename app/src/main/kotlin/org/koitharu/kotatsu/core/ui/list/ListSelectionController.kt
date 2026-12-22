@@ -75,7 +75,7 @@ class ListSelectionController(
 	}
 
 	fun onItemClick(id: Long): Boolean {
-		if (decoration.checkedItemsCount != 0 || actionMode != null) {
+		if (decoration.checkedItemsCount != 0) {
 			decoration.toggleItemChecked(id)
 			if (decoration.checkedItemsCount == 0) {
 				actionMode?.finish()
@@ -140,10 +140,6 @@ class ListSelectionController(
 		actionMode = null
 	}
 
-	fun enterSelectionMode(): Boolean {
-		return startActionMode() != null
-	}
-
 	private fun startActionMode(): ActionMode? {
 		focusedItemId = null
 		return actionMode ?: appCompatDelegate.startSupportActionMode(this).also {
@@ -192,6 +188,7 @@ class ListSelectionController(
 			if (event == Lifecycle.Event.ON_CREATE) {
 				source.lifecycle.removeObserver(this)
 				val registry = registryOwner.savedStateRegistry
+				registry.unregisterSavedStateProvider(PROVIDER_NAME)
 				registry.registerSavedStateProvider(PROVIDER_NAME, this@ListSelectionController)
 				val state = registry.consumeRestoredStateForKey(PROVIDER_NAME)
 				if (state != null) {

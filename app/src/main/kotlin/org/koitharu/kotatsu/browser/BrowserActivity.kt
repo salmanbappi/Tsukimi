@@ -24,7 +24,8 @@ class BrowserActivity : BaseBrowserActivity() {
 
 	override fun onCreate2(savedInstanceState: Bundle?, source: MangaSource, repository: ParserMangaRepository?) {
 		setDisplayHomeAsUp(isEnabled = true, showUpAsClose = true)
-		viewBinding.webView.webViewClient = BrowserClient(this, adBlock)
+		viewBinding.webView.webViewClient = BrowserClient(this)
+		bindChromeBottomBar()
 		lifecycleScope.launch {
 			try {
 				proxyProvider.applyWebViewConfig()
@@ -44,7 +45,60 @@ class BrowserActivity : BaseBrowserActivity() {
 					viewBinding.webView.loadUrl(url)
 				}
 			}
+			updateNavigationState()
 		}
+	}
+
+	private fun bindChromeBottomBar() {
+		viewBinding.browserBottomDivider.visibility = android.view.View.VISIBLE
+		viewBinding.browserBottomBar.visibility = android.view.View.VISIBLE
+		viewBinding.buttonBrowserBack.setOnClickListener {
+			if (viewBinding.webView.canGoBack()) {
+				viewBinding.webView.goBack()
+			}
+			updateNavigationState()
+		}
+		viewBinding.buttonBrowserForward.setOnClickListener {
+			if (viewBinding.webView.canGoForward()) {
+				viewBinding.webView.goForward()
+			}
+			updateNavigationState()
+		}
+		viewBinding.buttonBrowserReload.setOnClickListener {
+			viewBinding.webView.reload()
+		}
+		viewBinding.buttonBrowserShare.setOnClickListener {
+			val url = viewBinding.webView.url
+			if (!url.isNullOrEmpty()) {
+				val shareIntent = Intent(Intent.ACTION_SEND).apply {
+					type = "text/plain"
+					putExtra(Intent.EXTRA_TEXT, url)
+					putExtra(Intent.EXTRA_SUBJECT, viewBinding.webView.title)
+				}
+				startActivity(Intent.createChooser(shareIntent, getString(R.string.share)))
+			}
+		}
+		viewBinding.buttonBrowserExternal.setOnClickListener {
+			val url = viewBinding.webView.url.orEmpty()
+			if (!router.openExternalBrowser(url, getString(R.string.open_in_browser))) {
+				Snackbar.make(viewBinding.webView, R.string.operation_not_supported, Snackbar.LENGTH_SHORT).show()
+			}
+		}
+	}
+
+	override fun onHistoryChanged() {
+		super.onHistoryChanged()
+		updateNavigationState()
+	}
+
+	private fun updateNavigationState() {
+		if (!hasViewBinding()) return
+		val canBack = viewBinding.webView.canGoBack()
+		val canForward = viewBinding.webView.canGoForward()
+		viewBinding.buttonBrowserBack.isEnabled = canBack
+		viewBinding.buttonBrowserBack.alpha = if (canBack) 1f else 0.38f
+		viewBinding.buttonBrowserForward.isEnabled = canForward
+		viewBinding.buttonBrowserForward.alpha = if (canForward) 1f else 0.38f
 	}
 
 	override fun onCreateOptionsMenu(menu: Menu): Boolean {

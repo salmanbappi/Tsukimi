@@ -10,6 +10,5 @@ fun HistoryEntity.toMangaHistory() = MangaHistory(
 	page = page,
 	scroll = scroll.toInt(),
 	percent = percent,
-	maxPercent = maxPercent,
 	chaptersCount = chaptersCount,
 )

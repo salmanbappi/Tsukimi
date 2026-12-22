@@ -16,17 +16,13 @@ import org.koitharu.kotatsu.core.db.dao.ChaptersDao
 import org.koitharu.kotatsu.core.db.dao.MangaDao
 import org.koitharu.kotatsu.core.db.dao.MangaSourcesDao
 import org.koitharu.kotatsu.core.db.dao.PreferencesDao
-import org.koitharu.kotatsu.core.db.dao.ReadChaptersDao
 import org.koitharu.kotatsu.core.db.dao.TagsDao
 import org.koitharu.kotatsu.core.db.dao.TrackLogsDao
-import org.koitharu.kotatsu.core.db.dao.ExtensionRepoDao
-import org.koitharu.kotatsu.core.db.entity.ExtensionRepoEntity
 import org.koitharu.kotatsu.core.db.entity.ChapterEntity
 import org.koitharu.kotatsu.core.db.entity.MangaEntity
 import org.koitharu.kotatsu.core.db.entity.MangaPrefsEntity
 import org.koitharu.kotatsu.core.db.entity.MangaSourceEntity
 import org.koitharu.kotatsu.core.db.entity.MangaTagsEntity
-import org.koitharu.kotatsu.core.db.entity.ReadChapterEntity
 import org.koitharu.kotatsu.core.db.entity.TagEntity
 import org.koitharu.kotatsu.core.db.migrations.Migration10To11
 import org.koitharu.kotatsu.core.db.migrations.Migration11To12
@@ -51,9 +47,6 @@ import org.koitharu.kotatsu.core.db.migrations.Migration27To28
 import org.koitharu.kotatsu.core.db.migrations.Migration28To29
 import org.koitharu.kotatsu.core.db.migrations.Migration29To30
 import org.koitharu.kotatsu.core.db.migrations.Migration2To3
-import org.koitharu.kotatsu.core.db.migrations.Migration30To31
-import org.koitharu.kotatsu.core.db.migrations.Migration31To32
-import org.koitharu.kotatsu.core.db.migrations.Migration32To33
 import org.koitharu.kotatsu.core.db.migrations.Migration3To4
 import org.koitharu.kotatsu.core.db.migrations.Migration4To5
 import org.koitharu.kotatsu.core.db.migrations.Migration5To6
@@ -62,6 +55,8 @@ import org.koitharu.kotatsu.core.db.migrations.Migration7To8
 import org.koitharu.kotatsu.core.db.migrations.Migration8To9
 import org.koitharu.kotatsu.core.db.migrations.Migration9To10
 import org.koitharu.kotatsu.core.util.ext.processLifecycleScope
+import org.koitharu.kotatsu.explore.data.SourcePresetEntity
+import org.koitharu.kotatsu.explore.data.SourcePresetsDao
 import org.koitharu.kotatsu.favourites.data.FavouriteCategoriesDao
 import org.koitharu.kotatsu.favourites.data.FavouriteCategoryEntity
 import org.koitharu.kotatsu.favourites.data.FavouriteEntity
@@ -74,21 +69,25 @@ import org.koitharu.kotatsu.scrobbling.common.data.ScrobblingDao
 import org.koitharu.kotatsu.scrobbling.common.data.ScrobblingEntity
 import org.koitharu.kotatsu.stats.data.StatsDao
 import org.koitharu.kotatsu.stats.data.StatsEntity
+import org.koitharu.kotatsu.reader.text.TextBookSettingsDao
+import org.koitharu.kotatsu.reader.text.TextBookSettingsEntity
+import org.koitharu.kotatsu.reader.text.highlight.TextHighlightDao
+import org.koitharu.kotatsu.reader.text.highlight.TextHighlightEntity
 import org.koitharu.kotatsu.suggestions.data.SuggestionDao
 import org.koitharu.kotatsu.suggestions.data.SuggestionEntity
 import org.koitharu.kotatsu.tracker.data.TrackEntity
 import org.koitharu.kotatsu.tracker.data.TrackLogEntity
 import org.koitharu.kotatsu.tracker.data.TracksDao
 
-const val DATABASE_VERSION = 33
+const val DATABASE_VERSION = 30
 
 @Database(
 	entities = [
 		MangaEntity::class, TagEntity::class, HistoryEntity::class, MangaTagsEntity::class, ChapterEntity::class,
 		FavouriteCategoryEntity::class, FavouriteEntity::class, MangaPrefsEntity::class, TrackEntity::class,
 		TrackLogEntity::class, SuggestionEntity::class, BookmarkEntity::class, ScrobblingEntity::class,
-		MangaSourceEntity::class, StatsEntity::class, LocalMangaIndexEntity::class, ReadChapterEntity::class,
-		ExtensionRepoEntity::class,
+		MangaSourceEntity::class, StatsEntity::class, LocalMangaIndexEntity::class,
+		SourcePresetEntity::class, TextHighlightEntity::class, TextBookSettingsEntity::class,
 	],
 	version = DATABASE_VERSION,
 )
@@ -124,9 +123,11 @@ abstract class MangaDatabase : RoomDatabase() {
 
 	abstract fun getChaptersDao(): ChaptersDao
 
-	abstract fun getReadChaptersDao(): ReadChaptersDao
+	abstract fun getSourcePresetsDao(): SourcePresetsDao
 
-	abstract fun getExtensionRepoDao(): ExtensionRepoDao
+	abstract fun getTextHighlightDao(): TextHighlightDao
+
+	abstract fun getTextBookSettingsDao(): TextBookSettingsDao
 }
 
 fun getDatabaseMigrations(context: Context): Array<Migration> = arrayOf(
@@ -153,15 +154,13 @@ fun getDatabaseMigrations(context: Context): Array<Migration> = arrayOf(
 	Migration21To22(),
 	Migration22To23(),
 	Migration23To24(),
+	Migration24To23(),
 	Migration24To25(),
 	Migration25To26(),
 	Migration26To27(),
 	Migration27To28(),
 	Migration28To29(),
 	Migration29To30(),
-	Migration30To31(),
-	Migration31To32(),
-	Migration32To33(),
 )
 
 fun MangaDatabase(context: Context): MangaDatabase = Room

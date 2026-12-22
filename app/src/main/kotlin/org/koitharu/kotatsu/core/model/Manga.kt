@@ -10,6 +10,7 @@ import androidx.core.net.toUri
 import androidx.core.os.LocaleListCompat
 import androidx.core.text.buildSpannedString
 import androidx.core.text.strikeThrough
+import org.koitharu.kotatsu.BuildConfig
 import org.koitharu.kotatsu.R
 import org.koitharu.kotatsu.core.ui.model.MangaOverride
 import org.koitharu.kotatsu.core.util.ext.iterator
@@ -123,15 +124,45 @@ fun Manga.getPreferredBranch(history: MangaHistory?): String? {
 	return groups.maxByOrNull { it.value.size }?.key
 }
 
+/**
+ * Finds [previous], a chapter of an earlier load of this list, again after the source gave it a new id.
+ *
+ * Some sources derive chapter ids from data that changes between two loads of the same chapter: a mirror host
+ * in the chapter link, a scanlation group name, a re-upload. The same chapter is the one with the same link in
+ * the same branch, else the only one with the same volume and number in that branch, else the only one with the
+ * same link. Returns null rather than a guess when that is ambiguous.
+ */
+fun List<MangaChapter>.findSameChapter(previous: MangaChapter): MangaChapter? {
+	firstOrNull { it.url == previous.url && it.branch == previous.branch }?.let { return it }
+	singleOrNull {
+		it.branch == previous.branch && it.volume == previous.volume && it.number == previous.number &&
+			(previous.number > 0f || it.title == previous.title) // 0 often means "no number"
+	}?.let { return it }
+	return singleOrNull { it.url == previous.url }
+}
+
 val Manga.isLocal: Boolean
 	get() = source == LocalMangaSource
 
 val Manga.isBroken: Boolean
 	get() = source == UnknownMangaSource
 
+/**
+ * Shareable link that opens this manga in the app.
+ *
+ * Points at [BuildConfig.APP_LINK_HOST], served by the worker in `web/`. Https rather than the
+ * `kotatsu://` scheme because chat apps only linkify real urls, and because Android can verify this
+ * domain as an app link and open it without a chooser. Recipients without the app - or with an
+ * unverified build - land on the worker, which bounces them to the `kotatsu://` form.
+ *
+ * The link carries everything needed to find the manga again, so the receiving app resolves it
+ * against its own parser for that source and never calls the host for data.
+ */
 val Manga.appUrl: Uri
-	get() = "https://kotatsu.app/manga".toUri()
-		.buildUpon()
+	get() = Uri.Builder()
+		.scheme("https")
+		.authority(BuildConfig.APP_LINK_HOST)
+		.path("manga")
 		.appendQueryParameter("source", source.name)
 		.appendQueryParameter("name", title)
 		.appendQueryParameter("url", url)

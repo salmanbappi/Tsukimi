@@ -1,6 +1,5 @@
 package org.koitharu.kotatsu.details.ui.pager.chapters
 
-import android.view.HapticFeedbackConstants
 import android.view.Menu
 import android.view.MenuInflater
 import android.view.MenuItem
@@ -10,15 +9,13 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.snackbar.Snackbar
 import org.koitharu.kotatsu.R
 import org.koitharu.kotatsu.core.model.LocalMangaSource
+import org.koitharu.kotatsu.core.model.isBookOrNovel
 import org.koitharu.kotatsu.core.nav.AppRouter
 import org.koitharu.kotatsu.core.ui.list.BaseListSelectionCallback
 import org.koitharu.kotatsu.core.ui.list.ListSelectionController
-import org.koitharu.kotatsu.core.util.ext.asArrayList
 import org.koitharu.kotatsu.core.util.ext.printStackTraceDebug
 import org.koitharu.kotatsu.core.util.ext.toCollection
-import org.koitharu.kotatsu.core.util.ext.toLongArray
 import org.koitharu.kotatsu.core.util.ext.toSet
-import org.koitharu.kotatsu.details.ui.model.ChapterListItem
 import org.koitharu.kotatsu.details.ui.pager.ChaptersPagesViewModel
 import org.koitharu.kotatsu.local.ui.LocalChaptersRemoveService
 
@@ -33,14 +30,12 @@ class ChaptersSelectionCallback(
 		menuInflater: MenuInflater,
 		menu: Menu
 	): Boolean {
-		recyclerView.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
 		menuInflater.inflate(R.menu.mode_chapters, menu)
 		return true
 	}
 
 	override fun onPrepareActionMode(controller: ListSelectionController, mode: ActionMode?, menu: Menu): Boolean {
 		val selectedIds = controller.peekCheckedIds()
-		recyclerView.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
 		val allItems = viewModel.chapters.value
 		val items = allItems.withIndex().filter { it.value.chapter.id in selectedIds }
 		var canSave = true
@@ -49,25 +44,10 @@ class ChaptersSelectionCallback(
 			val isLocal = x.isDownloaded || x.chapter.source == LocalMangaSource
 			if (isLocal) canSave = false else canDelete = false
 		}
-		menu.findItem(R.id.action_save).isVisible = false // canSave
-		menu.findItem(R.id.action_delete).isVisible = false // canDelete
+		menu.findItem(R.id.action_save).isVisible = canSave
+		menu.findItem(R.id.action_delete).isVisible = canDelete
 		menu.findItem(R.id.action_select_all).isVisible = items.size < allItems.size
-		val allRead = items.all { !it.value.isUnread }
-		
 		menu.findItem(R.id.action_mark_current).isVisible = items.size == 1
-		menu.findItem(R.id.action_mark_up_to).isVisible = items.size == 1
-		
-		val markReadItem = menu.findItem(R.id.action_mark_read)
-		val markUnreadItem = menu.findItem(R.id.action_mark_unread)
-		
-		if (allRead) {
-			markReadItem.isVisible = false
-			markUnreadItem.isVisible = true
-		} else {
-			markReadItem.isVisible = true
-			markUnreadItem.isVisible = false
-		}
-		
 		mode?.title = items.size.toString()
 		var hasGap = false
 		for (i in 0 until items.size - 1) {
@@ -76,7 +56,7 @@ class ChaptersSelectionCallback(
 				break
 			}
 		}
-		menu.findItem(R.id.action_select_range).isVisible = false // hasGap
+		menu.findItem(R.id.action_select_range).isVisible = hasGap
 		return true
 	}
 
@@ -100,18 +80,23 @@ class ChaptersSelectionCallback(
 					ids.isEmpty() || manga == null -> Unit
 					ids.size == manga.chapters?.size -> viewModel.deleteLocal()
 					else -> {
-						viewModel.deleteChapters(recyclerView.context, ids.toSet())
+						LocalChaptersRemoveService.start(recyclerView.context, manga, ids.toSet())
+						val msgRes = if (manga.isBookOrNovel()) {
+							R.string.parts_will_removed_background
+						} else {
+							R.string.chapters_will_removed_background
+						}
 						try {
 							Snackbar.make(
 								recyclerView,
-								R.string.chapters_will_removed_background,
+								msgRes,
 								Snackbar.LENGTH_LONG,
 							).show()
 						} catch (e: IllegalArgumentException) {
 							e.printStackTraceDebug()
 							Toast.makeText(
 								recyclerView.context,
-								R.string.chapters_will_removed_background,
+								msgRes,
 								Toast.LENGTH_SHORT,
 							).show()
 						}
@@ -152,44 +137,7 @@ class ChaptersSelectionCallback(
 			R.id.action_mark_current -> {
 				val ids = controller.peekCheckedIds()
 				if (ids.size == 1) {
-					recyclerView.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
 					viewModel.markChapterAsCurrent(ids.first())
-				} else {
-					return false
-				}
-				mode?.finish()
-				true
-			}
-
-			R.id.action_mark_up_to -> {
-				val ids = controller.peekCheckedIds()
-				if (ids.size == 1) {
-					recyclerView.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
-					viewModel.markAsReadUpTo(ids.first())
-				} else {
-					return false
-				}
-				mode?.finish()
-				true
-			}
-
-			R.id.action_mark_read -> {
-				val ids = controller.peekCheckedIds()
-				if (ids.isNotEmpty()) {
-					recyclerView.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
-					viewModel.markChaptersAsRead(ids.toLongArray().toList())
-				} else {
-					return false
-				}
-				mode?.finish()
-				true
-			}
-
-			R.id.action_mark_unread -> {
-				val ids = controller.peekCheckedIds()
-				if (ids.isNotEmpty()) {
-					recyclerView.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
-					viewModel.markChaptersAsUnread(ids.toLongArray().toList())
 				} else {
 					return false
 				}

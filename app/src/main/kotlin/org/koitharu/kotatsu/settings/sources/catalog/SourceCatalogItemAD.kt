@@ -15,6 +15,7 @@ import org.koitharu.kotatsu.core.util.ext.setTextAndVisible
 import org.koitharu.kotatsu.databinding.ItemEmptyHintBinding
 import org.koitharu.kotatsu.databinding.ItemSourceCatalogBinding
 import org.koitharu.kotatsu.list.ui.model.ListModel
+import org.koitharu.kotatsu.sourcescore.ui.HotSourceMarker
 import androidx.appcompat.R as appcompatR
 
 fun sourceCatalogItemSourceAD(
@@ -39,8 +40,10 @@ fun sourceCatalogItemSourceAD(
 		end = (basePadding - context.resources.getDimensionPixelOffset(R.dimen.margin_small)).coerceAtLeast(0),
 	)
 
+	val hotMarker = HotSourceMarker(context)
+
 	bind {
-		binding.textViewTitle.text = item.source.getTitle(context)
+		binding.textViewTitle.text = hotMarker.decorate(item.source.getTitle(context), item.isHot, atStart = true)
 		binding.textViewDescription.text = item.source.getSummary(context)
 		binding.textViewDescription.drawableStart = if (item.source.isBroken) {
 			ContextCompat.getDrawable(context, R.drawable.ic_off_small)
@@ -49,18 +52,24 @@ fun sourceCatalogItemSourceAD(
 		}
 		FaviconDrawable(context, R.style.FaviconDrawable_Small, item.source.name)
 		binding.imageViewIcon.setImageAsync(item.source)
+		binding.imageViewAdd.setImageResource(
+			if (item.isInPreset) R.drawable.ic_check else R.drawable.ic_add,
+		)
 	}
 }
 
-fun sourceCatalogItemHintAD() = adapterDelegateViewBinding<SourceCatalogItem.Hint, ListModel, ItemEmptyHintBinding>(
+fun sourceCatalogItemHintAD(
+	onActionClick: () -> Unit,
+) = adapterDelegateViewBinding<SourceCatalogItem.Hint, ListModel, ItemEmptyHintBinding>(
 	{ inflater, parent -> ItemEmptyHintBinding.inflate(inflater, parent, false) },
 ) {
 
-	binding.buttonRetry.isVisible = false
+	binding.buttonRetry.setOnClickListener { onActionClick() }
 
 	bind {
 		binding.icon.setImageAsync(item.icon)
 		binding.textPrimary.setText(item.title)
 		binding.textSecondary.setTextAndVisible(item.text)
+		binding.buttonRetry.setTextAndVisible(item.actionResId)
 	}
 }

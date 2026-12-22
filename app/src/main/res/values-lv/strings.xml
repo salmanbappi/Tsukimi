@@ -5,7 +5,7 @@
     <string name="grid">Kastes</string>
     <string name="list_mode">Saraksta veids</string>
     <string name="settings">Iestatījumi</string>
-    <string name="remote_sources">Manga avoti</string>
+    <string name="remote_sources">Avoti</string>
     <string name="chapters">Daļas</string>
     <string name="computing_">Darbojas…</string>
     <string name="read">Lasīt</string>
@@ -96,7 +96,7 @@
     <string name="enter_password">Ievadi paroli</string>
     <string name="wrong_password">Nepareiza parole</string>
     <string name="protect_application">Pasargāt aplikāciju</string>
-    <string name="protect_application_summary">Prasīt paroli, kad atver Tsukimi</string>
+    <string name="protect_application_summary">Prasīt paroli, kad atver Kotatsu</string>
     <string name="repeat_password">Atkārto paroli</string>
     <string name="passwords_mismatch">Nesakrīt paroles</string>
     <string name="about">Par</string>
@@ -161,4 +161,237 @@
     <string name="captcha_solve">Risināt</string>
     <string name="clear_cookies">Attīrīt sīkdatnes</string>
     <string name="cookies_cleared">Visas sīkdatnes noņemtas</string>
+
+    <string name="manage_downloaded_content">Pārvaldīt lejupielādēto saturu</string>
+    <string name="manage_downloaded_content_summary">Pārlūkojiet, kārtojiet un iztīriet lejupielādēto mangu, grāmatas un romānus</string>
+    <string name="manage_downloads_scanning">Skenē lejupielādēto saturu…</string>
+    <string name="manage_downloads_empty_title">Nav lejupielādēta satura</string>
+    <string name="manage_downloads_empty_summary">Šeit tiek parādīta lejupielādētā manga, grāmatas un romāni, lai jūs redzētu, kas aizņem vietu, un varētu to atbrīvot.</string>
+    <string name="manage_downloads_hero_label">Lejupielādēts šajā ierīcē</string>
+    <string name="manage_downloads_type_manga">Manga</string>
+    <string name="manage_downloads_type_books">Grāmatas un romāni</string>
+    <string name="manage_downloads_type_novel">Romāns</string>
+    <string name="manage_downloads_type_book">Grāmata</string>
+    <string name="manage_downloads_type_book_format">%1$s grāmata</string>
+    <string name="manage_downloads_storage_split">Mangas un grāmatu un romānu aizņemtā vieta</string>
+    <string name="manage_downloads_clean_read">Iztīrīt izlasītās nodaļas</string>
+    <string name="manage_downloads_clean_read_parts">Iztīrīt izlasītās nodaļas un daļas</string>
+    <string name="manage_downloads_delete_all">Dzēst visu</string>
+    <string name="manage_downloads_search_hint">Meklēt lejupielādēs</string>
+    <string name="manage_downloads_filter_all">Visi</string>
+    <string name="manage_downloads_sort_oldest">Vispirms vecākie</string>
+    <string name="manage_downloads_sort_largest">Lielākie</string>
+    <string name="manage_downloads_sort_title">A–Z</string>
+    <string name="manage_downloads_select">Atlasīt</string>
+    <string name="manage_downloads_select_all">Atlasīt visu</string>
+    <string name="manage_downloads_deselect_all">Noņemt visu atlasi</string>
+    <string name="manage_downloads_select_item">Atlasīt %1$s</string>
+    <string name="manage_downloads_delete_item">Dzēst %1$s</string>
+    <string name="manage_downloads_no_match_title">Nav atbilstošu lejupielāžu</string>
+    <string name="manage_downloads_no_match_summary">Izmēģiniet citu meklēšanu vai veidu.</string>
+    <string name="manage_downloads_show_everything">Rādīt visas lejupielādes</string>
+    <string name="manage_downloads_full_book_file">Pilns grāmatas fails</string>
+    <string name="manage_downloads_read_suffix">%1$s · %2$d izlasītas</string>
+    <string name="manage_downloads_manage_chapters">Pārvaldīt nodaļas</string>
+    <string name="manage_downloads_manage_parts">Pārvaldīt daļas</string>
+    <string name="manage_downloads_show_book_file">Rādīt grāmatas failu</string>
+    <string name="manage_downloads_to_free">Atbrīvos %1$s</string>
+    <string name="manage_downloads_clear_selection">Notīrīt atlasi</string>
+    <string name="manage_downloads_delete_manga_title">Dzēst mangu?</string>
+    <string name="manage_downloads_delete_novel_title">Dzēst romānu?</string>
+    <string name="manage_downloads_delete_book_title">Dzēst grāmatu?</string>
+    <string name="manage_downloads_delete_item_message">“%1$s” tiks noņemts no šīs ierīces, atbrīvojot %2$s. Šo darbību nevar atsaukt.</string>
+    <string name="manage_downloads_delete_all_title">Dzēst visas lejupielādes?</string>
+    <string name="manage_downloads_delete_all_manga_title">Dzēst visu lejupielādēto mangu?</string>
+    <string name="manage_downloads_delete_all_books_title">Dzēst visas lejupielādētās grāmatas un romānus?</string>
+    <string name="manage_downloads_select_read">Atlasīt izlasītos</string>
+    <string name="manage_downloads_oldest_half">Vecākā puse</string>
+    <string name="manage_downloads_selected_of">Atlasīti %1$d no %2$d</string>
+    <string name="manage_downloads_no_chapters">Šajā lejupielādē netika atrastas atsevišķas nodaļas.</string>
+    <string name="manage_downloads_no_parts">Šajā lejupielādē netika atrastas atsevišķas daļas.</string>
+    <string name="manage_downloads_single_file_summary">Šī grāmata tiek glabāta kā viens fails, tāpēc to var dzēst tikai kopumā.</string>
+    <string name="manage_downloads_delete_entire_manga">Dzēst visu mangu</string>
+    <string name="manage_downloads_delete_entire_novel">Dzēst visu romānu</string>
+    <string name="manage_downloads_pick_chapters">Atlasiet dzēšamās nodaļas</string>
+    <string name="manage_downloads_pick_parts">Atlasiet dzēšamās daļas</string>
+    <string name="manage_downloads_deleting">Dzēš…</string>
+    <string name="manage_downloads_delete_failed">Neizdevās dzēst atlasītās lejupielādes</string>
+    <string name="manage_downloads_deleted_item">Dzēsts “%1$s” · atbrīvots %2$s</string>
+    <string name="manage_downloads_delete_item_failed">Neizdevās dzēst “%1$s”</string>
+    <string name="manage_downloads_nothing_to_clean">Nav izlasīta satura, ko iztīrīt</string>
+    <string name="manage_downloads_clean_failed">Neizdevās iztīrīt izlasītās nodaļas</string>
+    <string name="manage_downloads_delete_chapters_failed">Neizdevās dzēst atlasītās nodaļas</string>
+    <string name="manage_downloads_delete_parts_failed">Neizdevās dzēst atlasītās daļas</string>
+    <string name="book_parts">Daļas</string>
+    <string name="book_format">Grāmata</string>
+    <string name="single_book_file">Pilna grāmata</string>
+    <string name="part_d_of_d">%1$d. daļa no %2$d</string>
+    <string name="no_book_parts">Nav daļu</string>
+    <string name="book_parts_all">Visas daļas</string>
+    <string name="delete_book">Dzēst grāmatu</string>
+    <string name="save_book">Saglabāt grāmatu / romānu</string>
+    <string name="saved_book">Saglabāta grāmata</string>
+    <string name="this_book">Šī grāmata</string>
+    <string name="download_option_whole_book">Visa grāmata / romāns</string>
+    <string name="download_option_all_parts">Visas daļas (%s)</string>
+    <string name="book_parts_selection_hint">Turiet nospiestu daļu sarakstā, lai atlasītu konkrētas daļas lejupielādei</string>
+    <string name="delete_read_parts">Dzēst izlasītās daļas</string>
+    <string name="no_parts_deleted">Neviena daļa netika dzēsta</string>
+    <string name="parts_will_removed_background">Atlasītās daļas tiks noņemtas fonā</string>
+    <plurals name="manage_downloads_item_count">
+        <item quantity="one">%1$d lejupielāde</item>
+        <item quantity="other">%1$d lejupielādes</item>
+    </plurals>
+    <plurals name="manage_downloads_selected_count">
+        <item quantity="one">Atlasīts %1$d</item>
+        <item quantity="other">Atlasīti %1$d</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_manga_count_title">
+        <item quantity="one">Dzēst %1$d mangu?</item>
+        <item quantity="other">Dzēst %1$d mangas?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_books_count_title">
+        <item quantity="one">Dzēst %1$d grāmatu vai romānu?</item>
+        <item quantity="other">Dzēst %1$d grāmatas un romānus?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_mixed_count_title">
+        <item quantity="one">Dzēst %1$d lejupielādi?</item>
+        <item quantity="other">Dzēst %1$d lejupielādes?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_message">
+        <item quantity="one">%1$d lejupielāde tiks noņemta no šīs ierīces, atbrīvojot %2$s. Šo darbību nevar atsaukt.</item>
+        <item quantity="other">%1$d lejupielādes tiks noņemtas no šīs ierīces, atbrīvojot %2$s. Šo darbību nevar atsaukt.</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_chapters">
+        <item quantity="one">Dzēst %1$d nodaļu</item>
+        <item quantity="other">Dzēst %1$d nodaļas</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_parts">
+        <item quantity="one">Dzēst %1$d daļu</item>
+        <item quantity="other">Dzēst %1$d daļas</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_manga">
+        <item quantity="one">Dzēsta %1$d manga · atbrīvots %2$s</item>
+        <item quantity="other">Dzēstas %1$d mangas · atbrīvots %2$s</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_books">
+        <item quantity="one">Dzēsta %1$d grāmata vai romāns · atbrīvots %2$s</item>
+        <item quantity="other">Dzēstas %1$d grāmatas un romāni · atbrīvots %2$s</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_mixed">
+        <item quantity="one">Dzēsta %1$d lejupielāde · atbrīvots %2$s</item>
+        <item quantity="other">Dzēstas %1$d lejupielādes · atbrīvots %2$s</item>
+    </plurals>
+    <plurals name="manage_downloads_some_failed">
+        <item quantity="one">%1$d neizdevās dzēst</item>
+        <item quantity="other">%1$d neizdevās dzēst</item>
+    </plurals>
+    <plurals name="manage_downloads_cleaned_chapters">
+        <item quantity="one">Iztīrīta %1$d izlasīta nodaļa</item>
+        <item quantity="other">Iztīrītas %1$d izlasītas nodaļas</item>
+    </plurals>
+    <plurals name="manage_downloads_cleaned_chapters_parts">
+        <item quantity="one">Iztīrīta %1$d izlasīta nodaļa vai daļa</item>
+        <item quantity="other">Iztīrītas %1$d izlasītas nodaļas un daļas</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_chapters">
+        <item quantity="one">Dzēsta %1$d nodaļa · atbrīvots %2$s</item>
+        <item quantity="other">Dzēstas %1$d nodaļas · atbrīvots %2$s</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_parts">
+        <item quantity="one">Dzēsta %1$d daļa · atbrīvots %2$s</item>
+        <item quantity="other">Dzēstas %1$d daļas · atbrīvots %2$s</item>
+    </plurals>
+    <plurals name="book_parts">
+        <item quantity="one">%1$d daļa</item>
+        <item quantity="other">%1$d daļas</item>
+    </plurals>
+
+    <string name="no_manga_sources">Nav avotu</string>
+    <string name="no_manga_sources_text">Iespējojiet avotus, lai tiešsaistē lasītu mangu, romānus un grāmatas</string>
+    <string name="search_hint">Ievadiet nosaukumu, žanru, veidu vai avotu</string>
+    <string name="community_avatar">Profila attēls</string>
+    <string name="community_avatar_summary">Pielāgojiet savu avatāru komentāros</string>
+    <string name="community_avatar_pending">Saglabāts šajā ierīcē — tiks automātiski sinhronizēts, kad serveris būs gatavs</string>
+    <string name="community_avatar_pending_summary">%1$s — gaida sinhronizāciju</string>
+    <string name="community_avatar_title">Profila attēls</string>
+    <string name="community_avatar_onboarding_title">Izvēlieties profila attēlu</string>
+    <string name="community_avatar_onboarding_body">Pielāgojiet avatāru, kas redzams pie jūsu komentāriem. To var mainīt jebkurā laikā kopienas iestatījumos.</string>
+    <string name="community_avatar_prompt_title">Jaunums: pielāgoti profila attēli</string>
+    <string name="community_avatar_prompt_body">Personalizējiet savu izskatu kopienas komentāros ar Kototoro, kaķiem, fantāzijas tēliem un familiāriem.</string>
+    <string name="community_avatar_shuffle">Sajaukt</string>
+    <string name="community_avatar_presets">Sagataves</string>
+    <string name="community_avatar_preview_comment">Tikko pabeidzu šo nodaļu!</string>
+    <string name="community_avatar_supporter_collection">Atbalstītāju kolekcija</string>
+    <string name="community_avatar_supporter_colors">Atbalstītāju krāsas</string>
+    <string name="community_avatar_crown">Kronis</string>
+    <string name="community_avatar_crown_off">Izslēgts</string>
+    <string name="community_avatar_crown_on">Galvas kronis</string>
+    <string name="community_avatar_frame">Rāmis</string>
+    <string name="community_avatar_supporter_title">Neliels paldies atbalstītājiem.</string>
+    <string name="community_avatar_supporter_body">Priekšskatiet brīvi vai atbalstiet projektu, lai izmantotu šo avatāru.</string>
+    <string name="community_avatar_use_free">Izmantot bezmaksas versiju</string>
+    <string name="community_avatar_support_action">Atbalstīt projektu</string>
+    <string name="community_avatar_supporter_removed">Šis dizains ir pieejams atbalstītājiem. Jūsu bezmaksas avatārs joprojām ir gatavs lietošanai.</string>
+    <string name="community_sponsor_perk">Kā nelielu pateicību atbalstītāji saņem ekskluzīvus avatāru rāmjus, galvas kroņus, krāsas un aksesuārus.</string>
+    <string name="community_donation_reminder">Kotatsu-Redo ir bezmaksas un bez reklāmām. Visi ziedojumi tiek novirzīti projektam. Kā nelielu pateicību atbalstītāji var personalizēt savus avatārus ar ekskluzīviem dizainiem.</string>
+    <string name="no_manga_sources_found">Pēc jūsu vaicājuma netika atrasts neviens pieejams avots</string>
+    <string name="opds_catalogues_short">OPDS</string>
+    <string name="tracked_series">Visi izsekotie darbi</string>
+    <string name="tracked_series_summary">Skatiet visus sinhronizētos ierakstus savos izsekotājos</string>
+    <string name="all">Visi</string>
+    <string name="books_and_novels">Grāmatas un romāni</string>
+    <string name="comics_and_manga">Manga un komiksi</string>
+    <string name="content_type_novels_plural">Romāni</string>
+    <string name="content_type_books_plural">Grāmatas</string>
+    <string name="sources_catalog_show_all_languages">Rādīt visas valodas</string>
+    <string name="opds_browse_online_sources">Pārlūkot tiešsaistes grāmatu un romānu avotus</string>
+    <string name="cover_background_style">Vāka fona stils</string>
+    <string name="cover_bg_style_balanced_bleed">Līdzsvarota izplūšana</string>
+    <string name="cover_bg_style_framed_glow">Ierāmēts mirdzums</string>
+    <string name="cover_bg_style_classic_header">Klasiskā galvene</string>
+    <string name="cover_background_blur">Vāka fona izpludinājums</string>
+    <string name="cover_background_brightness">Vāka fona spilgtums</string>
+    <string name="cover_background_bottom_bleed">Apakšdaļas izplūšana</string>
+    <string name="cover_background_bottom_bleed_summary">Ļaut smalkam vāka tonim pacelties aiz apakšējās loksnes</string>
+    <string name="community_my_comments">Mani komentāri</string>
+    <string name="community_my_comments_overflow_unread">Mani komentāri · %1$d jauni</string>
+    <string name="community_segment_posted">Publicēts</string>
+    <string name="community_mark_all_replies_read">Atzīmēt visas atbildes kā lasītas</string>
+    <string name="community_mark_as_read">Atzīmēt kā lasītu</string>
+    <string name="community_all_caught_up">Viss izlasīts</string>
+    <string name="community_author_you">Jūs</string>
+    <string name="community_your_reply">Jūsu atbilde</string>
+    <string name="community_replied_to_you">Atbildēja jums</string>
+    <string name="community_new_badge">Jauns</string>
+    <string name="community_unread_reply_state">Nelasīta atbilde</string>
+    <string name="community_open_thread">Atvērt pavedienu</string>
+    <string name="community_unknown_series">Nezināms darbs</string>
+    <string name="community_chapter_short">%1$s. nod.</string>
+    <string name="community_chapter_generic">Nodaļa</string>
+    <string name="community_show_more">Rādīt vairāk</string>
+    <string name="community_show_less">Rādīt mazāk</string>
+    <string name="community_spoiler_hide">Paslēpt</string>
+    <string name="community_show_reply_preview">Rādīt atbildes priekšskatījumu</string>
+    <string name="community_open_thread_to_read">Atveriet pavedienu, lai lasītu</string>
+    <string name="community_comment_deleted_snackbar">Komentārs dzēsts</string>
+    <string name="community_comment_delete_failed">Neizdevās dzēst komentāru. Mēģiniet vēlreiz.</string>
+    <string name="community_comment_not_found">Šis komentārs pavedienā netika atrasts.</string>
+    <string name="community_offline_banner">Esat bezsaistē. Tiek rādīti saglabātie komentāri.</string>
+    <string name="community_offline_thread_unavailable">Esat bezsaistē. Izveidojiet savienojumu vēlreiz, lai atvērtu šo pavedienu.</string>
+    <string name="community_empty_all_title">Jūsu sarunas tiks rādītas šeit</string>
+    <string name="community_empty_all_body">Šī ierīce tagad saglabā jūsu komentārus un atbildes. Vecāki komentāri var parādīties, kad atkārtoti apmeklēsiet to pavedienus.</string>
+    <string name="community_empty_posted_title">Vēl nav saglabātu komentāru</string>
+    <string name="community_empty_posted_body">Šeit tiks rādīti jūsu publicētie komentāri un atbildes.</string>
+    <string name="community_empty_replies_title">Vēl nav atbilžu</string>
+    <string name="community_empty_replies_body">Kad kāds jums atbildēs, šeit atradīsiet viņa ziņu.</string>
+    <string name="community_back_to_library">Atpakaļ uz bibliotēku</string>
+    <plurals name="community_my_comments_unread_desc">
+        <item quantity="one">Mani komentāri, %1$d nelasīta atbilde</item>
+        <item quantity="other">Mani komentāri, %1$d nelasītas atbildes</item>
+    </plurals>
+    <plurals name="community_replies_segment_unread_desc">
+        <item quantity="one">Atbildes, %1$d nelasīta</item>
+        <item quantity="other">Atbildes, %1$d nelasītas</item>
+    </plurals>
 </resources>

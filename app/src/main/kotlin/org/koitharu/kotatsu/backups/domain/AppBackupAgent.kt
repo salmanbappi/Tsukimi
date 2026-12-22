@@ -8,15 +8,14 @@ import android.content.Context
 import android.os.ParcelFileDescriptor
 import androidx.annotation.VisibleForTesting
 import com.google.common.io.ByteStreams
-import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.runBlocking
 import org.koitharu.kotatsu.backups.data.BackupRepository
 import org.koitharu.kotatsu.core.db.MangaDatabase
 import org.koitharu.kotatsu.core.prefs.AppSettings
 import org.koitharu.kotatsu.explore.data.MangaSourcesRepository
-import org.koitharu.kotatsu.extension.mihon.MihonEntryPoint
 import org.koitharu.kotatsu.filter.data.SavedFiltersRepository
 import org.koitharu.kotatsu.reader.data.TapGridSettings
+import org.koitharu.kotatsu.sourcescore.data.CommunitySettings
 import java.io.File
 import java.io.FileDescriptor
 import java.io.FileInputStream
@@ -25,10 +24,6 @@ import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
 
 class AppBackupAgent : BackupAgent() {
-
-	private val mihonExtensionManager by lazy {
-		EntryPointAccessors.fromApplication(applicationContext, MihonEntryPoint::class.java).mihonExtensionManager()
-	}
 
 	override fun onBackup(
 		oldState: ParcelFileDescriptor?,
@@ -42,6 +37,19 @@ class AppBackupAgent : BackupAgent() {
 		newState: ParcelFileDescriptor?
 	) = Unit
 
+	/**
+	 * The community identity travels with the automatic backup.
+	 *
+	 * It already did, incidentally: `backup_content.xml` and `backup_rules.xml` both include every
+	 * SharedPreferences file, and `super.onFullBackup` honours that - so the key rode along in
+	 * `community.xml` whether or not anyone intended it. Passing [CommunitySettings] here makes the
+	 * agent's own archive carry it as well, so the two restore paths agree instead of one silently
+	 * doing more than the other.
+	 *
+	 * The trade is deliberate and worth naming: the key leaves the device through Google's backup
+	 * transport. That is the price of comments and ratings surviving a phone that was lost rather than
+	 * replaced on purpose.
+	 */
 	override fun onFullBackup(data: FullBackupDataOutput) {
 		super.onFullBackup(data)
 		val file = createBackupFile(
@@ -54,11 +62,12 @@ class AppBackupAgent : BackupAgent() {
 					context = applicationContext,
 					db = MangaDatabase(context = applicationContext),
 					settings = AppSettings(applicationContext),
-					mihonExtensionManager = mihonExtensionManager
 				),
 				savedFiltersRepository = SavedFiltersRepository(
 					context = applicationContext,
 				),
+				communitySettings = CommunitySettings(applicationContext),
+				// No context: the reader font (up to 30 MB) would push the archive past Android's 25 MB quota and fail the whole backup
 			),
 		)
 		try {
@@ -88,11 +97,12 @@ class AppBackupAgent : BackupAgent() {
 						context = applicationContext,
 						db = MangaDatabase(context = applicationContext),
 						settings = AppSettings(applicationContext),
-						mihonExtensionManager = mihonExtensionManager
 					),
 					savedFiltersRepository = SavedFiltersRepository(
 						context = applicationContext,
 					),
+					communitySettings = CommunitySettings(applicationContext),
+					// No context: the reader font stays out of the automatic backup, which Android drops when it passes 25 MB
 				),
 			)
 			destination.delete()

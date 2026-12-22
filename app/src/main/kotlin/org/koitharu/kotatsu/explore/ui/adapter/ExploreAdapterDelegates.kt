@@ -28,6 +28,7 @@ import org.koitharu.kotatsu.list.ui.adapter.ListItemType
 import org.koitharu.kotatsu.list.ui.model.ListModel
 import org.koitharu.kotatsu.list.ui.model.MangaCompactListModel
 import org.koitharu.kotatsu.parsers.model.Manga
+import org.koitharu.kotatsu.sourcescore.ui.HotSourceMarker
 
 fun exploreButtonsAD(
 	clickListener: View.OnClickListener,
@@ -38,7 +39,11 @@ fun exploreButtonsAD(
 	binding.buttonBookmarks.setOnClickListener(clickListener)
 	binding.buttonDownloads.setOnClickListener(clickListener)
 	binding.buttonLocal.setOnClickListener(clickListener)
+	binding.buttonBooksNovels.setOnClickListener(clickListener)
+	binding.buttonCatalogues.setOnClickListener(clickListener)
 	binding.buttonRandom.setOnClickListener(clickListener)
+	binding.buttonPresets.setOnClickListener(clickListener)
+	binding.buttonPresetsDropdown.setOnClickListener(clickListener)
 
 	bind {
 		if (item.isRandomLoading) {
@@ -47,6 +52,12 @@ fun exploreButtonsAD(
 			binding.buttonRandom.setIconResource(R.drawable.ic_dice)
 		}
 		binding.buttonRandom.isClickable = !item.isRandomLoading
+		val presetName = item.activePresetName
+		if (presetName != null) {
+			binding.buttonPresets.text = presetName
+		} else {
+			binding.buttonPresets.setText(R.string.source_presets)
+		}
 	}
 }
 
@@ -99,9 +110,10 @@ fun exploreSourceListItemAD(
 
 	AdapterDelegateClickListenerAdapter(this, listener).attach(itemView)
 	val iconPinned = ContextCompat.getDrawable(context, R.drawable.ic_pin_small)
+	val hotMarker = HotSourceMarker(context)
 
 	bind {
-		binding.textViewTitle.text = item.source.getTitle(context)
+		binding.textViewTitle.text = hotMarker.decorate(item.source.getTitle(context), item.isTrending, atStart = true)
 		binding.textViewTitle.drawableStart = if (item.source.isPinned) iconPinned else null
 		binding.textViewSubtitle.text = item.source.getSummary(context)
 		binding.imageViewIcon.setImageAsync(item.source)
@@ -123,6 +135,7 @@ fun exploreSourceGridItemAD(
 
 	AdapterDelegateClickListenerAdapter(this, listener).attach(itemView)
 	val iconPinned = ContextCompat.getDrawable(context, R.drawable.ic_pin_small)
+	val hotMarker = HotSourceMarker(context)
 
 	bind {
 		val title = item.source.getTitle(context)
@@ -135,7 +148,7 @@ fun exploreSourceGridItemAD(
 				append(item.source.getSummary(context))
 			},
 		)
-		binding.textViewTitle.text = title
+		binding.textViewTitle.text = hotMarker.decorate(title, item.isTrending, atStart = true)
 		binding.textViewTitle.drawableStart = if (item.source.isPinned) iconPinned else null
 		binding.imageViewIcon.setImageAsync(item.source)
 	}

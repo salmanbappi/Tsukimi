@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -21,14 +22,15 @@ import kotlinx.coroutines.plus
 import org.koitharu.kotatsu.R
 import org.koitharu.kotatsu.bookmarks.domain.BookmarksRepository
 import org.koitharu.kotatsu.core.model.getPreferredBranch
+import org.koitharu.kotatsu.core.model.isNsfw
 import org.koitharu.kotatsu.core.nav.MangaIntent
 import org.koitharu.kotatsu.core.prefs.AppSettings
 import org.koitharu.kotatsu.core.prefs.ListMode
 import org.koitharu.kotatsu.core.prefs.TriStateOption
 import org.koitharu.kotatsu.core.ui.util.ReversibleAction
+import org.koitharu.kotatsu.core.ui.util.ReversibleHandle
 import org.koitharu.kotatsu.core.util.ext.call
 import org.koitharu.kotatsu.core.util.ext.computeSize
-import org.koitharu.kotatsu.core.util.ext.onEachWhile
 import org.koitharu.kotatsu.details.data.MangaDetails
 import org.koitharu.kotatsu.details.domain.BranchComparator
 import org.koitharu.kotatsu.details.domain.DetailsInteractor
@@ -36,6 +38,7 @@ import org.koitharu.kotatsu.details.domain.DetailsLoadUseCase
 import org.koitharu.kotatsu.details.domain.ProgressUpdateUseCase
 import org.koitharu.kotatsu.details.domain.ReadingTimeUseCase
 import org.koitharu.kotatsu.details.domain.RelatedMangaUseCase
+import org.koitharu.kotatsu.reader.domain.PagePreloader
 import org.koitharu.kotatsu.details.ui.model.HistoryInfo
 import org.koitharu.kotatsu.details.ui.model.MangaBranch
 import org.koitharu.kotatsu.details.ui.pager.ChaptersPagesViewModel
@@ -54,28 +57,31 @@ import org.koitharu.kotatsu.scrobbling.common.domain.Scrobbler
 import org.koitharu.kotatsu.scrobbling.common.domain.model.ScrobblingInfo
 import org.koitharu.kotatsu.scrobbling.common.domain.model.ScrobblingStatus
 import org.koitharu.kotatsu.stats.data.StatsRepository
+import org.koitharu.kotatsu.discover.data.DiscoverDismissals
+import org.koitharu.kotatsu.discover.data.DismissedIndex
+import org.koitharu.kotatsu.discover.domain.MangaDismisser
 import javax.inject.Inject
-
-import androidx.work.WorkManager
 
 @HiltViewModel
 class DetailsViewModel @Inject constructor(
-	private val savedStateHandle: SavedStateHandle,
-	override val interactor: DetailsInteractor,
-	private val detailsLoadUseCase: DetailsLoadUseCase,
-	private val progressUpdateUseCase: ProgressUpdateUseCase,
 	private val historyRepository: HistoryRepository,
 	bookmarksRepository: BookmarksRepository,
 	settings: AppSettings,
-	private val statsRepository: StatsRepository,
-	private val readingTimeUseCase: ReadingTimeUseCase,
-	private val relatedMangaUseCase: RelatedMangaUseCase,
-	private val mangaListMapper: MangaListMapper,
-	private val deleteLocalMangaUseCase: DeleteLocalMangaUseCase,
 	private val scrobblers: Set<@JvmSuppressWildcards Scrobbler>,
 	@LocalStorageChanges localStorageChanges: SharedFlow<LocalManga?>,
 	downloadScheduler: DownloadWorker.Scheduler,
-	workManager: WorkManager,
+	interactor: DetailsInteractor,
+	savedStateHandle: SavedStateHandle,
+	deleteLocalMangaUseCase: DeleteLocalMangaUseCase,
+	private val relatedMangaUseCase: RelatedMangaUseCase,
+	private val mangaListMapper: MangaListMapper,
+	private val detailsLoadUseCase: DetailsLoadUseCase,
+	private val progressUpdateUseCase: ProgressUpdateUseCase,
+	private val readingTimeUseCase: ReadingTimeUseCase,
+	private val pagePreloader: PagePreloader,
+	statsRepository: StatsRepository,
+	private val dismisser: MangaDismisser,
+	dismissals: DiscoverDismissals,
 ) : ChaptersPagesViewModel(
 	settings = settings,
 	interactor = interactor,
@@ -84,7 +90,6 @@ class DetailsViewModel @Inject constructor(
 	downloadScheduler = downloadScheduler,
 	deleteLocalMangaUseCase = deleteLocalMangaUseCase,
 	localStorageChanges = localStorageChanges,
-	workManager = workManager,
 ) {
 
 	private val intent = MangaIntent(savedStateHandle)
@@ -108,6 +113,10 @@ class DetailsViewModel @Inject constructor(
 	val isStatsAvailable = statsRepository.observeHasStats(mangaId)
 		.withErrorHandling()
 		.stateIn(viewModelScope + Dispatchers.Default, SharingStarted.Eagerly, false)
+
+	/** What the reader passed on, so that the menu does not offer it for what they already did. */
+	val dismissedIndex = dismissals.observe()
+		.stateIn(viewModelScope + Dispatchers.Default, SharingStarted.Eagerly, DismissedIndex.EMPTY)
 
 	val remoteManga = MutableStateFlow<Manga?>(null)
 
@@ -147,16 +156,32 @@ class DetailsViewModel @Inject constructor(
 		.withErrorHandling()
 		.stateIn(viewModelScope + Dispatchers.Default, SharingStarted.Eagerly, emptyList())
 
-	val relatedManga: StateFlow<List<MangaListModel>> = manga.mapLatest {
-		if (it != null && settings.isRelatedMangaEnabled) {
-			mangaListMapper.toListModelList(
-				manga = relatedMangaUseCase(it).orEmpty(),
-				mode = ListMode.GRID,
-			)
-		} else {
-			emptyList()
+	private val relatedRefresh = MutableStateFlow(0)
+
+	/** Survives the screen going away and coming back from the reader, which should not cost requests again. */
+	@Volatile
+	private var loadedRelated: List<Manga>? = null
+
+	/**
+	 * Only once the manga itself is done and the reader has stayed a moment, and only while this screen is
+	 * showing: it takes requests to the same sites, and someone heading straight for the reader never sees it.
+	 */
+	val relatedManga: StateFlow<List<MangaListModel>> = relatedRefresh.mapLatest {
+		loadingJob.join()
+		val seed = manga.value
+		if (seed == null || !settings.isRelatedMangaEnabled) {
+			return@mapLatest emptyList()
 		}
-	}.stateIn(viewModelScope + Dispatchers.Default, SharingStarted.Lazily, emptyList())
+		val related = loadedRelated ?: run {
+			delay(RELATED_DELAY_MS)
+			relatedMangaUseCase(seed).orEmpty().also { loadedRelated = it }
+		}
+		mangaListMapper.toListModelList(
+			manga = if (settings.isNsfwContentDisabled) related.filterNot { it.isNsfw() } else related,
+			mode = ListMode.GRID,
+		)
+	}.withErrorHandling()
+		.stateIn(viewModelScope + Dispatchers.Default, SharingStarted.WhileSubscribed(), emptyList())
 
 	val tags = manga.mapLatest {
 		mangaListMapper.mapTags(it?.tags.orEmpty())
@@ -194,9 +219,22 @@ class DetailsViewModel @Inject constructor(
 				progressUpdateUseCase(manga.toManga())
 			}
 		}
+		launchJob(Dispatchers.Default + SkipErrors) {
+			val details = mangaDetails.firstOrNull { !it?.chapters.isNullOrEmpty() } ?: return@launchJob
+			val manga = details.toManga()
+			val history = historyRepository.getOne(manga)
+			val inProgress = history?.let { manga.findChapterById(it.chapterId) }
+			val chapter = inProgress
+				?: manga.getChapters(manga.getPreferredBranch(null)).firstOrNull()
+				?: return@launchJob
+			pagePreloader.preload(
+				manga = manga,
+				chapter = chapter,
+				startPage = if (inProgress != null) history.page else 0,
+				withImages = history != null,
+			)
+		}
 		launchJob(Dispatchers.Default) {
-			// Postpone to avoid transition lag
-			kotlinx.coroutines.delay(800)
 			val manga = mangaDetails.firstOrNull { it != null && it.isLocal } ?: return@launchJob
 			remoteManga.value = interactor.findRemote(manga.toManga())
 		}
@@ -205,11 +243,18 @@ class DetailsViewModel @Inject constructor(
 	fun reload() {
 		loadingJob.cancel()
 		loadingJob = doLoad(force = true)
+		loadedRelated = null
+		relatedRefresh.value++
 	}
+
+	private val scrobbleUpdateJobs = java.util.EnumMap<org.koitharu.kotatsu.scrobbling.common.domain.model.ScrobblerService, Job>(
+		org.koitharu.kotatsu.scrobbling.common.domain.model.ScrobblerService::class.java,
+	)
 
 	fun updateScrobbling(index: Int, rating: Float, status: ScrobblingStatus?) {
 		val scrobbler = getScrobbler(index) ?: return
-		launchJob(Dispatchers.Default) {
+		scrobbleUpdateJobs[scrobbler.scrobblerService]?.cancel()
+		scrobbleUpdateJobs[scrobbler.scrobblerService] = launchJob(Dispatchers.Default) {
 			scrobbler.updateScrobblingInfo(
 				mangaId = mangaId,
 				rating = rating,
@@ -228,6 +273,15 @@ class DetailsViewModel @Inject constructor(
 		}
 	}
 
+	/** "Not interested", from the menu of a manga the reader has not saved or read. */
+	fun dismissFromSuggestions() {
+		val manga = getMangaOrNull() ?: return
+		launchJob(Dispatchers.Default) {
+			val key = dismisser.dismiss(manga)
+			onActionDone.call(ReversibleAction(R.string.removed_from_suggestions, ReversibleHandle { dismisser.undo(key) }))
+		}
+	}
+
 	fun removeFromHistory() {
 		launchJob(Dispatchers.Default) {
 			val handle = historyRepository.delete(setOf(mangaId))
@@ -236,20 +290,37 @@ class DetailsViewModel @Inject constructor(
 	}
 
 	private fun doLoad(force: Boolean) = launchLoadingJob(Dispatchers.Default) {
+		var defaultBranch: DefaultBranch? = null
 		detailsLoadUseCase.invoke(intent, force)
-			.onEachWhile {
-				if (it.allChapters.isNotEmpty()) {
+			.onEach {
+				if (it.allChapters.isEmpty()) {
+					return@onEach
+				}
+				// The first list is usually the stored one, then comes the one just loaded from the source. Pick the
+				// default branch again when the one picked from the stored list is not in the new one (the source
+				// renamed its branches), or when it was not picked from the history and the user has kept it.
+				val picked = defaultBranch
+				val current = selectedBranch.value
+				if (picked == null || current !in it.chapters || (current == picked.name && !picked.isFromHistory)) {
 					val manga = it.toManga()
-					// find default branch
 					val hist = historyRepository.getOne(manga)
-					selectedBranch.value = manga.getPreferredBranch(hist)
-					true
-				} else {
-					false
+					val branch = manga.getPreferredBranch(hist)
+					selectedBranch.value = branch
+					defaultBranch = DefaultBranch(
+						name = branch,
+						isFromHistory = hist != null && manga.findChapterById(hist.chapterId) != null,
+					)
 				}
 			}.collect {
 				mangaDetails.value = it
 			}
+	}
+
+	private class DefaultBranch(val name: String?, val isFromHistory: Boolean)
+
+	private companion object {
+
+		const val RELATED_DELAY_MS = 1_500L
 	}
 
 	private fun getScrobbler(index: Int): Scrobbler? {

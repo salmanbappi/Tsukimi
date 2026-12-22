@@ -17,9 +17,11 @@ import org.koitharu.kotatsu.core.db.entity.MangaPrefsEntity
 import org.koitharu.kotatsu.core.db.entity.toEntities
 import org.koitharu.kotatsu.core.db.entity.toEntity
 import org.koitharu.kotatsu.core.db.entity.toManga
+import org.koitharu.kotatsu.core.db.entity.toMangaChapter
 import org.koitharu.kotatsu.core.db.entity.toMangaChapters
 import org.koitharu.kotatsu.core.db.entity.toMangaTags
 import org.koitharu.kotatsu.core.model.LocalMangaSource
+import org.koitharu.kotatsu.core.model.findSameChapter
 import org.koitharu.kotatsu.core.model.isLocal
 import org.koitharu.kotatsu.core.nav.MangaIntent
 import org.koitharu.kotatsu.core.os.AppShortcutManager
@@ -27,8 +29,10 @@ import org.koitharu.kotatsu.core.prefs.ReaderMode
 import org.koitharu.kotatsu.core.ui.model.MangaOverride
 import org.koitharu.kotatsu.core.util.ext.toFileOrNull
 import org.koitharu.kotatsu.parsers.model.Manga
+import org.koitharu.kotatsu.parsers.model.MangaChapter
 import org.koitharu.kotatsu.parsers.model.MangaSource
 import org.koitharu.kotatsu.parsers.model.MangaTag
+import org.koitharu.kotatsu.parsers.util.findById
 import org.koitharu.kotatsu.parsers.util.nullIfEmpty
 import org.koitharu.kotatsu.reader.domain.ReaderColorFilter
 import javax.inject.Inject
@@ -57,11 +61,8 @@ class MangaDataRepository @Inject constructor(
 				entity.copy(
 					cfBrightness = colorFilter?.brightness ?: 0f,
 					cfContrast = colorFilter?.contrast ?: 0f,
-					cfSharpening = colorFilter?.sharpening ?: 0f,
-					cfDenoising = colorFilter?.denoising ?: 0f,
 					cfInvert = colorFilter?.isInverted == true,
 					cfGrayscale = colorFilter?.isGrayscale == true,
-					cfBookEffect = colorFilter?.isBookBackground == true,
 				),
 			)
 		}
@@ -126,6 +127,14 @@ class MangaDataRepository @Inject constructor(
 		return db.getMangaDao().findByPublicUrl(publicUrl)?.toManga()
 	}
 
+	suspend fun findLibraryMangaBySource(source: MangaSource): List<Manga> {
+		return db.getMangaDao().findLibraryBySource(source.name).map { it.toManga() }
+	}
+
+	suspend fun findAllMangaBySource(source: MangaSource): List<Manga> {
+		return db.getMangaDao().findAllBySource(source.name).map { it.toManga() }
+	}
+
 	suspend fun resolveIntent(intent: MangaIntent, withChapters: Boolean): Manga? = when {
 		intent.manga != null -> intent.manga.withCachedChaptersIfNeeded(withChapters)
 		intent.mangaId != 0L -> findMangaById(intent.mangaId, withChapters)
@@ -150,6 +159,7 @@ class MangaDataRepository @Inject constructor(
 				db.getMangaDao().upsert(manga.toEntity(), tags)
 				if (!manga.isLocal) {
 					manga.chapters?.let { chapters ->
+						keepHistoryChapter(manga.id, chapters)
 						db.getChaptersDao().replaceAll(manga.id, chapters.withIndex().toEntities(manga.id))
 					}
 				}
@@ -157,11 +167,49 @@ class MangaDataRepository @Inject constructor(
 		}
 	}
 
+	/**
+	 * Keeps the cover a source has now, if the manga is stored. A site that moves leaves everything saved from it
+	 * with covers on its old address, however well the manga itself still opens. Overrides are stored apart from this.
+	 */
+	suspend fun updateCover(manga: Manga) {
+		val coverUrl = manga.coverUrl
+		if (!manga.isLocal && !coverUrl.isNullOrEmpty()) {
+			db.getMangaDao().updateCover(manga.id, coverUrl, manga.largeCoverUrl)
+		}
+	}
+
 	suspend fun updateChapters(manga: Manga) {
 		val chapters = manga.chapters
 		if (!chapters.isNullOrEmpty() && manga.id in db.getMangaDao()) {
-			db.getChaptersDao().replaceAll(manga.id, chapters.withIndex().toEntities(manga.id))
+			db.withTransaction {
+				keepHistoryChapter(manga.id, chapters)
+				db.getChaptersDao().replaceAll(manga.id, chapters.withIndex().toEntities(manga.id))
+			}
 		}
+	}
+
+	/**
+	 * The chapter as it was in the chapter list last stored for [mangaId], which may hold ids that a fresher load
+	 * of the source no longer has.
+	 */
+	suspend fun findCachedChapter(mangaId: Long, chapterId: Long): MangaChapter? {
+		return db.getChaptersDao().find(mangaId, chapterId)?.toMangaChapter()
+	}
+
+	/**
+	 * History only keeps a chapter id. When the source gives the history chapter a new id, the stored list is the
+	 * last place that still says which chapter it was, so move the history onto that chapter of [newChapters]
+	 * before the list is replaced. Otherwise the reading position is later guessed from a percentage, possibly
+	 * in another branch.
+	 */
+	private suspend fun keepHistoryChapter(mangaId: Long, newChapters: List<MangaChapter>) {
+		val history = db.getHistoryDao().find(mangaId) ?: return
+		if (newChapters.findById(history.chapterId) != null) {
+			return
+		}
+		val previous = findCachedChapter(mangaId, history.chapterId) ?: return
+		val same = newChapters.findSameChapter(previous) ?: return
+		db.getHistoryDao().update(history.copy(chapterId = same.id))
 	}
 
 	suspend fun gcChaptersCache() {
@@ -211,12 +259,12 @@ class MangaDataRepository @Inject constructor(
 	}
 
 	private fun MangaPrefsEntity.getColorFilterOrNull(): ReaderColorFilter? {
-		return if (cfBrightness != 0f || cfContrast != 0f || cfSharpening != 0f || cfDenoising != 0f || cfInvert || cfGrayscale || cfBookEffect) {
+		return if (cfBrightness != 0f || cfContrast != 0f || cfInvert || cfGrayscale || cfBookEffect) {
 			ReaderColorFilter(
 				brightness = cfBrightness,
 				contrast = cfContrast,
-				sharpening = cfSharpening,
-				denoising = cfDenoising,
+				sharpening = 0f,
+				denoising = 0f,
 				isInverted = cfInvert,
 				isGrayscale = cfGrayscale,
 				isBookBackground = cfBookEffect
@@ -243,8 +291,6 @@ class MangaDataRepository @Inject constructor(
 		mode = -1,
 		cfBrightness = ReaderColorFilter.EMPTY.brightness,
 		cfContrast = ReaderColorFilter.EMPTY.contrast,
-		cfSharpening = ReaderColorFilter.EMPTY.sharpening,
-		cfDenoising = ReaderColorFilter.EMPTY.denoising,
 		cfInvert = ReaderColorFilter.EMPTY.isInverted,
 		cfGrayscale = ReaderColorFilter.EMPTY.isGrayscale,
 		cfBookEffect = ReaderColorFilter.EMPTY.isBookBackground,

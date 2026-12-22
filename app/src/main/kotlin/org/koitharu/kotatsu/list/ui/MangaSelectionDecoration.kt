@@ -37,7 +37,9 @@ open class MangaSelectionDecoration(context: Context) : AbstractSelectionItemDec
 	}
 
 	override fun getItemId(parent: RecyclerView, child: View): Long {
-		return child.tag as? Long ?: NO_ID
+		val holder = parent.getChildViewHolder(child) ?: return NO_ID
+		val item = holder.getItem(MangaListModel::class.java) ?: return NO_ID
+		return item.id
 	}
 
 	override fun onDrawForeground(

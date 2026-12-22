@@ -54,30 +54,29 @@ abstract class BaseActivity<B : ViewBinding> :
 		if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
 			AppCompatDelegate.setApplicationLocales(entryPoint.settings.appLocales)
 		}
-		
-		val isTabletForced = entryPoint.settings.isTabletUiForced
-		val contextToAttach = if (isTabletForced) {
-			val config = android.content.res.Configuration(newBase.resources.configuration)
-			config.smallestScreenWidthDp = 600
-			config.screenWidthDp = 600
-			newBase.createConfigurationContext(config)
-		} else {
-			newBase
-		}
-		
-		super.attachBaseContext(contextToAttach)
+		super.attachBaseContext(newBase)
 	}
+
+	/**
+	 * If true (default), apply the app's color-scheme theme overlay on top of the manifest theme.
+	 * Override to false for activities whose manifest theme must be preserved as-is.
+	 */
+	protected open val applyColorSchemeTheme: Boolean = true
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		val settings = entryPoint.settings
 		isAmoledTheme = settings.isAmoledTheme
-		setTheme(settings.colorScheme.styleResId)
-		if (isAmoledTheme) {
-			setTheme(R.style.ThemeOverlay_Kotatsu_Amoled)
+		if (applyColorSchemeTheme) {
+			setTheme(settings.colorScheme.styleResId)
+			if (isAmoledTheme) {
+				setTheme(R.style.ThemeOverlay_Kotatsu_Amoled)
+			}
 		}
 		putDataToExtras(intent)
 		exceptionResolver = entryPoint.exceptionResolverFactory.create(this)
-		enableEdgeToEdge()
+		if (applyColorSchemeTheme) {
+			enableEdgeToEdge()
+		}
 		super.onCreate(savedInstanceState)
 	}
 
@@ -128,14 +127,6 @@ abstract class BaseActivity<B : ViewBinding> :
 	}
 
 	override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
-		if (BuildConfig.DEBUG) {
-			if (keyCode == KeyEvent.KEYCODE_VOLUME_UP) {
-				ActivityCompat.recreate(this)
-				return true
-			} else if (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {
-				throw RuntimeException("Test crash")
-			}
-		}
 		return super.onKeyDown(keyCode, event)
 	}
 

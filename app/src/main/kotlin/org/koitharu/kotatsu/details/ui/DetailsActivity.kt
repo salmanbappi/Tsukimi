@@ -2,6 +2,7 @@ package org.koitharu.kotatsu.details.ui
 
 import android.app.assist.AssistContent
 import android.content.Context
+import android.graphics.Color
 import android.os.Bundle
 import android.text.SpannedString
 import android.view.Gravity
@@ -14,13 +15,15 @@ import androidx.core.text.buildSpannedString
 import androidx.core.text.inSpans
 import androidx.core.text.method.LinkMovementMethodCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.doOnLayout
 import androidx.core.view.isGone
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import androidx.core.view.updatePaddingRelative
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.transition.TransitionManager
 import coil3.ImageLoader
 import coil3.request.ImageRequest
@@ -36,9 +39,11 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.FlowCollector
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.flow.filterNot
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import org.koitharu.kotatsu.R
 import org.koitharu.kotatsu.bookmarks.domain.Bookmark
 import org.koitharu.kotatsu.core.image.CoilMemoryCacheKey
@@ -47,6 +52,8 @@ import org.koitharu.kotatsu.core.model.LocalMangaSource
 import org.koitharu.kotatsu.core.model.UnknownMangaSource
 import org.koitharu.kotatsu.core.model.getSummary
 import org.koitharu.kotatsu.core.model.getTitle
+import org.koitharu.kotatsu.core.model.isBookOrNovel
+import org.koitharu.kotatsu.core.model.isSingleFileBook
 import org.koitharu.kotatsu.core.model.titleResId
 import org.koitharu.kotatsu.core.nav.ReaderIntent
 import org.koitharu.kotatsu.core.nav.router
@@ -106,21 +113,41 @@ import org.koitharu.kotatsu.parsers.model.MangaTag
 import org.koitharu.kotatsu.parsers.util.ifNullOrEmpty
 import org.koitharu.kotatsu.parsers.util.nullIfEmpty
 import org.koitharu.kotatsu.parsers.util.toTitleCase
+import org.koitharu.kotatsu.scrobbling.common.data.TrackingPendingStore
+import org.koitharu.kotatsu.scrobbling.common.domain.Scrobbler
 import org.koitharu.kotatsu.scrobbling.common.domain.model.ScrobblingInfo
+import org.koitharu.kotatsu.scrobbling.common.ui.pending.PendingTrackerMatchSheet
 import javax.inject.Inject
 import kotlin.math.roundToInt
 import com.google.android.material.R as materialR
+import org.koitharu.kotatsu.sourcescore.ui.CommunityCommentsSheet
+import org.koitharu.kotatsu.sourcescore.ui.CommunityRatingDelegate
+import org.koitharu.kotatsu.sourcescore.ui.StarRowBinder
+import org.koitharu.kotatsu.sourcescore.ui.CommunityNameGate
+import androidx.lifecycle.lifecycleScope
+import com.google.android.material.snackbar.Snackbar
+import kotlinx.coroutines.launch
+import org.koitharu.kotatsu.sourcescore.data.RatingResponse
+import org.koitharu.kotatsu.suggestions.data.SuggestionLog
+import java.util.Locale
 
 @AndroidEntryPoint
 class DetailsActivity :
 	BaseActivity<ActivityDetailsBinding>(),
 	View.OnClickListener,
 	View.OnLayoutChangeListener,
+	ViewTreeObserver.OnDrawListener,
 	ChipsView.OnChipClickListener,
 	OnListItemClickListener<Bookmark>,
 	SwipeRefreshLayout.OnRefreshListener,
 	AuthorSpan.OnAuthorClickListener,
 	BottomSheetOwner {
+
+	@Inject
+	lateinit var communityRating: CommunityRatingDelegate
+
+	@Inject
+	lateinit var communityNameGate: CommunityNameGate
 
 	@Inject
 	lateinit var shortcutManager: AppShortcutManager
@@ -131,17 +158,41 @@ class DetailsActivity :
 	@Inject
 	lateinit var settings: AppSettings
 
+	@Inject
+	lateinit var suggestionLog: SuggestionLog
+
+	@Inject
+	lateinit var trackingPendingStore: TrackingPendingStore
+
+	@Inject
+	lateinit var scrobblers: Set<@JvmSuppressWildcards Scrobbler>
+
+	private var pendingCheckedForMangaId: Long = 0L
+
 	private val viewModel: DetailsViewModel by viewModels()
 	private lateinit var menuProvider: DetailsMenuProvider
 	private lateinit var infoBinding: LayoutDetailsTableBinding
+	private lateinit var coverBackgroundController: CoverBackgroundController
 
 	override val bottomSheet: View?
 		get() = viewBinding.containerBottomSheet
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
+		if (savedInstanceState == null) {
+			// Only set by a tap on a suggestion notification; a recreated screen is not a second opening
+			lifecycleScope.launch { suggestionLog.logOpenedFrom(intent) }
+		}
 		setContentView(ActivityDetailsBinding.inflate(layoutInflater))
 		infoBinding = LayoutDetailsTableBinding.bind(viewBinding.root)
+		coverBackgroundController = CoverBackgroundController(
+			activity = this,
+			viewBinding = viewBinding,
+			infoBinding = infoBinding,
+			coil = coil,
+			settings = settings,
+		).also { it.attach() }
+		configureTransparentAppBar()
 		setDisplayHomeAsUp(isEnabled = true, showUpAsClose = false)
 		supportActionBar?.setDisplayShowTitleEnabled(false)
 		viewBinding.chipFavorite.setOnClickListener(this)
@@ -154,6 +205,7 @@ class DetailsActivity :
 		viewBinding.buttonRelatedMore.setOnClickListener(this)
 		viewBinding.textViewDescription.addOnLayoutChangeListener(this)
 		viewBinding.swipeRefreshLayout.setOnRefreshListener(this)
+		viewBinding.textViewDescription.viewTreeObserver.addOnDrawListener(this)
 		infoBinding.textViewAuthor.movementMethod = LinkMovementMethodCompat.getInstance()
 		viewBinding.textViewDescription.movementMethod = LinkMovementMethodCompat.getInstance()
 		viewBinding.chipsTags.onChipClickListener = this
@@ -172,6 +224,10 @@ class DetailsActivity :
 
 		val appRouter = router
 		viewModel.mangaDetails.filterNotNull().observe(this, ::onMangaUpdated)
+		// Once per manga, not on every refresh of its details: each bind loads the rating again, and the
+		// refreshes land while the first load is still out.
+		viewModel.mangaDetails.filterNotNull().distinctUntilChangedBy { it.id }
+			.observe(this) { bindCommunityRating(it.toManga()) }
 		viewModel.coverUrl.observe(this, ::loadCover)
 		viewModel.onMangaRemoved.observeEvent(this, ::onMangaRemoved)
 		viewModel.onError
@@ -203,6 +259,15 @@ class DetailsActivity :
 			appShortcutManager = shortcutManager,
 		)
 		addMenuProvider(menuProvider)
+		lifecycleScope.launch {
+			repeatOnLifecycle(Lifecycle.State.RESUMED) {
+				trackingPendingStore.enqueued.collect { match ->
+					if (viewModel.getMangaOrNull()?.id == match.mangaId) {
+						checkPendingTrackerMatch(match.mangaId)
+					}
+				}
+			}
+		}
 	}
 
 	override fun onProvideAssistContent(outContent: AssistContent) {
@@ -266,12 +331,14 @@ class DetailsActivity :
 			}
 
 			R.id.textView_title -> {
-				val title = viewModel.getMangaOrNull()?.title?.nullIfEmpty() ?: return
+				val manga = viewModel.getMangaOrNull() ?: return
+				val title = manga.title.nullIfEmpty() ?: return
 				buildAlertDialog(this) {
 					setMessage(title)
 					setNegativeButton(R.string.close, null)
 					setPositiveButton(androidx.preference.R.string.copy) { _, _ ->
-						copyToClipboard(getString(R.string.content_type_manga), title)
+						val labelRes = if (manga.isBookOrNovel()) R.string.content_type_book else R.string.content_type_manga
+						copyToClipboard(getString(labelRes), title)
 					}
 				}.show()
 			}
@@ -294,6 +361,13 @@ class DetailsActivity :
 
 	override fun onRefresh() {
 		viewModel.reload()
+	}
+
+	override fun onDraw() {
+		viewBinding.run {
+			buttonDescriptionMore.isVisible = textViewDescription.maxLines == Int.MAX_VALUE ||
+				textViewDescription.isTextTruncated
+		}
 	}
 
 	override fun onLayoutChange(
@@ -402,75 +476,87 @@ class DetailsActivity :
 		}
 	}
 
+	override fun onResume() {
+		super.onResume()
+		viewModel.getMangaOrNull()?.let { checkPendingTrackerMatch(it.id) }
+	}
+
+	private fun checkPendingTrackerMatch(mangaId: Long) {
+		if (mangaId == 0L || pendingCheckedForMangaId == mangaId) return
+		val enabledIds = scrobblers.filter { it.isEnabled }.mapTo(HashSet()) { it.scrobblerService.id }
+		val pending = trackingPendingStore.peekForManga(mangaId).firstOrNull { it.serviceId in enabledIds } ?: return
+		pendingCheckedForMangaId = mangaId
+		PendingTrackerMatchSheet.show(supportFragmentManager, mangaId, pending.serviceId)
+	}
+
 	private fun onMangaUpdated(details: MangaDetails) {
 		val manga = details.toManga()
-		viewBinding.root.post {
-			with(viewBinding) {
-				textViewTitle.text = manga.title
-				textViewSubtitle.textAndVisible = manga.altTitles.joinToString("\n")
-				textViewNsfw16.isVisible = manga.contentRating == ContentRating.SUGGESTIVE
-				textViewNsfw18.isVisible = manga.contentRating == ContentRating.ADULT
-				textViewDescription.text = details.description.ifNullOrEmpty { getString(R.string.no_description) }
-				textViewDescription.doOnLayout {
-					buttonDescriptionMore.isVisible = textViewDescription.maxLines == Int.MAX_VALUE ||
-						textViewDescription.isTextTruncated
-				}
-			}
-			with(infoBinding) {
-				val translation = details.getLocale()
-				infoBinding.textViewTranslation.textAndVisible = translation?.getDisplayLanguage(translation)
-					?.toTitleCase(translation)
-				infoBinding.textViewTranslation.drawableStart = translation?.let {
-					LocaleUtils.getEmojiFlag(it)
-				}?.let {
-					TextDrawable.compound(infoBinding.textViewTranslation, it)
-				}
-				infoBinding.textViewTranslationLabel.isVisible = infoBinding.textViewTranslation.isVisible
-				textViewAuthor.textAndVisible = manga.getAuthorsString()
-				textViewAuthorLabel.isVisible = textViewAuthor.isVisible
-				if (manga.hasRating) {
-					ratingBarRating.rating = manga.rating * ratingBarRating.numStars
-					ratingBarRating.isVisible = true
-					textViewRatingLabel.isVisible = true
-				} else {
-					ratingBarRating.isVisible = false
-					textViewRatingLabel.isVisible = false
-				}
-				manga.state?.let { state ->
-					textViewState.textAndVisible = resources.getString(state.titleResId)
-					textViewStateLabel.isVisible = textViewState.isVisible
-				} ?: run {
-					textViewState.isVisible = false
-					textViewStateLabel.isVisible = false
-				}
-
-				if (manga.source == LocalMangaSource || manga.source == UnknownMangaSource) {
-					textViewSource.isVisible = false
-					textViewSourceLabel.isVisible = false
-				} else {
-					textViewSource.textAndVisible = manga.source.getTitle(this@DetailsActivity)
-					textViewSource.setTooltipCompat(manga.source.getSummary(this@DetailsActivity))
-					textViewSourceLabel.isVisible = textViewSource.isVisible == true
-				}
-				val faviconPlaceholderFactory = FaviconDrawable.Factory(R.style.FaviconDrawable_Chip)
-				ImageRequest.Builder(this@DetailsActivity)
-					.data(manga.source.faviconUri())
-					.lifecycle(this@DetailsActivity)
-					.crossfade(false)
-					.precision(Precision.EXACT)
-					.size(resources.getDimensionPixelSize(materialR.dimen.m3_chip_icon_size))
-					.target(TextViewTarget(textViewSource, Gravity.START))
-					.placeholder(faviconPlaceholderFactory)
-					.error(faviconPlaceholderFactory)
-					.fallback(faviconPlaceholderFactory)
-					.mangaSourceExtra(manga.source)
-					.transformations(RoundedCornersTransformation(resources.getDimension(R.dimen.chip_icon_corner)))
-					.allowRgb565(true)
-					.enqueueWith(coil)
-			}
-			title = manga.title
-			invalidateOptionsMenu()
+		checkPendingTrackerMatch(manga.id)
+		with(viewBinding) {
+			textViewTitle.text = manga.title
+			// Alternative titles are hidden here. Sources often carry a translation per language, so
+			// this ran to several lines of text nobody reads before the header even reaches the
+			// favourite button. They are still on the manga object for search and matching.
+			textViewSubtitle.textAndVisible = null
+			textViewNsfw16.isVisible = manga.contentRating == ContentRating.SUGGESTIVE
+			textViewNsfw18.isVisible = manga.contentRating == ContentRating.ADULT
+			textViewDescription.text = details.description.ifNullOrEmpty { getString(R.string.no_description) }
 		}
+		with(infoBinding) {
+			val translation = details.getLocale()
+			infoBinding.textViewTranslation.textAndVisible = translation?.getDisplayLanguage(translation)
+				?.toTitleCase(translation)
+			infoBinding.textViewTranslation.drawableStart = translation?.let {
+				LocaleUtils.getEmojiFlag(it)
+			}?.let {
+				TextDrawable.compound(infoBinding.textViewTranslation, it)
+			}
+			infoBinding.textViewTranslationLabel.isVisible = infoBinding.textViewTranslation.isVisible
+			textViewAuthor.textAndVisible = manga.getAuthorsString()
+			textViewAuthorLabel.isVisible = textViewAuthor.isVisible
+			if (manga.hasRating) {
+				ratingBarRating.rating = manga.rating * ratingBarRating.numStars
+				ratingBarRating.isVisible = true
+				textViewRatingLabel.isVisible = true
+			} else {
+				ratingBarRating.isVisible = false
+				textViewRatingLabel.isVisible = false
+			}
+			manga.state?.let { state ->
+				textViewState.textAndVisible = resources.getString(state.titleResId)
+				textViewStateLabel.isVisible = textViewState.isVisible
+			} ?: run {
+				textViewState.isVisible = false
+				textViewStateLabel.isVisible = false
+			}
+
+			if (manga.source == LocalMangaSource || manga.source == UnknownMangaSource) {
+				textViewSource.isVisible = false
+				textViewSourceLabel.isVisible = false
+			} else {
+				textViewSource.textAndVisible = manga.source.getTitle(this@DetailsActivity)
+				textViewSource.setTooltipCompat(manga.source.getSummary(this@DetailsActivity))
+				textViewSourceLabel.isVisible = textViewSource.isVisible == true
+			}
+			val faviconPlaceholderFactory = FaviconDrawable.Factory(R.style.FaviconDrawable_Chip)
+			ImageRequest.Builder(this@DetailsActivity)
+				.data(manga.source.faviconUri())
+				.lifecycle(this@DetailsActivity)
+				.crossfade(false)
+				.precision(Precision.EXACT)
+				.size(resources.getDimensionPixelSize(materialR.dimen.m3_chip_icon_size))
+				.target(TextViewTarget(textViewSource, Gravity.START))
+				.placeholder(faviconPlaceholderFactory)
+				.error(faviconPlaceholderFactory)
+				.fallback(faviconPlaceholderFactory)
+				.mangaSourceExtra(manga.source)
+				.transformations(RoundedCornersTransformation(resources.getDimension(R.dimen.chip_icon_corner)))
+				.allowRgb565(true)
+				.enqueueWith(coil)
+		}
+		title = manga.title
+		onHistoryChanged(viewModel.historyInfo.value, viewModel.isLoading.value)
+		invalidateOptionsMenu()
 	}
 
 	private fun onMangaRemoved(manga: Manga) {
@@ -483,18 +569,33 @@ class DetailsActivity :
 	}
 
 	private fun onHistoryChanged(info: HistoryInfo, isLoading: Boolean) = with(infoBinding) {
+		val manga = viewModel.getMangaOrNull()
+		val isBook = manga?.isBookOrNovel() == true
+		val isSingleBook = manga?.isSingleFileBook() == true
+		textViewChaptersLabel.setText(
+			when {
+				isSingleBook && info.totalChapters <= 1 -> R.string.book_format
+				isBook -> R.string.book_parts
+				else -> R.string.chapters
+			},
+		)
 		textViewChapters.text = when {
 			isLoading -> getString(R.string.loading_)
+			isSingleBook && info.totalChapters <= 1 -> getString(R.string.single_book_file).withEstimatedTime(info.estimatedTime)
 			info.currentChapter >= 0 -> getString(
-				R.string.chapter_d_of_d,
+				if (isBook) R.string.part_d_of_d else R.string.chapter_d_of_d,
 				info.currentChapter + 1,
 				info.totalChapters,
 			).withEstimatedTime(info.estimatedTime)
 
-			info.totalChapters == 0 -> getString(R.string.no_chapters)
+			info.totalChapters == 0 -> getString(if (isBook) R.string.no_book_parts else R.string.no_chapters)
 			info.totalChapters == -1 -> getString(R.string.error_occurred)
-			else -> resources.getQuantityStringSafe(R.plurals.chapters, info.totalChapters, info.totalChapters)
-				.withEstimatedTime(info.estimatedTime)
+			isBook && info.totalChapters == 1 -> getString(R.string.single_book_file).withEstimatedTime(info.estimatedTime)
+			else -> resources.getQuantityStringSafe(
+				if (isBook) R.plurals.book_parts else R.plurals.chapters,
+				info.totalChapters,
+				info.totalChapters,
+			).withEstimatedTime(info.estimatedTime)
 		}
 		textViewProgress.textAndVisible = if (info.percent <= 0f) {
 			null
@@ -519,6 +620,25 @@ class DetailsActivity :
 
 	private fun loadCover(imageUrl: String?) {
 		viewBinding.imageViewCover.setImageAsync(imageUrl, viewModel.getMangaOrNull())
+		loadCoverBackground(imageUrl)
+	}
+
+	override fun onDestroy() {
+		if (::coverBackgroundController.isInitialized) {
+			coverBackgroundController.detach()
+		}
+		super.onDestroy()
+	}
+
+	private fun loadCoverBackground(imageUrl: String?) {
+		configureTransparentAppBar()
+		coverBackgroundController.bindCover(imageUrl, viewModel.getMangaOrNull()?.source)
+	}
+
+	private fun configureTransparentAppBar() {
+		viewBinding.appbar.setBackgroundColor(Color.TRANSPARENT)
+		viewBinding.appbar.setStatusBarForegroundColor(Color.TRANSPARENT)
+		viewBinding.toolbar.setBackgroundColor(Color.TRANSPARENT)
 	}
 
 	private fun String.withEstimatedTime(time: ReadingTime?): String {
@@ -569,4 +689,108 @@ class DetailsActivity :
 
 		private const val FAV_LABEL_LIMIT = 16
 	}
+	/**
+	 * The one place the details screen touches the community feature.
+	 *
+	 * Silent by default: with the feature off, the views absent from this layout variant, or the
+	 * server unreachable, the row simply does not appear. Nothing here may delay or break reading.
+	 */
+	private fun bindCommunityRating(manga: Manga) {
+		val group = viewBinding.groupCommunityRating ?: return
+		val stars = viewBinding.groupCommunityStars ?: return
+		val loading = viewBinding.loadingIndicatorCommunity
+		if (!communityRating.isAvailable) {
+			group.isVisible = false
+			// Nothing is being loaded, and nothing would ever come to hide it: it went on turning for good
+			loading?.isVisible = false
+			return
+		}
+		val binder = StarRowBinder(
+			stars = listOf(
+				viewBinding.buttonStar1,
+				viewBinding.buttonStar2,
+				viewBinding.buttonStar3,
+				viewBinding.buttonStar4,
+				viewBinding.buttonStar5,
+			).mapNotNull { it },
+			scope = lifecycleScope,
+		) { value ->
+			// A rating is published under the user's name, so there has to be one first.
+			if (!communityNameGate.ensureNamed(supportFragmentManager)) return@StarRowBinder false
+			val updated = communityRating.rate(manga, value)
+			if (updated == null) {
+				Snackbar.make(
+					viewBinding.root,
+					R.string.community_rating_failed,
+					Snackbar.LENGTH_SHORT,
+				).show()
+			} else {
+				showCommunityRating(updated)
+			}
+			true
+		}
+
+		// Up immediately, in its loading state. Waiting for the round trip meant the row appeared a
+		// second or two after everything else and pushed the page around as it landed.
+		binder.setEnabled(false)
+		loading?.isVisible = true
+		group.isVisible = false
+		stars.isVisible = false
+
+		// The score is the resting state; the stars are the editor. Five permanent star buttons took
+		// a whole row across the screen for something you touch once.
+		viewBinding.buttonCommunityRating?.setOnClickListener {
+			stars.isVisible = !stars.isVisible
+		}
+
+		viewBinding.buttonCommunityComments?.setOnClickListener {
+			// The work id is already known once the rating has loaded, so the sheet opens on the tap
+			// rather than after a resolve. Only a tap that beats the load takes the slow path.
+			val known = resolvedWorkId
+			if (known != null) {
+				CommunityCommentsSheet.show(supportFragmentManager, known)
+				return@setOnClickListener
+			}
+			lifecycleScope.launch {
+				val workId = communityRating.workId(manga)
+				if (workId == null) {
+					Snackbar.make(
+						viewBinding.root,
+						R.string.community_comments_unavailable,
+						Snackbar.LENGTH_SHORT,
+					).show()
+				} else {
+					resolvedWorkId = workId
+					CommunityCommentsSheet.show(supportFragmentManager, workId)
+				}
+			}
+		}
+		lifecycleScope.launch {
+			val rating = communityRating.load(manga)
+			loading?.isVisible = false
+			if (rating == null) {
+				// Unresolvable or unreachable. The row collapses rather than sitting there broken.
+				group.isVisible = false
+				return@launch
+			}
+			resolvedWorkId = communityRating.workId(manga)
+			binder.setRating(rating.mine?.toFloat() ?: 0f)
+			binder.setEnabled(true)
+			showCommunityRating(rating)
+			group.isVisible = true
+		}
+	}
+
+	/** Cached so the Comments button does not have to resolve the work before it can open. */
+	private var resolvedWorkId: String? = null
+
+	private fun showCommunityRating(rating: RatingResponse) {
+		// The score, and nothing else. How many people voted is not what anyone came to find out.
+		viewBinding.buttonCommunityRating?.text = if (rating.count == 0) {
+			getString(R.string.community_rating_dash)
+		} else {
+			String.format(Locale.getDefault(), "%.1f", rating.average)
+		}
+	}
+
 }

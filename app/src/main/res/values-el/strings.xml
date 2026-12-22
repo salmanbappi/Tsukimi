@@ -8,7 +8,7 @@
     <string name="grid">Πλέγμα</string>
     <string name="list_mode">Εμφάνιση ως λίστα</string>
     <string name="settings">Ρυθμίσεις</string>
-    <string name="remote_sources">Πηγές manga</string>
+    <string name="remote_sources">Πηγές</string>
     <string name="computing_">Επεξεργασία…</string>
     <string name="close">Κλείσιμο</string>
     <string name="clear_history">Εκκαθάριση ιστορικού</string>
@@ -147,7 +147,7 @@
     <string name="pages_animation">Κίνηση σελίδας</string>
     <string name="wrong_password">Λανθασμένος κωδικός</string>
     <string name="protect_application">Προστασία εφαρμογής</string>
-    <string name="protect_application_summary">Να ζητείται κωδικός κατά την εκκίνηση του Tsukimi</string>
+    <string name="protect_application_summary">Να ζητείται κωδικός κατά την εκκίνηση του Kotatsu</string>
     <string name="repeat_password">Επανάληψη κωδικού</string>
     <string name="passwords_mismatch">Ασύμφωνοι κωδικοί</string>
     <string name="about">Σχετικά</string>
@@ -255,7 +255,7 @@
     <string name="source_enabled">Η πηγή ενεργοποιήθηκε</string>
     <string name="no_manga_sources_catalog_text">Δεν υπάρχουν διαθέσιμες πηγές σε αυτό το τμήμα, ή πιθανώς όλες έχουν προστεθεί. 
 \nΜείνετε σε επαφή</string>
-    <string name="no_manga_sources_found">Η αναζήτηση σας δεν επέφερε διαθέσιμα manga</string>
+    <string name="no_manga_sources_found">Δεν βρέθηκαν διαθέσιμες πηγές για την αναζήτησή σας</string>
     <string name="invalid_port_number">Μη έγκυρος αριθμός θύρας</string>
     <string name="user_agent">Επικεφαλίδα UserAgent</string>
     <string name="history_cleared">Το ιστορικό καθαρίστηκε</string>
@@ -298,8 +298,8 @@
     <string name="show_pages_numbers_summary">Εμφάνιση αριθμού σελίδων στην κάτω γωνία</string>
     <string name="detect_reader_mode">Αυτόματη αναγνώριση κατάλληλης λειτουργίας ανάγνωσης</string>
     <string name="bookmarks_removed">Οι σελιδοδείκτες αφαιρέθηκαν</string>
-    <string name="no_manga_sources">Δεν υπάρχουν πηγές για manga</string>
-    <string name="no_manga_sources_text">Ενεργοποίησε πηγές για manga ώστε να διαβάσεις manga διαδικτυακά</string>
+    <string name="no_manga_sources">Χωρίς πηγές</string>
+    <string name="no_manga_sources_text">Ενεργοποιήστε πηγές για να διαβάζετε μάνγκα, μυθιστορήματα και βιβλία online</string>
     <string name="reorder">Αναταξινόμηση</string>
     <string name="empty">Άδειο</string>
     <string name="explore">Εξερεύνησε</string>
@@ -307,7 +307,7 @@
     <string name="exit_confirmation_summary">Πάτα Πίσω δύο φορές για να βγεις από την εφαρμογή</string>
     <string name="storage_usage">Χρησιμοποίηση χώρου αποθήκευσης</string>
     <string name="available">Διαθέσιμο</string>
-    <string name="memory_usage_pattern">%1$s - %2$s</string>
+    <string name="memory_usage_pattern">%s - %s</string>
     <string name="options">Επιλογές</string>
     <string name="not_found_404">Το περιεχόμενο δεν βρέθηκε, και πιθανώς να έχει αφαιρεθεί</string>
     <string name="incognito_mode">Λειτουργία Incognito</string>
@@ -374,7 +374,7 @@
     <string name="background">Παρασκήνιο</string>
     <string name="data_not_restored">Τα δεδομένα δεν επαναφέρθηκαν</string>
     <string name="suggestions_wifi_only_summary">Να μην ενημερώνονται οι προτιμήσεις κατά την χρήση μετρημένων συνδέσεων δικτύου</string>
-    <string name="search_hint">Εισήγαγε τίτλο manga, είδος, ή το όνομα πηγής</string>
+    <string name="search_hint">Εισαγάγετε τίτλο, είδος, τύπο ή πηγή</string>
     <string name="progress">Πρόοδος</string>
     <string name="order_added">Προσθήκη</string>
     <string name="manage_categories">Διαχείριση κατηγοριών</string>
@@ -451,7 +451,7 @@
     <string name="downloads_removed">Οι λήψεις αφαιρέθηκαν</string>
     <string name="suggestions_enable_prompt">Θέλεις να λαμβάνεις εξατομικευμένες προτάσεις για manga;</string>
     <string name="web_view_unavailable">WebView μη διαθέσιμο: έλεγξε αν ο WebView πάροχος είναι εγκατεστημένος.</string>
-    <string name="manga_error_description_pattern">Πληροφορίες σφάλματος:&lt;br&gt;&lt;tt&gt;%1$s&lt;/tt&gt;&lt;br&gt;&lt;br&gt;1. Προσπάθησε να &lt;a href=%2$s&gt;ανοίξεις το manga μέσω ενός περιηγητή&lt;/a&gt; για να βεβαιωθείς για την διαθεσιμότητα του στην πηγή.&lt;br&gt;2. Βεβαιώσου πως χρησιμοποιείς την &lt;a href=tsukimi://about&gt;πιο πρόσφατη έκδοση του Tsukimi.&lt;/a&gt;&lt;br&gt;3. Αν είναι διαθέσιμο, στείλε αναφορά του σφάλματος στους δημιουργούς.</string>
+    <string name="manga_error_description_pattern">Πληροφορίες σφάλματος:&lt;br&gt;&lt;tt&gt;%1$s&lt;/tt&gt;&lt;br&gt;&lt;br&gt;1. Προσπάθησε να &lt;a href=%2$s&gt;ανοίξεις το manga μέσω ενός περιηγητή&lt;/a&gt; για να βεβαιωθείς για την διαθεσιμότητα του στην πηγή.&lt;br&gt;2. Βεβαιώσου πως χρησιμοποιείς την &lt;a href=kotatsu://about&gt;πιο πρόσφατη έκδοση του Kotatsu.&lt;/a&gt;&lt;br&gt;3. Αν είναι διαθέσιμο, στείλε αναφορά του σφάλματος στους δημιουργούς.</string>
     <string name="clear_network_cache">Καθάρισε προσωρινή μνήμη δικτύου</string>
     <string name="images_procy_description">Χρησιμοποίησε την υπηρεσία wsrv.nl για να μειώσεις την κίνηση δικτύου και να αυξήσεις την ταχύτητα φόρτωσης εικόνων αν είναι δυνατό</string>
     <string name="reader_info_bar_summary">Εμφάνιση ώρας και προόδου στο πάνω μέρος της οθόνης</string>
@@ -534,4 +534,233 @@
     <string name="appwidget_recent_description">Τα πρόσφατα διαβασμένα manga σου</string>
     <string name="clear_cookies_summary">Μπορεί να βοηθήσει σε περίπτωση κάποιων προβλημάτων. Όλες οι εξουσιοδοτήσεις θα ανακληθούν</string>
     <string name="category_hidden_done">Αυτή η κατηγορία αποκρύφτηκε από την αρχική οθόνη και είναι προσβάσιμη μέσω του Μενού → Διαχείριση κατηγοριών</string>
+
+    <string name="manage_downloaded_content">Διαχείριση ληφθέντος περιεχομένου</string>
+    <string name="manage_downloaded_content_summary">Περιηγηθείτε, ταξινομήστε και καθαρίστε ληφθέντα manga, βιβλία και μυθιστορήματα</string>
+    <string name="manage_downloads_scanning">Σάρωση ληφθέντος περιεχομένου…</string>
+    <string name="manage_downloads_empty_title">Δεν υπάρχει ληφθέν περιεχόμενο</string>
+    <string name="manage_downloads_empty_summary">Τα ληφθέντα manga, βιβλία και μυθιστορήματα εμφανίζονται εδώ, ώστε να βλέπετε τι καταλαμβάνει χώρο και να τον ελευθερώνετε.</string>
+    <string name="manage_downloads_hero_label">Ληφθέντα σε αυτή τη συσκευή</string>
+    <string name="manage_downloads_type_manga">Manga</string>
+    <string name="manage_downloads_type_books">Βιβλία &amp; μυθιστορήματα</string>
+    <string name="manage_downloads_type_novel">Μυθιστόρημα</string>
+    <string name="manage_downloads_type_book">Βιβλίο</string>
+    <string name="manage_downloads_type_book_format">Βιβλίο %1$s</string>
+    <string name="manage_downloads_storage_split">Αποθηκευτικός χώρος που χρησιμοποιείται από manga και από βιβλία &amp; μυθιστορήματα</string>
+    <string name="manage_downloads_clean_read">Καθαρισμός αναγνωσμένων κεφαλαίων</string>
+    <string name="manage_downloads_clean_read_parts">Καθαρισμός αναγνωσμένων κεφαλαίων &amp; μερών</string>
+    <string name="manage_downloads_delete_all">Διαγραφή όλων</string>
+    <string name="manage_downloads_search_hint">Αναζήτηση λήψεων</string>
+    <string name="manage_downloads_filter_all">Όλα</string>
+    <string name="manage_downloads_sort_oldest">Παλαιότερα πρώτα</string>
+    <string name="manage_downloads_sort_largest">Μεγαλύτερα</string>
+    <string name="manage_downloads_sort_title">Α–Ω</string>
+    <string name="manage_downloads_select">Επιλογή</string>
+    <string name="manage_downloads_select_all">Επιλογή όλων</string>
+    <string name="manage_downloads_deselect_all">Αποεπιλογή όλων</string>
+    <string name="manage_downloads_select_item">Επιλογή %1$s</string>
+    <string name="manage_downloads_delete_item">Διαγραφή %1$s</string>
+    <string name="manage_downloads_no_match_title">Δεν υπάρχουν αντίστοιχες λήψεις</string>
+    <string name="manage_downloads_no_match_summary">Δοκιμάστε άλλη αναζήτηση ή τύπο.</string>
+    <string name="manage_downloads_show_everything">Εμφάνιση όλων των λήψεων</string>
+    <string name="manage_downloads_full_book_file">Πλήρες αρχείο βιβλίου</string>
+    <string name="manage_downloads_read_suffix">%1$s · %2$d αναγνωσμένα</string>
+    <string name="manage_downloads_manage_chapters">Διαχείριση κεφαλαίων</string>
+    <string name="manage_downloads_manage_parts">Διαχείριση μερών</string>
+    <string name="manage_downloads_show_book_file">Εμφάνιση αρχείου βιβλίου</string>
+    <string name="manage_downloads_to_free">%1$s προς αποδέσμευση</string>
+    <string name="manage_downloads_clear_selection">Εκκαθάριση επιλογής</string>
+    <string name="manage_downloads_delete_manga_title">Διαγραφή manga;</string>
+    <string name="manage_downloads_delete_novel_title">Διαγραφή μυθιστορήματος;</string>
+    <string name="manage_downloads_delete_book_title">Διαγραφή βιβλίου;</string>
+    <string name="manage_downloads_delete_item_message">Το «%1$s» θα αφαιρεθεί από αυτή τη συσκευή, ελευθερώνοντας %2$s. Αυτή η ενέργεια δεν αναιρείται.</string>
+    <string name="manage_downloads_delete_all_title">Διαγραφή όλων των λήψεων;</string>
+    <string name="manage_downloads_delete_all_manga_title">Διαγραφή όλων των ληφθέντων manga;</string>
+    <string name="manage_downloads_delete_all_books_title">Διαγραφή όλων των ληφθέντων βιβλίων &amp; μυθιστορημάτων;</string>
+    <string name="manage_downloads_select_read">Επιλογή αναγνωσμένων</string>
+    <string name="manage_downloads_oldest_half">Παλαιότερο μισό</string>
+    <string name="manage_downloads_selected_of">Επιλέχθηκαν %1$d από %2$d</string>
+    <string name="manage_downloads_no_chapters">Δεν βρέθηκαν ξεχωριστά κεφάλαια σε αυτή τη λήψη.</string>
+    <string name="manage_downloads_no_parts">Δεν βρέθηκαν ξεχωριστά μέρη σε αυτή τη λήψη.</string>
+    <string name="manage_downloads_single_file_summary">Αυτό το βιβλίο είναι αποθηκευμένο ως ένα αρχείο, οπότε μπορεί να διαγραφεί μόνο ολόκληρο.</string>
+    <string name="manage_downloads_delete_entire_manga">Διαγραφή ολόκληρου του manga</string>
+    <string name="manage_downloads_delete_entire_novel">Διαγραφή ολόκληρου του μυθιστορήματος</string>
+    <string name="manage_downloads_pick_chapters">Επιλέξτε κεφάλαια για διαγραφή</string>
+    <string name="manage_downloads_pick_parts">Επιλέξτε μέρη για διαγραφή</string>
+    <string name="manage_downloads_deleting">Διαγραφή…</string>
+    <string name="manage_downloads_delete_failed">Δεν ήταν δυνατή η διαγραφή των επιλεγμένων λήψεων</string>
+    <string name="manage_downloads_deleted_item">Διαγράφηκε το «%1$s» · ελευθερώθηκαν %2$s</string>
+    <string name="manage_downloads_delete_item_failed">Δεν ήταν δυνατή η διαγραφή του «%1$s»</string>
+    <string name="manage_downloads_nothing_to_clean">Δεν υπάρχει αναγνωσμένο περιεχόμενο για καθαρισμό</string>
+    <string name="manage_downloads_clean_failed">Δεν ήταν δυνατός ο καθαρισμός των αναγνωσμένων κεφαλαίων</string>
+    <string name="manage_downloads_delete_chapters_failed">Δεν ήταν δυνατή η διαγραφή των επιλεγμένων κεφαλαίων</string>
+    <string name="manage_downloads_delete_parts_failed">Δεν ήταν δυνατή η διαγραφή των επιλεγμένων μερών</string>
+    <string name="book_parts">Μέρη</string>
+    <string name="book_format">Βιβλίο</string>
+    <string name="single_book_file">Πλήρες βιβλίο</string>
+    <string name="part_d_of_d">Μέρος %1$d από %2$d</string>
+    <string name="no_book_parts">Χωρίς μέρη</string>
+    <string name="book_parts_all">Όλα τα μέρη</string>
+    <string name="delete_book">Διαγραφή βιβλίου</string>
+    <string name="save_book">Αποθήκευση βιβλίου / μυθιστορήματος</string>
+    <string name="saved_book">Αποθηκευμένο βιβλίο</string>
+    <string name="this_book">Αυτό το βιβλίο</string>
+    <string name="download_option_whole_book">Ολόκληρο βιβλίο / μυθιστόρημα</string>
+    <string name="download_option_all_parts">Όλα τα μέρη (%s)</string>
+    <string name="book_parts_selection_hint">Πατήστε παρατεταμένα ένα μέρος στη λίστα για να επιλέξετε συγκεκριμένα μέρη για λήψη</string>
+    <string name="delete_read_parts">Διαγραφή αναγνωσμένων μερών</string>
+    <string name="no_parts_deleted">Δεν διαγράφηκαν μέρη</string>
+    <string name="parts_will_removed_background">Τα επιλεγμένα μέρη θα αφαιρεθούν στο παρασκήνιο</string>
+    <plurals name="manage_downloads_item_count">
+        <item quantity="one">%1$d λήψη</item>
+        <item quantity="other">%1$d λήψεις</item>
+    </plurals>
+    <plurals name="manage_downloads_selected_count">
+        <item quantity="one">%1$d επιλεγμένο</item>
+        <item quantity="other">%1$d επιλεγμένα</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_manga_count_title">
+        <item quantity="one">Διαγραφή %1$d manga;</item>
+        <item quantity="other">Διαγραφή %1$d manga;</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_books_count_title">
+        <item quantity="one">Διαγραφή %1$d βιβλίου ή μυθιστορήματος;</item>
+        <item quantity="other">Διαγραφή %1$d βιβλίων &amp; μυθιστορημάτων;</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_mixed_count_title">
+        <item quantity="one">Διαγραφή %1$d λήψης;</item>
+        <item quantity="other">Διαγραφή %1$d λήψεων;</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_message">
+        <item quantity="one">%1$d λήψη θα αφαιρεθεί από αυτή τη συσκευή, ελευθερώνοντας %2$s. Αυτή η ενέργεια δεν αναιρείται.</item>
+        <item quantity="other">%1$d λήψεις θα αφαιρεθούν από αυτή τη συσκευή, ελευθερώνοντας %2$s. Αυτή η ενέργεια δεν αναιρείται.</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_chapters">
+        <item quantity="one">Διαγραφή %1$d κεφαλαίου</item>
+        <item quantity="other">Διαγραφή %1$d κεφαλαίων</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_parts">
+        <item quantity="one">Διαγραφή %1$d μέρους</item>
+        <item quantity="other">Διαγραφή %1$d μερών</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_manga">
+        <item quantity="one">Διαγράφηκε %1$d manga · ελευθερώθηκαν %2$s</item>
+        <item quantity="other">Διαγράφηκαν %1$d manga · ελευθερώθηκαν %2$s</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_books">
+        <item quantity="one">Διαγράφηκε %1$d βιβλίο ή μυθιστόρημα · ελευθερώθηκαν %2$s</item>
+        <item quantity="other">Διαγράφηκαν %1$d βιβλία &amp; μυθιστορήματα · ελευθερώθηκαν %2$s</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_mixed">
+        <item quantity="one">Διαγράφηκε %1$d λήψη · ελευθερώθηκαν %2$s</item>
+        <item quantity="other">Διαγράφηκαν %1$d λήψεις · ελευθερώθηκαν %2$s</item>
+    </plurals>
+    <plurals name="manage_downloads_some_failed">
+        <item quantity="one">Δεν ήταν δυνατή η διαγραφή του %1$d</item>
+        <item quantity="other">Δεν ήταν δυνατή η διαγραφή των %1$d</item>
+    </plurals>
+    <plurals name="manage_downloads_cleaned_chapters">
+        <item quantity="one">Καθαρίστηκε %1$d αναγνωσμένο κεφάλαιο</item>
+        <item quantity="other">Καθαρίστηκαν %1$d αναγνωσμένα κεφάλαια</item>
+    </plurals>
+    <plurals name="manage_downloads_cleaned_chapters_parts">
+        <item quantity="one">Καθαρίστηκε %1$d αναγνωσμένο κεφάλαιο ή μέρος</item>
+        <item quantity="other">Καθαρίστηκαν %1$d αναγνωσμένα κεφάλαια &amp; μέρη</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_chapters">
+        <item quantity="one">Διαγράφηκε %1$d κεφάλαιο · ελευθερώθηκαν %2$s</item>
+        <item quantity="other">Διαγράφηκαν %1$d κεφάλαια · ελευθερώθηκαν %2$s</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_parts">
+        <item quantity="one">Διαγράφηκε %1$d μέρος · ελευθερώθηκαν %2$s</item>
+        <item quantity="other">Διαγράφηκαν %1$d μέρη · ελευθερώθηκαν %2$s</item>
+    </plurals>
+    <plurals name="book_parts">
+        <item quantity="one">%1$d μέρος</item>
+        <item quantity="other">%1$d μέρη</item>
+    </plurals>
+
+    <string name="community_avatar">Εικόνα προφίλ</string>
+    <string name="community_avatar_summary">Προσαρμόστε το άβαταρ σας στα σχόλια</string>
+    <string name="community_avatar_pending">Αποθηκεύτηκε σε αυτή τη συσκευή — θα συγχρονιστεί αυτόματα όταν ο διακομιστής είναι έτοιμος</string>
+    <string name="community_avatar_pending_summary">%1$s — αναμονή για συγχρονισμό</string>
+    <string name="community_avatar_title">Εικόνα προφίλ</string>
+    <string name="community_avatar_onboarding_title">Επιλέξτε την εικόνα προφίλ σας</string>
+    <string name="community_avatar_onboarding_body">Προσαρμόστε ένα άβαταρ που εμφανίζεται δίπλα στα σχόλιά σας. Μπορείτε να το αλλάξετε ανά πάσα στιγμή στις ρυθμίσεις Κοινότητας.</string>
+    <string name="community_avatar_prompt_title">Νέο: Προσαρμοσμένες εικόνες προφίλ</string>
+    <string name="community_avatar_prompt_body">Εξατομικεύστε την εμφάνισή σας στα σχόλια της κοινότητας με Kototoro, γάτες, πλάσματα φαντασίας και οικείους.</string>
+    <string name="community_avatar_shuffle">Τυχαία</string>
+    <string name="community_avatar_presets">Προεπιλογές</string>
+    <string name="community_avatar_preview_comment">Μόλις τελείωσα αυτό το κεφάλαιο!</string>
+    <string name="community_avatar_supporter_collection">Συλλογή υποστηρικτών</string>
+    <string name="community_avatar_supporter_colors">Χρώματα υποστηρικτών</string>
+    <string name="community_avatar_crown">Στέμμα</string>
+    <string name="community_avatar_crown_off">Ανενεργό</string>
+    <string name="community_avatar_crown_on">Στέμμα κεφαλής</string>
+    <string name="community_avatar_frame">Πλαίσιο</string>
+    <string name="community_avatar_supporter_title">Ένα μικρό ευχαριστώ για τους υποστηρικτές.</string>
+    <string name="community_avatar_supporter_body">Δείτε το ελεύθερα σε προεπισκόπηση ή υποστηρίξτε το έργο για να χρησιμοποιήσετε αυτό το άβαταρ.</string>
+    <string name="community_avatar_use_free">Χρήση δωρεάν έκδοσης</string>
+    <string name="community_avatar_support_action">Υποστήριξη έργου</string>
+    <string name="community_avatar_supporter_removed">Αυτό το σχέδιο είναι διαθέσιμο για υποστηρικτές. Το δωρεάν άβαταρ σας παραμένει έτοιμο για χρήση.</string>
+    <string name="community_sponsor_perk">Ως ένα μικρό ευχαριστώ, οι υποστηρικτές λαμβάνουν αποκλειστικά πλαίσια άβαταρ, στέμματα κεφαλής, χρώματα και αξεσουάρ.</string>
+    <string name="community_donation_reminder">Το Kotatsu-Redo είναι δωρεάν και χωρίς διαφημίσεις. Όλες οι δωρεές πηγαίνουν στο έργο. Ως ένα μικρό ευχαριστώ, οι υποστηρικτές μπορούν να εξατομικεύσουν τα άβατάρ τους με αποκλειστικά σχέδια.</string>
+    <string name="opds_catalogues_short">OPDS</string>
+    <string name="tracked_series">Όλες οι παρακολουθούμενες σειρές</string>
+    <string name="tracked_series_summary">Δείτε όλες τις συγχρονισμένες καταχωρίσεις στους ιχνηλάτες σας</string>
+    <string name="all">Όλα</string>
+    <string name="books_and_novels">Βιβλία &amp; μυθιστορήματα</string>
+    <string name="comics_and_manga">Μάνγκα &amp; κόμικς</string>
+    <string name="content_type_novels_plural">Μυθιστορήματα</string>
+    <string name="content_type_books_plural">Βιβλία</string>
+    <string name="sources_catalog_show_all_languages">Εμφάνιση όλων των γλωσσών</string>
+    <string name="opds_browse_online_sources">Περιήγηση σε online πηγές βιβλίων &amp; μυθιστορημάτων</string>
+    <string name="cover_background_style">Στυλ φόντου εξωφύλλου</string>
+    <string name="cover_bg_style_balanced_bleed">Ισορροπημένη διάχυση</string>
+    <string name="cover_bg_style_framed_glow">Πλαισιωμένη λάμψη</string>
+    <string name="cover_bg_style_classic_header">Κλασική κεφαλίδα</string>
+    <string name="cover_background_blur">Θόλωμα φόντου εξωφύλλου</string>
+    <string name="cover_background_brightness">Φωτεινότητα φόντου εξωφύλλου</string>
+    <string name="cover_background_bottom_bleed">Διάχυση κάτω τμήματος</string>
+    <string name="cover_background_bottom_bleed_summary">Αφήστε μια διακριτική απόχρωση του εξωφύλλου να αναδύεται πίσω από το κάτω φύλλο</string>
+    <string name="community_my_comments">Τα σχόλιά μου</string>
+    <string name="community_my_comments_overflow_unread">Τα σχόλιά μου · %1$d νέα</string>
+    <string name="community_segment_posted">Δημοσιευμένα</string>
+    <string name="community_mark_all_replies_read">Σήμανση όλων των απαντήσεων ως αναγνωσμένων</string>
+    <string name="community_mark_as_read">Σήμανση ως αναγνωσμένο</string>
+    <string name="community_all_caught_up">Όλα αναγνωσμένα</string>
+    <string name="community_author_you">Εσείς</string>
+    <string name="community_your_reply">Η απάντησή σας</string>
+    <string name="community_replied_to_you">Σας απάντησε</string>
+    <string name="community_new_badge">Νέο</string>
+    <string name="community_unread_reply_state">Μη αναγνωσμένη απάντηση</string>
+    <string name="community_open_thread">Άνοιγμα νήματος</string>
+    <string name="community_unknown_series">Άγνωστη σειρά</string>
+    <string name="community_chapter_short">Κεφ. %1$s</string>
+    <string name="community_chapter_generic">Κεφάλαιο</string>
+    <string name="community_show_more">Εμφάνιση περισσότερων</string>
+    <string name="community_show_less">Εμφάνιση λιγότερων</string>
+    <string name="community_spoiler_hide">Απόκρυψη</string>
+    <string name="community_show_reply_preview">Προεπισκόπηση απάντησης</string>
+    <string name="community_open_thread_to_read">Ανοίξτε το νήμα για ανάγνωση</string>
+    <string name="community_comment_deleted_snackbar">Το σχόλιο διαγράφηκε</string>
+    <string name="community_comment_delete_failed">Αδυναμία διαγραφής σχολίου. Δοκιμάστε ξανά.</string>
+    <string name="community_comment_not_found">Αυτό το σχόλιο δεν βρέθηκε στο νήμα.</string>
+    <string name="community_offline_banner">Είστε εκτός σύνδεσης. Εμφάνιση αποθηκευμένων σχολίων.</string>
+    <string name="community_offline_thread_unavailable">Είστε εκτός σύνδεσης. Συνδεθείτε ξανά για να ανοίξετε αυτό το νήμα.</string>
+    <string name="community_empty_all_title">Οι συζητήσεις σας θα εμφανίζονται εδώ</string>
+    <string name="community_empty_all_body">Αυτή η συσκευή αποθηκεύει πλέον τα σχόλια και τις απαντήσεις σας. Παλαιότερα σχόλια μπορούν να εμφανιστούν όταν επισκεφτείτε ξανά τα νήματά τους.</string>
+    <string name="community_empty_posted_title">Δεν υπάρχουν αποθηκευμένα σχόλια ακόμα</string>
+    <string name="community_empty_posted_body">Τα σχόλια και οι απαντήσεις που δημοσιεύετε θα εμφανίζονται εδώ.</string>
+    <string name="community_empty_replies_title">Δεν υπάρχουν απαντήσεις ακόμα</string>
+    <string name="community_empty_replies_body">Όταν κάποιος σας απαντήσει, θα βρείτε το μήνυμά του εδώ.</string>
+    <string name="community_back_to_library">Πίσω στη βιβλιοθήκη</string>
+    <plurals name="community_my_comments_unread_desc">
+        <item quantity="one">Τα σχόλιά μου, %1$d μη αναγνωσμένη απάντηση</item>
+        <item quantity="other">Τα σχόλιά μου, %1$d μη αναγνωσμένες απαντήσεις</item>
+    </plurals>
+    <plurals name="community_replies_segment_unread_desc">
+        <item quantity="one">Απαντήσεις, %1$d μη αναγνωσμένη</item>
+        <item quantity="other">Απαντήσεις, %1$d μη αναγνωσμένες</item>
+    </plurals>
 </resources>

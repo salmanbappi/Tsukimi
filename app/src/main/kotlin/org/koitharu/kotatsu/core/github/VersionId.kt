@@ -35,6 +35,7 @@ data class VersionId(
 		"a", "alpha" -> 1
 		"b", "beta" -> 2
 		"rc" -> 4
+		"r" -> 6
 		"" -> 8
 		else -> 0
 	}
@@ -44,8 +45,7 @@ val VersionId.isStable: Boolean
 	get() = variantType.isEmpty()
 
 fun VersionId(versionName: String): VersionId {
-	if (versionName.contains("nightly", ignoreCase = true) ||
-		versionName.contains("daily", ignoreCase = true)) {
+	if (versionName.startsWith('n', ignoreCase = true)) {
 		// Nightly build
 		return VersionId(
 			major = 0,
@@ -55,24 +55,12 @@ fun VersionId(versionName: String): VersionId {
 			variantNumber = 0,
 		)
 	}
-	val sanitized = versionName.dropWhile { !it.isDigit() }
-	val parts = sanitized.substringBeforeLast('-').split('.')
-	val variant = sanitized.substringAfterLast('-', "")
-	
-	val major = parts.getOrNull(0)?.toIntOrNull() ?: 0
-	val minor = parts.getOrNull(1)?.toIntOrNull() ?: 0
-	val build = parts.getOrNull(2)?.toIntOrNull() ?: 0
-
-	// Special handling for old tags like v71-gemini which should be considered older than 2.1.0
-	// If there's only one part and it's large, but the current version has 3 parts, 
-	// it's likely an old run-number based tag.
-	val finalMajor = if (parts.size == 1 && major > 50) 0 else major
-	val finalBuild = if (parts.size == 1 && major > 50) major else build
-
+	val parts = versionName.substringBeforeLast('-').split('.')
+	val variant = versionName.substringAfterLast('-', "")
 	return VersionId(
-		major = finalMajor,
-		minor = minor,
-		build = finalBuild,
+		major = parts.getOrNull(0)?.toIntOrNull() ?: 0,
+		minor = parts.getOrNull(1)?.toIntOrNull() ?: 0,
+		build = parts.getOrNull(2)?.toIntOrNull() ?: 0,
 		variantType = variant.filter(Char::isLetter),
 		variantNumber = variant.filter(Char::isDigit).toIntOrNull() ?: 0,
 	)

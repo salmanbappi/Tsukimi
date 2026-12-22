@@ -18,8 +18,6 @@ import coil3.ImageLoader
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import org.koitharu.kotatsu.R
-import org.koitharu.kotatsu.list.ui.preview.PreviewFragment
-import org.koitharu.kotatsu.alternatives.ui.AutoFixService
 import org.koitharu.kotatsu.core.exceptions.resolve.ExceptionResolver
 import org.koitharu.kotatsu.core.exceptions.resolve.SnackbarErrorObserver
 import org.koitharu.kotatsu.core.model.isLocal
@@ -27,7 +25,6 @@ import org.koitharu.kotatsu.core.nav.router
 import org.koitharu.kotatsu.core.prefs.AppSettings
 import org.koitharu.kotatsu.core.prefs.ListMode
 import org.koitharu.kotatsu.core.ui.BaseFragment
-import org.koitharu.kotatsu.core.ui.dialog.buildAlertDialog
 import org.koitharu.kotatsu.core.ui.list.FitHeightGridLayoutManager
 import org.koitharu.kotatsu.core.ui.list.FitHeightLinearLayoutManager
 import org.koitharu.kotatsu.core.ui.list.ListSelectionController
@@ -91,10 +88,6 @@ abstract class MangaListFragment :
 	protected val selectedItems: Set<Manga>
 		get() = collectSelectedItems()
 
-	fun startSelectionMode() {
-		selectionController?.enterSelectionMode()
-	}
-
 	override val recyclerView: RecyclerView?
 		get() = viewBinding?.recyclerView
 
@@ -116,8 +109,6 @@ abstract class MangaListFragment :
 		paginationListener = PaginationScrollListener(4, this)
 		with(binding.recyclerView) {
 			setHasFixedSize(true)
-			setItemViewCacheSize(3) // Optimized cache
-			
 			adapter = listAdapter
 			checkNotNull(selectionController).attachToRecyclerView(this)
 			addItemDecoration(TypedListSpacingDecoration(context, false))
@@ -136,15 +127,6 @@ abstract class MangaListFragment :
 		viewModel.content.observe(viewLifecycleOwner, ::onListChanged)
 		viewModel.onError.observeEvent(viewLifecycleOwner, SnackbarErrorObserver(binding.recyclerView, this))
 		viewModel.onActionDone.observeEvent(viewLifecycleOwner, ReversibleActionObserver(binding.recyclerView))
-
-		childFragmentManager.setFragmentResultListener(PreviewFragment.REQUEST_SELECT_MANGA, viewLifecycleOwner) { _, bundle ->
-			val mangaId = bundle.getLong(PreviewFragment.KEY_MANGA_ID)
-			selectionController?.startSelection(mangaId)
-		}
-		parentFragmentManager.setFragmentResultListener(PreviewFragment.REQUEST_SELECT_MANGA, viewLifecycleOwner) { _, bundle ->
-			val mangaId = bundle.getLong(PreviewFragment.KEY_MANGA_ID)
-			selectionController?.startSelection(mangaId)
-		}
 	}
 
 	override fun onApplyWindowInsets(v: View, insets: WindowInsetsCompat): WindowInsetsCompat {
@@ -179,10 +161,6 @@ abstract class MangaListFragment :
 	}
 
 	override fun onItemLongClick(item: MangaListModel, view: View): Boolean {
-		if (selectionController?.count == 0) {
-			router.showMangaPreview(item.toMangaWithOverride())
-			return true
-		}
 		return selectionController?.onItemLongClick(view, item.id) == true
 	}
 
@@ -219,7 +197,9 @@ abstract class MangaListFragment :
 	private fun resolveException(e: Throwable) {
 		if (ExceptionResolver.canResolve(e)) {
 			viewLifecycleScope.launch {
-				if (exceptionResolver.resolve(e)) {
+				// The list error state already means an automatic attempt was made or skipped,
+				// so go straight to the manual resolver instead of retrying it silently again.
+				if (exceptionResolver.resolve(e, tryAutoResolve = false)) {
 					viewModel.onRetry()
 				}
 			}
@@ -294,9 +274,10 @@ abstract class MangaListFragment :
 	@CallSuper
 	override fun onPrepareActionMode(controller: ListSelectionController, mode: ActionMode?, menu: Menu): Boolean {
 		val hasNoLocal = selectedItems.none { it.isLocal }
+		val hasSingleSource = selectedItems.map { it.source }.distinct().size == 1
 		val isSingleSelection = controller.count == 1
 		menu.findItem(R.id.action_save)?.isVisible = hasNoLocal
-		menu.findItem(R.id.action_fix)?.isVisible = hasNoLocal
+		menu.findItem(R.id.action_replace_source)?.isVisible = hasNoLocal && hasSingleSource
 		menu.findItem(R.id.action_edit_override)?.isVisible = isSingleSelection
 		return super.onPrepareActionMode(controller, mode, menu)
 	}
@@ -343,18 +324,9 @@ abstract class MangaListFragment :
 				true
 			}
 
-			R.id.action_fix -> {
-				val itemsSnapshot = selectedItemsIds
-				buildAlertDialog(context ?: return false, isCentered = true) {
-					setTitle(item.title)
-					setIcon(item.icon)
-					setMessage(R.string.manga_fix_prompt)
-					setNegativeButton(android.R.string.cancel, null)
-					setPositiveButton(R.string.fix) { _, _ ->
-						AutoFixService.start(context, itemsSnapshot)
-						mode?.finish()
-					}
-				}.show()
+			R.id.action_replace_source -> {
+				router.openSourceReplacement(selectedItems.toList())
+				mode?.finish()
 				true
 			}
 

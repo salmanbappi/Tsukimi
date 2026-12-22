@@ -8,7 +8,9 @@ import android.view.View
 import androidx.activity.viewModels
 import androidx.appcompat.view.ActionMode
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
+import com.google.android.material.chip.Chip
 import dagger.hilt.android.AndroidEntryPoint
 import org.koitharu.kotatsu.R
 import org.koitharu.kotatsu.core.exceptions.resolve.SnackbarErrorObserver
@@ -17,6 +19,7 @@ import org.koitharu.kotatsu.core.prefs.AppSettings
 import org.koitharu.kotatsu.core.ui.BaseActivity
 import org.koitharu.kotatsu.core.ui.list.ListSelectionController
 import org.koitharu.kotatsu.core.ui.list.OnListItemClickListener
+import org.koitharu.kotatsu.core.ui.widgets.ChipsView
 import org.koitharu.kotatsu.core.ui.widgets.TipView
 import org.koitharu.kotatsu.core.util.ShareHelper
 import org.koitharu.kotatsu.core.util.ext.consumeAllSystemBarsInsets
@@ -34,6 +37,7 @@ import org.koitharu.kotatsu.list.ui.model.MangaListModel
 import org.koitharu.kotatsu.list.ui.size.DynamicItemSizeResolver
 import org.koitharu.kotatsu.parsers.model.Manga
 import org.koitharu.kotatsu.parsers.model.MangaTag
+import org.koitharu.kotatsu.search.domain.SearchContentFilter
 import org.koitharu.kotatsu.search.domain.SearchKind
 import org.koitharu.kotatsu.search.ui.multi.adapter.SearchAdapter
 import javax.inject.Inject
@@ -42,7 +46,8 @@ import javax.inject.Inject
 class SearchActivity :
 	BaseActivity<ActivitySearchBinding>(),
 	MangaListListener,
-	ListSelectionController.Callback {
+	ListSelectionController.Callback,
+	ChipsView.OnChipClickListener {
 
 	@Inject
 	lateinit var settings: AppSettings
@@ -96,13 +101,15 @@ class SearchActivity :
 
 		addMenuProvider(SearchMenuProvider(this, viewModel))
 
+		viewBinding.chipsContentFilter.onChipClickListener = this
+		viewModel.contentFilter.observe(this, ::updateContentFilterChips)
 		viewModel.list.observe(this, adapter)
 		viewModel.onError.observeEvent(this, SnackbarErrorObserver(viewBinding.recyclerView, null))
 	}
 
 	override fun onApplyWindowInsets(v: View, insets: WindowInsetsCompat): WindowInsetsCompat {
 		val barsInsets = insets.systemBarsInsets
-		viewBinding.toolbar.updatePadding(
+		viewBinding.appbar.updatePadding(
 			top = barsInsets.top,
 			left = barsInsets.left,
 			right = barsInsets.right,
@@ -114,6 +121,25 @@ class SearchActivity :
 			bottom = barsInsets.bottom,
 		)
 		return insets.consumeAllSystemBarsInsets()
+	}
+
+	override fun onChipClick(chip: Chip, data: Any?) {
+		val filter = data as? SearchContentFilter ?: return
+		viewModel.setContentFilter(filter)
+	}
+
+	private fun updateContentFilterChips(active: SearchContentFilter) {
+		val filters = viewModel.availableContentFilters
+		viewBinding.scrollViewChips.isVisible = filters.size > 1
+		viewBinding.chipsContentFilter.setChips(
+			filters.map { filter ->
+				ChipsView.ChipModel(
+					titleResId = filter.titleResId,
+					isChecked = filter == active,
+					data = filter,
+				)
+			},
+		)
 	}
 
 	override fun onItemClick(item: MangaListModel, view: View) {

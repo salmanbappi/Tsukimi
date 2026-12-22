@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="account_type_sync" translatable="false">org.kotatsu.nightly.sync</string>
-	<string name="sync_authority_history" translatable="false">org.koitharu.kotatsu.nightly.history</string>
-	<string name="sync_authority_favourites" translatable="false">org.koitharu.kotatsu.nightly.favourites</string>
-	<string name="github_updates_repo" translatable="false">salmanbappi/Tsukimi</string>
-	<string name="url_github_trans" translatable="false">https://github.com/salmanbappi/Tsukimi</string>
-	<string name="discord_app_id" translatable="false">1444242650067894303</string>
-	<string name="app_icon_url" translatable="false">https://raw.githubusercontent.com/salmanbappi/Tsukimi/refs/heads/main/.github/assets/icon.png</string>
+	<string name="account_type_sync" translatable="false">com.tsukimi.app.nightly.sync</string>
+	<string name="sync_authority_history" translatable="false">com.tsukimi.app.nightly.history</string>
+	<string name="sync_authority_favourites" translatable="false">com.tsukimi.app.nightly.favourites</string>
+	<string name="github_updates_repo" translatable="false">salmanbappi/tsukimi-preview</string>
 </resources>

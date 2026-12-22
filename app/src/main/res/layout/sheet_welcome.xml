@@ -72,6 +72,14 @@
 						android:text="@string/local_manga_directories"
 						app:chipIcon="@drawable/ic_storage" />
 
+					<com.google.android.material.chip.Chip
+						android:id="@+id/chip_tracker_import"
+						style="@style/Widget.Kotatsu.Chip.Assist"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:text="@string/tracker_import_welcome"
+						app:chipIcon="@drawable/ic_sync" />
+
 				</com.google.android.material.chip.ChipGroup>
 
 			</HorizontalScrollView>
@@ -104,21 +112,39 @@
 				app:chipStyle="@style/Widget.Kotatsu.Chip.Filter" />
 
 			<TextView
-				android:id="@+id/textView_type_title"
+				android:id="@+id/textView_comics_type_title"
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
 				android:layout_marginHorizontal="@dimen/margin_normal"
 				android:layout_marginTop="@dimen/margin_normal"
 				android:singleLine="true"
-				android:text="@string/type"
+				android:text="@string/comics_and_manga"
 				android:textAppearance="?textAppearanceTitleSmall" />
 
 			<org.koitharu.kotatsu.core.ui.widgets.ChipsView
-				android:id="@+id/chips_type"
+				android:id="@+id/chips_type_comics"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginHorizontal="@dimen/margin_normal"
+				android:layout_marginTop="@dimen/margin_small"
+				app:chipStyle="@style/Widget.Kotatsu.Chip.Filter" />
+
+			<TextView
+				android:id="@+id/textView_books_type_title"
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
 				android:layout_marginHorizontal="@dimen/margin_normal"
 				android:layout_marginTop="@dimen/margin_normal"
+				android:singleLine="true"
+				android:text="@string/books_and_novels"
+				android:textAppearance="?textAppearanceTitleSmall" />
+
+			<org.koitharu.kotatsu.core.ui.widgets.ChipsView
+				android:id="@+id/chips_type_books"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginHorizontal="@dimen/margin_normal"
+				android:layout_marginTop="@dimen/margin_small"
 				app:chipStyle="@style/Widget.Kotatsu.Chip.Filter" />
 
 		</LinearLayout>

@@ -36,7 +36,7 @@
     <string name="grid">வலைவாய்</string>
     <string name="list_mode">பட்டியல் பயன்முறை</string>
     <string name="settings">அமைப்புகள்</string>
-    <string name="remote_sources">மங்கா ஆதாரங்கள்</string>
+    <string name="remote_sources">ஆதாரங்கள்</string>
     <string name="loading_">ஏற்றுகிறது…</string>
     <string name="computing_">கம்ப்யூட்டிங்…</string>
     <string name="chapter_d_of_d">அத்தியாயம் %1$d %2$d</string>
@@ -387,8 +387,8 @@
     <string name="no_bookmarks_yet">இன்னும் புக்மார்க்குகள் இல்லை</string>
     <string name="no_bookmarks_summary">மங்காவைப் படிக்கும்போது நீங்கள் புத்தகக்குறியை உருவாக்கலாம்</string>
     <string name="bookmarks_removed">புக்மார்க்குகள் அகற்றப்பட்டன</string>
-    <string name="no_manga_sources">மங்கா ஆதாரங்கள் இல்லை</string>
-    <string name="no_manga_sources_text">மங்கா ஆதாரங்களை மங்கா ஆன்லைனில் படிக்க இயக்கவும்</string>
+    <string name="no_manga_sources">ஆதாரங்கள் இல்லை</string>
+    <string name="no_manga_sources_text">ஆன்லைனில் மங்கா, நாவல்கள் மற்றும் புத்தகங்களைப் படிக்க ஆதாரங்களை இயக்கவும்</string>
     <string name="random">சீரற்ற</string>
     <string name="categories_delete_confirm">தேர்ந்தெடுக்கப்பட்ட பிடித்த வகைகளை நீக்க விரும்புகிறீர்களா?\n அதில் உள்ள அனைத்து மங்காவும் இழக்கப்படும், இதை செயல்தவிர்க்க முடியாது.</string>
     <string name="confirm_exit">வெளியேற மீண்டும் அழுத்தவும்</string>
@@ -407,7 +407,7 @@
     <string name="importing_manga">மங்காவை இறக்குமதி செய்கிறது</string>
     <string name="import_completed">இறக்குமதி முடிந்தது</string>
     <string name="import_completed_hint">இடத்தை சேமிக்க நீங்கள் அசல் கோப்பை சேமிப்பகத்திலிருந்து நீக்கலாம்</string>
-    <string name="manga_error_description_pattern">பிழை விவரங்கள்:&lt;br&gt;&lt;tt&gt;%1$s&lt;/tt&gt;&lt;br&gt;&lt;br&gt;1. &lt;a href=%2$s&gt;மங்காவை இணைய உலாவியில் திறக்க முயற்சிக்கவும்&lt;/a&gt;, அது அதன் மூலத்தில் கிடைப்பதை உறுதிசெய்யவும்&lt;br&gt;2. நீங்கள் &lt;a href=tsukimi://about&gt;Tsukimi இன் சமீபத்திய பதிப்பைப் பயன்படுத்துகிறீர்கள் என்பதை உறுதிப்படுத்திக் கொள்ளுங்கள்&lt;/a&gt;&lt;br&gt;3. அது கிடைத்தால், டெவலப்பர்களுக்கு பிழை அறிக்கையை அனுப்பவும்.</string>
+    <string name="manga_error_description_pattern">பிழை விவரங்கள்:&lt;br&gt;&lt;tt&gt;%1$s&lt;/tt&gt;&lt;br&gt;&lt;br&gt;1. &lt;a href=%2$s&gt;மங்காவை இணைய உலாவியில் திறக்க முயற்சிக்கவும்&lt;/a&gt;, அது அதன் மூலத்தில் கிடைப்பதை உறுதிசெய்யவும்&lt;br&gt;2. நீங்கள் &lt;a href=kotatsu://about&gt;Kotatsu இன் சமீபத்திய பதிப்பைப் பயன்படுத்துகிறீர்கள் என்பதை உறுதிப்படுத்திக் கொள்ளுங்கள்&lt;/a&gt;&lt;br&gt;3. அது கிடைத்தால், டெவலப்பர்களுக்கு பிழை அறிக்கையை அனுப்பவும்.</string>
     <string name="history_shortcuts">அண்மைக் கால மங்கா குறுக்குவழிகளைக் காட்டு</string>
     <string name="reader_control_ltr_summary">பக்க மாறுதல் திசையை வாசகர் பயன்முறையில் சரிசெய்ய வேண்டாம், இ. g. சரியான விசையை அழுத்துவது எப்போதும் அடுத்த பக்கத்திற்கு மாறுகிறது. இந்த விருப்பம் வன்பொருள் உள்ளீட்டு சாதனங்களை மட்டுமே பாதிக்கிறது</string>
     <string name="reader_control_ltr">பணிச்சூழலியல் வாசகர் கட்டுப்பாடு</string>
@@ -508,7 +508,7 @@
     <string name="manage_categories">வகைகளை நிர்வகிக்கவும்</string>
     <string name="suggestions_wifi_only_summary">மீட்டர் பிணையம் இணைப்புகளைப் பயன்படுத்தி பரிந்துரைகளைப் புதுப்பிக்க வேண்டாம்</string>
     <string name="tracker_wifi_only_summary">மீட்டர் பிணையம் இணைப்புகளைப் பயன்படுத்தி புதிய அத்தியாயங்களை சரிபார்க்க வேண்டாம்</string>
-    <string name="search_hint">மங்கா தலைப்பு, வகை அல்லது மூல பெயரை உள்ளிடவும்</string>
+    <string name="search_hint">தலைப்பு, வகை அல்லது ஆதாரத்தை உள்ளிடவும்</string>
     <string name="progress">முன்னேற்றம்</string>
     <string name="order_added">சேர்க்கப்பட்டது</string>
     <string name="show">காட்டு</string>
@@ -557,7 +557,7 @@
     <string name="content_type_hentai">என்டாய்</string>
     <string name="content_type_comics">காமிக்ச்</string>
     <string name="no_manga_sources_catalog_text">இந்த பிரிவில் எந்த ஆதாரங்களும் கிடைக்கவில்லை, அல்லது இவை அனைத்தும் ஏற்கனவே சேர்க்கப்பட்டிருக்கலாம்.\n காத்திருங்கள்</string>
-    <string name="no_manga_sources_found">உங்கள் வினவலால் கிடைக்கக்கூடிய மங்கா ஆதாரங்கள் எதுவும் இல்லை</string>
+    <string name="no_manga_sources_found">உங்கள் தேடலுக்கு ஏற்ற ஆதாரங்கள் எதுவும் கிடைக்கவில்லை</string>
     <string name="catalog">பட்டியல்</string>
     <string name="manage_sources">ஆதாரங்களை நிர்வகிக்கவும்</string>
     <string name="manual">கையேடு</string>
@@ -788,7 +788,7 @@
     <string name="link_to_manga_in_app">மை மற்றும் மாங்கா கொட்டாச்சு</string>
     <string name="backup_restored_background">காப்புப்பிரதி பின்னணியில் மீட்டமைக்கப்படும்</string>
     <string name="error_disclaimer_manga">மங்கா அதன் மூலத்தில் கிடைப்பதை உறுதிசெய்ய, இணைய உலாவியில் அதைத் திறக்க முயற்சிக்கவும்.</string>
-    <string name="error_disclaimer_app_outdated">உங்கள் Tsukimi பதிப்பு காலாவதியானது போல் தெரிகிறது. கிடைக்கக்கூடிய அனைத்து திருத்தங்களையும் பெற சமீபத்திய பதிப்பை நிறுவவும்.</string>
+    <string name="error_disclaimer_app_outdated">உங்கள் Kotatsu பதிப்பு காலாவதியானது போல் தெரிகிறது. கிடைக்கக்கூடிய அனைத்து திருத்தங்களையும் பெற சமீபத்திய பதிப்பை நிறுவவும்.</string>
     <string name="link_to_manga_on_s">மங்காவிற்கான இணைப்பு இயக்கப்பட்டது %s</string>
     <string name="search_everywhere">எல்லா இடங்களிலும் தேடுங்கள்</string>
     <string name="error_disclaimer_report">நீங்கள் டெவலப்பர்களிடம் பிழை அறிக்கையைச் சமர்ப்பிக்கலாம். இது சிக்கலை ஆராய்ந்து சரிசெய்ய எங்களுக்கு உதவும்.</string>
@@ -799,8 +799,6 @@
     <string name="exclude_nsfw_from_suggestions_summary">அகவை வந்த மங்கா பரிந்துரைகளில் காட்டப்படாது. இந்த விருப்பம் சில ஆதாரங்களுடன் தவறானது</string>
     <string name="include_disabled_sources">ஊனமுற்ற ஆதாரங்களைச் சேர்க்கவும்</string>
     <string name="suggestions_disabled_sources_summary">ஊனமுற்றோர் உட்பட அனைத்து மங்கா மூலங்களிலிருந்தும் பரிந்துரைகளைக் காட்டுங்கள்</string>
-    <string name="tags_warnings">ஆபத்தான வகைகளை முன்னிலைப்படுத்தவும்</string>
-    <string name="tags_warnings_summary">பெரும்பாலான பயனர்களுக்கு பொருத்தமற்றதாக இருக்கும் வகைகளை முன்னிலைப்படுத்தவும்</string>
     <string name="error_non_file_uri">தேர்ந்தெடுக்கப்பட்ட பாதையை பயன்படுத்த முடியாது, ஏனெனில் அது ஒரு கோப்பு அல்லது கோப்பகத்தைக் குறிக்கவில்லை</string>
     <string name="manga_override_hint">இந்த மாற்றங்கள் பயன்பாட்டில் மங்கா எவ்வாறு காட்டப்படும் என்பதை பாதிக்கும்</string>
     <string name="use_default_cover">இயல்புநிலை அட்டையைப் பயன்படுத்தவும்</string>
@@ -817,8 +815,6 @@
     <string name="changelog_summary">அண்மைக் காலத்தில் வெளியிடப்பட்ட பதிப்புகளுக்கான வரலாற்றை மாற்றுகிறது</string>
     <string name="collapse">சரிவு</string>
     <string name="expand">விரிவாக்கு</string>
-    <string name="adblock">உலாவியில் விளம்பரங்களைத் தடுக்கவும்</string>
-    <string name="adblock_summary">உள்ளமைக்கப்பட்ட உலாவியில் (பீட்டா) தடுப்பு விளம்பரம்</string>
     <string name="collapse_long_description">நீண்ட விளக்கத்தை சரிவு</string>
     <string name="creating_backup">காப்புப்பிரதியை உருவாக்குதல்</string>
     <string name="share_backup">காப்புப்பிரதியைப் பகிரவும்</string>
@@ -858,4 +854,233 @@
     <string name="pull_bottom_no_next">அடுத்த அத்தியாயம் இல்லை</string>
     <string name="enable_pull_gesture_title">இழுக்கும் சைகையை இயக்கவும்</string>
     <string name="enable_pull_gesture_summary">வெப்டூனில் அத்தியாயங்களை மாற்ற புல் சைகையைப் பயன்படுத்தவும்</string>
+
+    <string name="manage_downloaded_content">பதிவிறக்கிய உள்ளடக்கத்தை நிர்வகிக்கவும்</string>
+    <string name="manage_downloaded_content_summary">பதிவிறக்கிய மங்கா, புத்தகங்கள் மற்றும் நாவல்களைப் பார்க்கவும், வரிசைப்படுத்தவும், சுத்தம் செய்யவும்</string>
+    <string name="manage_downloads_scanning">பதிவிறக்கிய உள்ளடக்கத்தை ஸ்கேன் செய்கிறது…</string>
+    <string name="manage_downloads_empty_title">பதிவிறக்கிய உள்ளடக்கம் இல்லை</string>
+    <string name="manage_downloads_empty_summary">பதிவிறக்கிய மங்கா, புத்தகங்கள் மற்றும் நாவல்கள் இங்கே தோன்றும்; இடத்தை ஆக்கிரமிப்பவற்றைப் பார்த்து நீக்கலாம்.</string>
+    <string name="manage_downloads_hero_label">இந்தச் சாதனத்தில் பதிவிறக்கியவை</string>
+    <string name="manage_downloads_type_manga">மங்கா</string>
+    <string name="manage_downloads_type_books">புத்தகங்கள் மற்றும் நாவல்கள்</string>
+    <string name="manage_downloads_type_novel">நாவல்</string>
+    <string name="manage_downloads_type_book">புத்தகம்</string>
+    <string name="manage_downloads_type_book_format">%1$s புத்தகம்</string>
+    <string name="manage_downloads_storage_split">மங்கா மற்றும் புத்தகங்கள், நாவல்கள் பயன்படுத்தும் சேமிப்பகம்</string>
+    <string name="manage_downloads_clean_read">படித்த அத்தியாயங்களைச் சுத்தம் செய்</string>
+    <string name="manage_downloads_clean_read_parts">படித்த அத்தியாயங்கள் &amp; பகுதிகளைச் சுத்தம் செய்</string>
+    <string name="manage_downloads_delete_all">அனைத்தையும் நீக்கு</string>
+    <string name="manage_downloads_search_hint">பதிவிறக்கங்களில் தேடு</string>
+    <string name="manage_downloads_filter_all">அனைத்தும்</string>
+    <string name="manage_downloads_sort_oldest">பழையவை முதலில்</string>
+    <string name="manage_downloads_sort_largest">மிகப்பெரியவை</string>
+    <string name="manage_downloads_sort_title">அ–ஃ / A–Z</string>
+    <string name="manage_downloads_select">தேர்ந்தெடு</string>
+    <string name="manage_downloads_select_all">அனைத்தையும் தேர்ந்தெடு</string>
+    <string name="manage_downloads_deselect_all">அனைத்துத் தேர்வுகளையும் நீக்கு</string>
+    <string name="manage_downloads_select_item">%1$s தேர்ந்தெடு</string>
+    <string name="manage_downloads_delete_item">%1$s நீக்கு</string>
+    <string name="manage_downloads_no_match_title">பொருந்தும் பதிவிறக்கங்கள் இல்லை</string>
+    <string name="manage_downloads_no_match_summary">வேறொரு தேடல் அல்லது வகையை முயற்சிக்கவும்.</string>
+    <string name="manage_downloads_show_everything">அனைத்து பதிவிறக்கங்களையும் காட்டு</string>
+    <string name="manage_downloads_full_book_file">முழுப் புத்தகக் கோப்பு</string>
+    <string name="manage_downloads_read_suffix">%1$s · %2$d படித்தவை</string>
+    <string name="manage_downloads_manage_chapters">அத்தியாயங்களை நிர்வகி</string>
+    <string name="manage_downloads_manage_parts">பகுதிகளை நிர்வகி</string>
+    <string name="manage_downloads_show_book_file">புத்தகக் கோப்பைக் காட்டு</string>
+    <string name="manage_downloads_to_free">%1$s விடுவிக்கப்படும்</string>
+    <string name="manage_downloads_clear_selection">தேர்வை அழி</string>
+    <string name="manage_downloads_delete_manga_title">மங்காவை நீக்கவா?</string>
+    <string name="manage_downloads_delete_novel_title">நாவலை நீக்கவா?</string>
+    <string name="manage_downloads_delete_book_title">புத்தகத்தை நீக்கவா?</string>
+    <string name="manage_downloads_delete_item_message">“%1$s” இந்தச் சாதனத்திலிருந்து நீக்கப்படும், %2$s இடம் விடுவிக்கப்படும். இதைத் திரும்பப் பெற முடியாது.</string>
+    <string name="manage_downloads_delete_all_title">அனைத்து பதிவிறக்கங்களையும் நீக்கவா?</string>
+    <string name="manage_downloads_delete_all_manga_title">பதிவிறக்கிய அனைத்து மங்காக்களையும் நீக்கவா?</string>
+    <string name="manage_downloads_delete_all_books_title">பதிவிறக்கிய அனைத்துப் புத்தகங்கள் &amp; நாவல்களையும் நீக்கவா?</string>
+    <string name="manage_downloads_select_read">படித்தவற்றைத் தேர்ந்தெடு</string>
+    <string name="manage_downloads_oldest_half">பழைய பாதி</string>
+    <string name="manage_downloads_selected_of">%2$d இல் %1$d தேர்ந்தெடுக்கப்பட்டது</string>
+    <string name="manage_downloads_no_chapters">இந்தப் பதிவிறக்கத்தில் தனி அத்தியாயங்கள் எதுவும் இல்லை.</string>
+    <string name="manage_downloads_no_parts">இந்தப் பதிவிறக்கத்தில் தனிப் பகுதிகள் எதுவும் இல்லை.</string>
+    <string name="manage_downloads_single_file_summary">இந்தப் புத்தகம் ஒரே கோப்பாகச் சேமிக்கப்பட்டுள்ளதால், முழுமையாக மட்டுமே நீக்க முடியும்.</string>
+    <string name="manage_downloads_delete_entire_manga">முழு மங்காவையும் நீக்கு</string>
+    <string name="manage_downloads_delete_entire_novel">முழு நாவலையும் நீக்கு</string>
+    <string name="manage_downloads_pick_chapters">நீக்க வேண்டிய அத்தியாயங்களைத் தேர்ந்தெடு</string>
+    <string name="manage_downloads_pick_parts">நீக்க வேண்டிய பகுதிகளைத் தேர்ந்தெடு</string>
+    <string name="manage_downloads_deleting">நீக்குகிறது…</string>
+    <string name="manage_downloads_delete_failed">தேர்ந்தெடுத்த பதிவிறக்கங்களை நீக்க முடியவில்லை</string>
+    <string name="manage_downloads_deleted_item">“%1$s” நீக்கப்பட்டது · %2$s விடுவிக்கப்பட்டது</string>
+    <string name="manage_downloads_delete_item_failed">“%1$s” ஐ நீக்க முடியவில்லை</string>
+    <string name="manage_downloads_nothing_to_clean">சுத்தம் செய்யப் படித்தவை எதுவுமில்லை</string>
+    <string name="manage_downloads_clean_failed">படித்த அத்தியாயங்களைச் சுத்தம் செய்ய முடியவில்லை</string>
+    <string name="manage_downloads_delete_chapters_failed">தேர்ந்தெடுத்த அத்தியாயங்களை நீக்க முடியவில்லை</string>
+    <string name="manage_downloads_delete_parts_failed">தேர்ந்தெடுத்த பகுதிகளை நீக்க முடியவில்லை</string>
+    <string name="book_parts">பகுதிகள்</string>
+    <string name="book_format">புத்தகம்</string>
+    <string name="single_book_file">முழுப் புத்தகம்</string>
+    <string name="part_d_of_d">பகுதி %1$d / %2$d</string>
+    <string name="no_book_parts">பகுதிகள் இல்லை</string>
+    <string name="book_parts_all">அனைத்துப் பகுதிகளும்</string>
+    <string name="delete_book">புத்தகத்தை நீக்கு</string>
+    <string name="save_book">புத்தகம் / நாவலைச் சேமி</string>
+    <string name="saved_book">சேமித்த புத்தகம்</string>
+    <string name="this_book">இந்தப் புத்தகம்</string>
+    <string name="download_option_whole_book">முழுப் புத்தகம் / நாவல்</string>
+    <string name="download_option_all_parts">அனைத்துப் பகுதிகளும் (%s)</string>
+    <string name="book_parts_selection_hint">பதிவிறக்கக் குறிப்பிட்ட பகுதிகளைத் தேர்ந்தெடுக்கப் பட்டியலில் உள்ள ஒரு பகுதியை அழுத்திப் பிடிக்கவும்</string>
+    <string name="delete_read_parts">படித்த பகுதிகளை நீக்கு</string>
+    <string name="no_parts_deleted">பகுதிகள் எதுவும் நீக்கப்படவில்லை</string>
+    <string name="parts_will_removed_background">தேர்ந்தெடுத்த பகுதிகள் பின்னணியில் அகற்றப்படும்</string>
+    <plurals name="manage_downloads_item_count">
+        <item quantity="one">%1$d பதிவிறக்கம்</item>
+        <item quantity="other">%1$d பதிவிறக்கங்கள்</item>
+    </plurals>
+    <plurals name="manage_downloads_selected_count">
+        <item quantity="one">%1$d தேர்ந்தெடுக்கப்பட்டது</item>
+        <item quantity="other">%1$d தேர்ந்தெடுக்கப்பட்டன</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_manga_count_title">
+        <item quantity="one">%1$d மங்காவை நீக்கவா?</item>
+        <item quantity="other">%1$d மங்காக்களை நீக்கவா?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_books_count_title">
+        <item quantity="one">%1$d புத்தகம் அல்லது நாவலை நீக்கவா?</item>
+        <item quantity="other">%1$d புத்தகங்கள் &amp; நாவல்களை நீக்கவா?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_mixed_count_title">
+        <item quantity="one">%1$d பதிவிறக்கத்தை நீக்கவா?</item>
+        <item quantity="other">%1$d பதிவிறக்கங்களை நீக்கவா?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_message">
+        <item quantity="one">%1$d பதிவிறக்கம் இந்தச் சாதனத்திலிருந்து நீக்கப்பட்டு %2$s இடம் விடுவிக்கப்படும். இதைத் திரும்பப் பெற முடியாது.</item>
+        <item quantity="other">%1$d பதிவிறக்கங்கள் இந்தச் சாதனத்திலிருந்து நீக்கப்பட்டு %2$s இடம் விடுவிக்கப்படும். இதைத் திரும்பப் பெற முடியாது.</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_chapters">
+        <item quantity="one">%1$d அத்தியாயத்தை நீக்கு</item>
+        <item quantity="other">%1$d அத்தியாயங்களை நீக்கு</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_parts">
+        <item quantity="one">%1$d பகுதியை நீக்கு</item>
+        <item quantity="other">%1$d பகுதிகளை நீக்கு</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_manga">
+        <item quantity="one">%1$d மங்கா நீக்கப்பட்டது · %2$s விடுவிக்கப்பட்டது</item>
+        <item quantity="other">%1$d மங்காக்கள் நீக்கப்பட்டன · %2$s விடுவிக்கப்பட்டது</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_books">
+        <item quantity="one">%1$d புத்தகம் அல்லது நாவல் நீக்கப்பட்டது · %2$s விடுவிக்கப்பட்டது</item>
+        <item quantity="other">%1$d புத்தகங்கள் &amp; நாவல்கள் நீக்கப்பட்டன · %2$s விடுவிக்கப்பட்டது</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_mixed">
+        <item quantity="one">%1$d பதிவிறக்கம் நீக்கப்பட்டது · %2$s விடுவிக்கப்பட்டது</item>
+        <item quantity="other">%1$d பதிவிறக்கங்கள் நீக்கப்பட்டன · %2$s விடுவிக்கப்பட்டது</item>
+    </plurals>
+    <plurals name="manage_downloads_some_failed">
+        <item quantity="one">%1$d ஐ நீக்க முடியவில்லை</item>
+        <item quantity="other">%1$d ஐ நீக்க முடியவில்லை</item>
+    </plurals>
+    <plurals name="manage_downloads_cleaned_chapters">
+        <item quantity="one">படித்த %1$d அத்தியாயம் சுத்தம் செய்யப்பட்டது</item>
+        <item quantity="other">படித்த %1$d அத்தியாயங்கள் சுத்தம் செய்யப்பட்டன</item>
+    </plurals>
+    <plurals name="manage_downloads_cleaned_chapters_parts">
+        <item quantity="one">படித்த %1$d அத்தியாயம் அல்லது பகுதி சுத்தம் செய்யப்பட்டது</item>
+        <item quantity="other">படித்த %1$d அத்தியாயங்கள் &amp; பகுதிகள் சுத்தம் செய்யப்பட்டன</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_chapters">
+        <item quantity="one">%1$d அத்தியாயம் நீக்கப்பட்டது · %2$s விடுவிக்கப்பட்டது</item>
+        <item quantity="other">%1$d அத்தியாயங்கள் நீக்கப்பட்டன · %2$s விடுவிக்கப்பட்டது</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_parts">
+        <item quantity="one">%1$d பகுதி நீக்கப்பட்டது · %2$s விடுவிக்கப்பட்டது</item>
+        <item quantity="other">%1$d பகுதிகள் நீக்கப்பட்டன · %2$s விடுவிக்கப்பட்டது</item>
+    </plurals>
+    <plurals name="book_parts">
+        <item quantity="one">%1$d பகுதி</item>
+        <item quantity="other">%1$d பகுதிகள்</item>
+    </plurals>
+
+    <string name="community_avatar">சுயவிவரப் படம்</string>
+    <string name="community_avatar_summary">கருத்துகளில் உங்கள் அவதாரைத் தனிப்பயனாக்குங்கள்</string>
+    <string name="community_avatar_pending">இந்தச் சாதனத்தில் சேமிக்கப்பட்டது — சேவையகம் தயாரானதும் தானாக ஒத்திசைக்கப்படும்</string>
+    <string name="community_avatar_pending_summary">%1$s — ஒத்திசைவுக்காகக் காத்திருக்கிறது</string>
+    <string name="community_avatar_title">சுயவிவரப் படம்</string>
+    <string name="community_avatar_onboarding_title">உங்கள் சுயவிவரப் படத்தைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="community_avatar_onboarding_body">உங்கள் கருத்துகளுக்கு அருகில் காட்டப்படும் அவதாரைத் தனிப்பயனாக்குங்கள். சமூக அமைப்புகளில் எப்போது வேண்டுமானாலும் இதை மாற்றலாம்.</string>
+    <string name="community_avatar_prompt_title">புதியது: தனிப்பயன் சுயவிவரப் படங்கள்</string>
+    <string name="community_avatar_prompt_body">Kototoro, பூனைகள், கற்பனைக் கதாபாத்திரங்கள் மற்றும் துணை உயிரினங்களுடன் சமூகக் கருத்துகளில் நீங்கள் தோன்றும் விதத்தைத் தனிப்பயனாக்குங்கள்.</string>
+    <string name="community_avatar_shuffle">கலைத்து அமை</string>
+    <string name="community_avatar_presets">முன்னமைவுகள்</string>
+    <string name="community_avatar_preview_comment">இந்த அத்தியாயத்தை இப்போதுதான் படித்து முடித்தேன்!</string>
+    <string name="community_avatar_supporter_collection">ஆதரவாளர் தொகுப்பு</string>
+    <string name="community_avatar_supporter_colors">ஆதரவாளர் வண்ணங்கள்</string>
+    <string name="community_avatar_crown">கிரீடம்</string>
+    <string name="community_avatar_crown_off">அணை</string>
+    <string name="community_avatar_crown_on">தலைக் கிரீடம்</string>
+    <string name="community_avatar_frame">சட்டம்</string>
+    <string name="community_avatar_supporter_title">ஆதரவாளர்களுக்கு ஒரு சிறிய நன்றி.</string>
+    <string name="community_avatar_supporter_body">சுதந்திரமாக முன்னோட்டமிடுங்கள், அல்லது இந்த அவதாரைப் பயன்படுத்தத் திட்டத்திற்கு ஆதரவளியுங்கள்.</string>
+    <string name="community_avatar_use_free">இலவசப் பதிப்பைப் பயன்படுத்து</string>
+    <string name="community_avatar_support_action">திட்டத்தை ஆதரி</string>
+    <string name="community_avatar_supporter_removed">இந்த வடிவமைப்பு ஆதரவாளர்களுக்கு மட்டுமே கிடைக்கும். உங்கள் இலவச அவதார் இன்னும் பயன்படுத்தத் தயாராக உள்ளது.</string>
+    <string name="community_sponsor_perk">ஒரு சிறிய நன்றியாக, ஆதரவாளர்களுக்குப் பிரத்யேக அவதார் சட்டங்கள், தலைக் கிரீடங்கள், வண்ணங்கள் மற்றும் அணிகலன்கள் கிடைக்கும்.</string>
+    <string name="community_donation_reminder">Kotatsu-Redo இலவசம் மற்றும் விளம்பரங்கள் இல்லாதது. அனைத்து நன்கொடைகளும் திட்டத்திற்கே செல்கின்றன. ஒரு சிறிய நன்றியாக, ஆதரவாளர்கள் பிரத்யேக வடிவமைப்புகளுடன் தங்கள் அவதாரங்களைத் தனிப்பயனாக்கலாம்.</string>
+    <string name="opds_catalogues_short">OPDS</string>
+    <string name="tracked_series">கண்காணிக்கப்படும் அனைத்துத் தொடர்களும்</string>
+    <string name="tracked_series_summary">உங்கள் டிராக்கர்களில் ஒத்திசைக்கப்பட்ட அனைத்துப் பதிவுகளையும் காண்க</string>
+    <string name="all">அனைத்தும்</string>
+    <string name="books_and_novels">புத்தகங்கள் மற்றும் நாவல்கள்</string>
+    <string name="comics_and_manga">மங்கா மற்றும் காமிக்ஸ்</string>
+    <string name="content_type_novels_plural">நாவல்கள்</string>
+    <string name="content_type_books_plural">புத்தகங்கள்</string>
+    <string name="sources_catalog_show_all_languages">அனைத்து மொழிகளையும் காட்டு</string>
+    <string name="opds_browse_online_sources">ஆன்லைன் புத்தகம் மற்றும் நாவல் ஆதாரங்களை உலாவுக</string>
+    <string name="cover_background_style">அட்டைப் பின்னணி பாணி</string>
+    <string name="cover_bg_style_balanced_bleed">சமநிலைப் பரவல்</string>
+    <string name="cover_bg_style_framed_glow">சட்டமிட்ட ஒளிர்வு</string>
+    <string name="cover_bg_style_classic_header">பாரம்பரியத் தலைப்பு</string>
+    <string name="cover_background_blur">அட்டைப் பின்னணி மங்கல்</string>
+    <string name="cover_background_brightness">அட்டைப் பின்னணி வெளிச்சம்</string>
+    <string name="cover_background_bottom_bleed">கீழ்ப் பகுதிப் பரவல்</string>
+    <string name="cover_background_bottom_bleed_summary">கீழ் தாளின் பின்னால் அட்டையிலிருந்து மென்மையான நிறம் எழும்ப அனுமதிக்கவும்</string>
+    <string name="community_my_comments">என் கருத்துகள்</string>
+    <string name="community_my_comments_overflow_unread">என் கருத்துகள் · %1$d புதியது</string>
+    <string name="community_segment_posted">பதிவிட்டவை</string>
+    <string name="community_mark_all_replies_read">அனைத்துப் பதில்களையும் படித்ததாகக் குறி</string>
+    <string name="community_mark_as_read">படித்ததாகக் குறி</string>
+    <string name="community_all_caught_up">அனைத்தும் படிக்கப்பட்டது</string>
+    <string name="community_author_you">நீங்கள்</string>
+    <string name="community_your_reply">உங்கள் பதில்</string>
+    <string name="community_replied_to_you">உங்களுக்குப் பதிலளித்தார்</string>
+    <string name="community_new_badge">புதியது</string>
+    <string name="community_unread_reply_state">படிக்காத பதில்</string>
+    <string name="community_open_thread">உரையாடலைத் திற</string>
+    <string name="community_unknown_series">அறியாத தொடர்</string>
+    <string name="community_chapter_short">அத். %1$s</string>
+    <string name="community_chapter_generic">அத்தியாயம்</string>
+    <string name="community_show_more">மேலும் காட்டு</string>
+    <string name="community_show_less">குறைவாகக் காட்டு</string>
+    <string name="community_spoiler_hide">மறை</string>
+    <string name="community_show_reply_preview">பதில் முன்னோட்டத்தைக் காட்டு</string>
+    <string name="community_open_thread_to_read">படிக்க உரையாடலைத் திறக்கவும்</string>
+    <string name="community_comment_deleted_snackbar">கருத்து நீக்கப்பட்டது</string>
+    <string name="community_comment_delete_failed">கருத்தை நீக்க முடியவில்லை. மீண்டும் முயலவும்.</string>
+    <string name="community_comment_not_found">இந்தக் கருத்து உரையாடலில் கிடைக்கவில்லை.</string>
+    <string name="community_offline_banner">நீங்கள் ஆஃப்லைனில் உள்ளீர்கள். சேமித்த கருத்துகள் காட்டப்படுகின்றன.</string>
+    <string name="community_offline_thread_unavailable">நீங்கள் ஆஃப்லைனில் உள்ளீர்கள். இந்த உரையாடலைத் திறக்க மீண்டும் இணையவும்.</string>
+    <string name="community_empty_all_title">உங்கள் உரையாடல்கள் இங்கே தோன்றும்</string>
+    <string name="community_empty_all_body">இந்தச் சாதனம் இப்போது உங்கள் கருத்துகளையும் பதில்களையும் சேமிக்கிறது. பழைய கருத்துகளின் உரையாடல்களை மீண்டும் பார்க்கும்போது அவை தோன்றக்கூடும்.</string>
+    <string name="community_empty_posted_title">இன்னும் கருத்துகள் எதுவும் சேமிக்கப்படவில்லை</string>
+    <string name="community_empty_posted_body">நீங்கள் பதிவிடும் கருத்துகளும் பதில்களும் இங்கே தோன்றும்.</string>
+    <string name="community_empty_replies_title">இன்னும் பதில்கள் இல்லை</string>
+    <string name="community_empty_replies_body">யாராவது உங்களுக்குப் பதிலளிக்கும்போது, அவர்களின் செய்தியை இங்கே காண்பீர்கள்.</string>
+    <string name="community_back_to_library">நூலகத்திற்குத் திரும்பு</string>
+    <plurals name="community_my_comments_unread_desc">
+        <item quantity="one">என் கருத்துகள், %1$d படிக்காத பதில்</item>
+        <item quantity="other">என் கருத்துகள், %1$d படிக்காத பதில்கள்</item>
+    </plurals>
+    <plurals name="community_replies_segment_unread_desc">
+        <item quantity="one">பதில்கள், %1$d படிக்காதது</item>
+        <item quantity="other">பதில்கள், %1$d படிக்காதவை</item>
+    </plurals>
 </resources>

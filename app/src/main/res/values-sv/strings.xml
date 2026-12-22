@@ -15,7 +15,7 @@
     <string name="grid">Rutnät</string>
     <string name="list_mode">Listläge</string>
     <string name="settings">Inställningar</string>
-    <string name="remote_sources">Mangakällor</string>
+    <string name="remote_sources">Källor</string>
     <string name="loading_">Laddar…</string>
     <string name="computing_">Beräknar…</string>
     <string name="chapter_d_of_d">Kapitel %1$d av %2$d</string>
@@ -302,7 +302,7 @@
     <string name="enable_logging_summary">Spela in några handlingar i felsökningssyfte. Slå inte på om du är osäker på vad du gör</string>
     <string name="chapters_grid_view">Rutnätsvy</string>
     <string name="sync_title">Synkronisera din data</string>
-    <string name="no_manga_sources">Inga mangakällor</string>
+    <string name="no_manga_sources">Inga källor</string>
     <string name="empty">Tom</string>
     <string name="history_cleared">Historiken rensad</string>
     <string name="no_chapters">Inga kapitel</string>
@@ -313,7 +313,7 @@
     <string name="text_unsaved_changes_prompt">Spara eller kasta osparade ändringar?</string>
     <string name="compact">Kompakt</string>
     <string name="random">Slumpmässigt</string>
-    <string name="no_manga_sources_text">Slå på mangakällor för att läsa manga online</string>
+    <string name="no_manga_sources_text">Aktivera källor för att läsa manga, romaner och böcker online</string>
     <string name="options">Alternativ</string>
     <string name="removed_from_favourites">Borttagen från favoriter</string>
     <string name="explore">Utforska</string>
@@ -323,7 +323,7 @@
     <string name="import_completed">Import slutförd</string>
     <string name="import_completed_hint">Du kan radera originalfilen från lagringen för att spara utrymme</string>
     <string name="import_will_start_soon">Importeringen börjar snart</string>
-    <string name="manga_error_description_pattern">Felinformation:&lt;br&gt;&lt;tt&gt;%1$s&lt;/tt&gt;&lt;br&gt;&lt;br&gt;1. Försök att &lt;a href=%2$s&gt;öppna manga i en webbläsare&lt;/a&gt; för att säkerställa att den finns tillgänglig hos källan&lt;br&gt;2. Kolla att du använder &lt;a href=tsukimi://about&gt;den senaste versionen av Tsukimi&lt;br&gt;3. Om den finns tillgänglig, skicka en felrapport till utvecklarna.</string>
+    <string name="manga_error_description_pattern">Felinformation:&lt;br&gt;&lt;tt&gt;%1$s&lt;/tt&gt;&lt;br&gt;&lt;br&gt;1. Försök att &lt;a href=%2$s&gt;öppna manga i en webbläsare&lt;/a&gt; för att säkerställa att den finns tillgänglig hos källan&lt;br&gt;2. Kolla att du använder &lt;a href=kotatsu://about&gt;den senaste versionen av Kotatsu&lt;br&gt;3. Om den finns tillgänglig, skicka en felrapport till utvecklarna.</string>
     <string name="invalid_server_address_message">Felaktig serveradress</string>
     <string name="saved_manga">Sparade manga</string>
     <string name="pages_cache">Sidocache</string>
@@ -378,7 +378,7 @@
     <string name="download_option_first_n_chapters">%s första</string>
     <string name="download_option_next_unread_n_chapters">Kommande %s olästa</string>
     <string name="color_light">Ljus</string>
-    <string name="search_hint">Skriv in en mangatitel, genre eller namn på källa</string>
+    <string name="search_hint">Ange titel, genre, typ eller källa</string>
     <string name="unknown">Okänd</string>
     <string name="error_corrupted_file">Ogiltigt data har returnerats eller så är filen korrupt</string>
     <string name="reader_zoom_buttons_summary">Huruvida zoomknapparna ska visas i det nedre högra hörnet</string>
@@ -485,7 +485,7 @@
     <string name="categories">Kategorier</string>
     <string name="content_type_other">Annat</string>
     <string name="sources_catalog">Källkatalog</string>
-    <string name="no_manga_sources_found">Inga tillgängliga mangakällor hittades med din sökning</string>
+    <string name="no_manga_sources_found">Inga tillgängliga källor hittades för din sökning</string>
     <string name="error_filter_locale_genre_not_supported">Filtrering efter både genre och språk stöds inte av denna källa</string>
     <string name="genres_search_hint">Börja skriva in namnet på genren</string>
     <string name="color_correction_apply_text">De här inställningarna kan verkställas globalt eller endast för den aktuella mangan. Om du väljer globalt kommer individuella inställningar inte att överskuggas.</string>
@@ -532,7 +532,7 @@
     <string name="switch_pages_volume_buttons_summary">Använd volymknapparna för att bläddra</string>
     <string name="error_multiple_states_not_supported">Filtrering efter flera publiceringsstatusar stöds inte av denna mangakälla</string>
     <string name="error_filter_states_genre_not_supported">Filtrering efter både genrer och publiceringsstatusar stöds inte av denna källa</string>
-    <string name="unsupported_backup_message">Var god välj en vederbörlig Tsukimi-säkerhetskopiering</string>
+    <string name="unsupported_backup_message">Var god välj en vederbörlig Kotatsu-säkerhetskopiering</string>
     <string name="content_type_manhua">Manhua</string>
     <string name="content_type_novel">Roman</string>
     <string name="content_type_manhwa">Manhwa</string>
@@ -573,7 +573,7 @@
     <string name="all_languages">Alla språk</string>
     <string name="source_pinned">Källa fastnålad</string>
     <string name="percent_read">Procent läst</string>
-    <string name="plugin_incompatible">Inkompatibelt tillägg eller internt fel. Kontrollera att du använder den senaste versionen av tillägget och Tsukimi</string>
+    <string name="plugin_incompatible">Inkompatibelt tillägg eller internt fel. Kontrollera att du använder den senaste versionen av tillägget och Kotatsu</string>
     <string name="connection_ok">Anslutningen är OK</string>
     <string name="invalid_proxy_configuration">Ogiltig proxykonfiguration</string>
     <string name="sort_order_desc">Fallande</string>
@@ -604,7 +604,7 @@
     <string name="handle_links_summary">Hantera mangalänkar från externa applikationer (t.ex. webbläsare). Du kan även behöva tillåta det manuellt i systemets inställningar för applikationen</string>
     <string name="email">E-mail</string>
     <string name="sources_unpinned">Källor lösgjorda</string>
-    <string name="plugin_incompatible_with_cause">Tilläggsfel: %s\nKontrollera att du använder den senaste versionen av tillägget och Tsukimi</string>
+    <string name="plugin_incompatible_with_cause">Tilläggsfel: %s\nKontrollera att du använder den senaste versionen av tillägget och Kotatsu</string>
     <string name="show_quick_filters">Visa snabbfilter</string>
     <string name="skip_all">Hoppa över alla</string>
     <string name="updated_long_ago">Uppdaterad för länge sedan</string>
@@ -621,7 +621,7 @@
     <string name="demographics">Demografi</string>
     <string name="user_manual">Användarhandbok</string>
     <string name="source_code">Källkod</string>
-    <string name="telegram_group">Telegram-grupp</string>
+    <string name="telegram_group">Discord-grupp</string>
     <string name="genre">Genre</string>
     <string name="download_added">Nedladdning tillagd</string>
     <string name="more_options">Fler val</string>
@@ -734,4 +734,233 @@
     <string name="reader_actions">Läsarhandlingar</string>
     <string name="switch_pages_volume_buttons">Aktivera volymknapparna</string>
     <string name="state_abandoned">Övergiven</string>
+
+    <string name="manage_downloaded_content">Hantera nedladdat innehåll</string>
+    <string name="manage_downloaded_content_summary">Bläddra, sortera och rensa nedladdad manga, böcker och romaner</string>
+    <string name="manage_downloads_scanning">Skannar nedladdat innehåll…</string>
+    <string name="manage_downloads_empty_title">Inget nedladdat innehåll</string>
+    <string name="manage_downloads_empty_summary">Nedladdad manga, böcker och romaner visas här så att du kan se vad som tar plats och frigöra utrymme.</string>
+    <string name="manage_downloads_hero_label">Nedladdat på den här enheten</string>
+    <string name="manage_downloads_type_manga">Manga</string>
+    <string name="manage_downloads_type_books">Böcker och romaner</string>
+    <string name="manage_downloads_type_novel">Roman</string>
+    <string name="manage_downloads_type_book">Bok</string>
+    <string name="manage_downloads_type_book_format">%1$s-bok</string>
+    <string name="manage_downloads_storage_split">Lagring som används av manga samt av böcker och romaner</string>
+    <string name="manage_downloads_clean_read">Rensa lästa kapitel</string>
+    <string name="manage_downloads_clean_read_parts">Rensa lästa kapitel och delar</string>
+    <string name="manage_downloads_delete_all">Ta bort alla</string>
+    <string name="manage_downloads_search_hint">Sök i nedladdningar</string>
+    <string name="manage_downloads_filter_all">Alla</string>
+    <string name="manage_downloads_sort_oldest">Äldst först</string>
+    <string name="manage_downloads_sort_largest">Störst</string>
+    <string name="manage_downloads_sort_title">A–Ö</string>
+    <string name="manage_downloads_select">Välj</string>
+    <string name="manage_downloads_select_all">Välj alla</string>
+    <string name="manage_downloads_deselect_all">Avmarkera alla</string>
+    <string name="manage_downloads_select_item">Välj %1$s</string>
+    <string name="manage_downloads_delete_item">Ta bort %1$s</string>
+    <string name="manage_downloads_no_match_title">Inga matchande nedladdningar</string>
+    <string name="manage_downloads_no_match_summary">Prova en annan sökning eller typ.</string>
+    <string name="manage_downloads_show_everything">Visa alla nedladdningar</string>
+    <string name="manage_downloads_full_book_file">Hel bokfil</string>
+    <string name="manage_downloads_read_suffix">%1$s · %2$d lästa</string>
+    <string name="manage_downloads_manage_chapters">Hantera kapitel</string>
+    <string name="manage_downloads_manage_parts">Hantera delar</string>
+    <string name="manage_downloads_show_book_file">Visa bokfil</string>
+    <string name="manage_downloads_to_free">%1$s att frigöra</string>
+    <string name="manage_downloads_clear_selection">Rensa markering</string>
+    <string name="manage_downloads_delete_manga_title">Ta bort manga?</string>
+    <string name="manage_downloads_delete_novel_title">Ta bort roman?</string>
+    <string name="manage_downloads_delete_book_title">Ta bort bok?</string>
+    <string name="manage_downloads_delete_item_message">”%1$s” tas bort från den här enheten, vilket frigör %2$s. Det här går inte att ångra.</string>
+    <string name="manage_downloads_delete_all_title">Ta bort alla nedladdningar?</string>
+    <string name="manage_downloads_delete_all_manga_title">Ta bort all nedladdad manga?</string>
+    <string name="manage_downloads_delete_all_books_title">Ta bort alla nedladdade böcker och romaner?</string>
+    <string name="manage_downloads_select_read">Välj lästa</string>
+    <string name="manage_downloads_oldest_half">Äldsta hälften</string>
+    <string name="manage_downloads_selected_of">%1$d av %2$d valda</string>
+    <string name="manage_downloads_no_chapters">Inga separata kapitel hittades i den här nedladdningen.</string>
+    <string name="manage_downloads_no_parts">Inga separata delar hittades i den här nedladdningen.</string>
+    <string name="manage_downloads_single_file_summary">Den här boken lagras som en enda fil och kan därför bara tas bort i sin helhet.</string>
+    <string name="manage_downloads_delete_entire_manga">Ta bort hela mangan</string>
+    <string name="manage_downloads_delete_entire_novel">Ta bort hela romanen</string>
+    <string name="manage_downloads_pick_chapters">Välj kapitel att ta bort</string>
+    <string name="manage_downloads_pick_parts">Välj delar att ta bort</string>
+    <string name="manage_downloads_deleting">Tar bort…</string>
+    <string name="manage_downloads_delete_failed">Det gick inte att ta bort de valda nedladdningarna</string>
+    <string name="manage_downloads_deleted_item">Tog bort ”%1$s” · %2$s frigjort</string>
+    <string name="manage_downloads_delete_item_failed">Det gick inte att ta bort ”%1$s”</string>
+    <string name="manage_downloads_nothing_to_clean">Inget läst att rensa</string>
+    <string name="manage_downloads_clean_failed">Det gick inte att rensa lästa kapitel</string>
+    <string name="manage_downloads_delete_chapters_failed">Det gick inte att ta bort de valda kapitlen</string>
+    <string name="manage_downloads_delete_parts_failed">Det gick inte att ta bort de valda delarna</string>
+    <string name="book_parts">Delar</string>
+    <string name="book_format">Bok</string>
+    <string name="single_book_file">Hel bok</string>
+    <string name="part_d_of_d">Del %1$d av %2$d</string>
+    <string name="no_book_parts">Inga delar</string>
+    <string name="book_parts_all">Alla delar</string>
+    <string name="delete_book">Ta bort bok</string>
+    <string name="save_book">Spara bok / roman</string>
+    <string name="saved_book">Sparad bok</string>
+    <string name="this_book">Denna bok</string>
+    <string name="download_option_whole_book">Hel bok / roman</string>
+    <string name="download_option_all_parts">Alla delar (%s)</string>
+    <string name="book_parts_selection_hint">Håll ned på en del i listan för att välja specifika delar för nedladdning</string>
+    <string name="delete_read_parts">Ta bort lästa delar</string>
+    <string name="no_parts_deleted">Inga delar togs bort</string>
+    <string name="parts_will_removed_background">Valda delar kommer att tas bort i bakgrunden</string>
+    <plurals name="manage_downloads_item_count">
+        <item quantity="one">%1$d nedladdning</item>
+        <item quantity="other">%1$d nedladdningar</item>
+    </plurals>
+    <plurals name="manage_downloads_selected_count">
+        <item quantity="one">%1$d vald</item>
+        <item quantity="other">%1$d valda</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_manga_count_title">
+        <item quantity="one">Ta bort %1$d manga?</item>
+        <item quantity="other">Ta bort %1$d manga?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_books_count_title">
+        <item quantity="one">Ta bort %1$d bok eller roman?</item>
+        <item quantity="other">Ta bort %1$d böcker och romaner?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_mixed_count_title">
+        <item quantity="one">Ta bort %1$d nedladdning?</item>
+        <item quantity="other">Ta bort %1$d nedladdningar?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_message">
+        <item quantity="one">%1$d nedladdning tas bort från den här enheten, vilket frigör %2$s. Det här går inte att ångra.</item>
+        <item quantity="other">%1$d nedladdningar tas bort från den här enheten, vilket frigör %2$s. Det här går inte att ångra.</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_chapters">
+        <item quantity="one">Ta bort %1$d kapitel</item>
+        <item quantity="other">Ta bort %1$d kapitel</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_parts">
+        <item quantity="one">Ta bort %1$d del</item>
+        <item quantity="other">Ta bort %1$d delar</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_manga">
+        <item quantity="one">Tog bort %1$d manga · %2$s frigjort</item>
+        <item quantity="other">Tog bort %1$d manga · %2$s frigjort</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_books">
+        <item quantity="one">Tog bort %1$d bok eller roman · %2$s frigjort</item>
+        <item quantity="other">Tog bort %1$d böcker och romaner · %2$s frigjort</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_mixed">
+        <item quantity="one">Tog bort %1$d nedladdning · %2$s frigjort</item>
+        <item quantity="other">Tog bort %1$d nedladdningar · %2$s frigjort</item>
+    </plurals>
+    <plurals name="manage_downloads_some_failed">
+        <item quantity="one">%1$d kunde inte tas bort</item>
+        <item quantity="other">%1$d kunde inte tas bort</item>
+    </plurals>
+    <plurals name="manage_downloads_cleaned_chapters">
+        <item quantity="one">Rensade %1$d läst kapitel</item>
+        <item quantity="other">Rensade %1$d lästa kapitel</item>
+    </plurals>
+    <plurals name="manage_downloads_cleaned_chapters_parts">
+        <item quantity="one">Rensade %1$d läst kapitel eller del</item>
+        <item quantity="other">Rensade %1$d lästa kapitel och delar</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_chapters">
+        <item quantity="one">Tog bort %1$d kapitel · %2$s frigjort</item>
+        <item quantity="other">Tog bort %1$d kapitel · %2$s frigjort</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_parts">
+        <item quantity="one">Tog bort %1$d del · %2$s frigjort</item>
+        <item quantity="other">Tog bort %1$d delar · %2$s frigjort</item>
+    </plurals>
+    <plurals name="book_parts">
+        <item quantity="one">%1$d del</item>
+        <item quantity="other">%1$d delar</item>
+    </plurals>
+
+    <string name="community_avatar">Profilbild</string>
+    <string name="community_avatar_summary">Anpassa din avatar vid kommentarer</string>
+    <string name="community_avatar_pending">Sparad på den här enheten — synkas automatiskt när servern är redo</string>
+    <string name="community_avatar_pending_summary">%1$s — väntar på synkning</string>
+    <string name="community_avatar_title">Profilbild</string>
+    <string name="community_avatar_onboarding_title">Välj din profilbild</string>
+    <string name="community_avatar_onboarding_body">Anpassa en avatar som visas bredvid dina kommentarer. Du kan ändra den när som helst i community-inställningarna.</string>
+    <string name="community_avatar_prompt_title">Nytt: Anpassade profilbilder</string>
+    <string name="community_avatar_prompt_body">Anpassa hur du syns i community-kommentarer med Kototoro, katter, fantasyfolk och följeslagare.</string>
+    <string name="community_avatar_shuffle">Slumpa</string>
+    <string name="community_avatar_presets">Förval</string>
+    <string name="community_avatar_preview_comment">Läste precis klart det här kapitlet!</string>
+    <string name="community_avatar_supporter_collection">Stödjarsamling</string>
+    <string name="community_avatar_supporter_colors">Stödjarfärger</string>
+    <string name="community_avatar_crown">Krona</string>
+    <string name="community_avatar_crown_off">Av</string>
+    <string name="community_avatar_crown_on">Huvudkrona</string>
+    <string name="community_avatar_frame">Ram</string>
+    <string name="community_avatar_supporter_title">Ett litet tack till dig som stöttar oss.</string>
+    <string name="community_avatar_supporter_body">Förhandsgranska fritt, eller stötta projektet för att använda den här avataren.</string>
+    <string name="community_avatar_use_free">Använd gratisversion</string>
+    <string name="community_avatar_support_action">Stötta projektet</string>
+    <string name="community_avatar_supporter_removed">Den här designen är tillgänglig för stödjare. Din gratisavatar är fortfarande redo att användas.</string>
+    <string name="community_sponsor_perk">Som ett litet tack får stödjare exklusiva avatarramar, huvudkronor, färger och tillbehör.</string>
+    <string name="community_donation_reminder">Kotatsu-Redo är gratis och helt utan reklam. Alla donationer går till projektet. Som ett litet tack kan stödjare anpassa sina avatarer med exklusiv design.</string>
+    <string name="opds_catalogues_short">OPDS</string>
+    <string name="tracked_series">Alla följda serier</string>
+    <string name="tracked_series_summary">Visa alla synkade poster från dina spårningstjänster</string>
+    <string name="all">Alla</string>
+    <string name="books_and_novels">Böcker och romaner</string>
+    <string name="comics_and_manga">Manga och serier</string>
+    <string name="content_type_novels_plural">Romaner</string>
+    <string name="content_type_books_plural">Böcker</string>
+    <string name="sources_catalog_show_all_languages">Visa alla språk</string>
+    <string name="opds_browse_online_sources">Bläddra bland onlinekällor för böcker och romaner</string>
+    <string name="cover_background_style">Bakgrundsstil för omslag</string>
+    <string name="cover_bg_style_balanced_bleed">Balanserad uttoning</string>
+    <string name="cover_bg_style_framed_glow">Inramat sken</string>
+    <string name="cover_bg_style_classic_header">Klassiskt sidhuvud</string>
+    <string name="cover_background_blur">Oskärpa för omslagsbakgrund</string>
+    <string name="cover_background_brightness">Ljusstyrka för omslagsbakgrund</string>
+    <string name="cover_background_bottom_bleed">Uttoning i nedre delen</string>
+    <string name="cover_background_bottom_bleed_summary">Låt en diskret nyans från omslaget stiga upp bakom det nedre fältet</string>
+    <string name="community_my_comments">Mina kommentarer</string>
+    <string name="community_my_comments_overflow_unread">Mina kommentarer · %1$d nya</string>
+    <string name="community_segment_posted">Publicerade</string>
+    <string name="community_mark_all_replies_read">Markera alla svar som lästa</string>
+    <string name="community_mark_as_read">Markera som läst</string>
+    <string name="community_all_caught_up">Allt är läst</string>
+    <string name="community_author_you">Du</string>
+    <string name="community_your_reply">Ditt svar</string>
+    <string name="community_replied_to_you">Svarade dig</string>
+    <string name="community_new_badge">Ny</string>
+    <string name="community_unread_reply_state">Oläst svar</string>
+    <string name="community_open_thread">Öppna tråd</string>
+    <string name="community_unknown_series">Okänd serie</string>
+    <string name="community_chapter_short">Kap. %1$s</string>
+    <string name="community_chapter_generic">Kapitel</string>
+    <string name="community_show_more">Visa mer</string>
+    <string name="community_show_less">Visa mindre</string>
+    <string name="community_spoiler_hide">Dölj</string>
+    <string name="community_show_reply_preview">Visa förhandsgranskning av svar</string>
+    <string name="community_open_thread_to_read">Öppna tråden för att läsa</string>
+    <string name="community_comment_deleted_snackbar">Kommentaren har raderats</string>
+    <string name="community_comment_delete_failed">Det gick inte att radera kommentaren. Försök igen.</string>
+    <string name="community_comment_not_found">Den här kommentaren hittades inte i tråden.</string>
+    <string name="community_offline_banner">Du är offline. Visar sparade kommentarer.</string>
+    <string name="community_offline_thread_unavailable">Du är offline. Anslut igen för att öppna den här tråden.</string>
+    <string name="community_empty_all_title">Dina konversationer visas här</string>
+    <string name="community_empty_all_body">Den här enheten sparar nu dina kommentarer och svar. Äldre kommentarer kan dyka upp när du besöker deras trådar igen.</string>
+    <string name="community_empty_posted_title">Inga sparade kommentarer än</string>
+    <string name="community_empty_posted_body">Kommentarer och svar som du publicerar visas här.</string>
+    <string name="community_empty_replies_title">Inga svar än</string>
+    <string name="community_empty_replies_body">När någon svarar dig hittar du meddelandet här.</string>
+    <string name="community_back_to_library">Tillbaka till biblioteket</string>
+    <plurals name="community_my_comments_unread_desc">
+        <item quantity="one">Mina kommentarer, %1$d oläst svar</item>
+        <item quantity="other">Mina kommentarer, %1$d olästa svar</item>
+    </plurals>
+    <plurals name="community_replies_segment_unread_desc">
+        <item quantity="one">Svar, %1$d oläst</item>
+        <item quantity="other">Svar, %1$d olästa</item>
+    </plurals>
 </resources>

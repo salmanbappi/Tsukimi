@@ -15,8 +15,8 @@ class MangaTestBench:
         gray = img.convert("L")
         # Find dark strokes
         mask = np.array(gray) < 110
-        # Group strokes into blocks
-        mask = binary_dilation(mask, iterations=18)
+        # Group strokes into tight word/bubble blocks without bridging panel borders
+        mask = binary_dilation(mask, iterations=6)
         
         labeled, num = label(mask)
         objs = find_objects(labeled)
@@ -25,7 +25,7 @@ class MangaTestBench:
             y_slice, x_slice = obj
             h = y_slice.stop - y_slice.start
             w = x_slice.stop - x_slice.start
-            if h > 15 and w > 10:
+            if h > 15 and w > 10 and w <= img.width * 0.65 and h <= img.height * 0.45:
                 boxes.append([x_slice.start, y_slice.start, w, h])
         return boxes
 
@@ -41,13 +41,13 @@ class MangaTestBench:
             # Overlap on shared axis?
             if min(y1+h1, y2+h2) - max(y1, y2) < 0: return False
             avg_h = (h1 + h2) / 2.0
-            threshold_x = max(10, min(45, avg_h * 0.45))
-            threshold_y = max(2, min(12, avg_h * 0.15))
+            threshold_x = max(6, min(20, avg_h * 0.20))
+            threshold_y = max(2, min(8, avg_h * 0.10))
         else:
             if min(x1+w1, x2+w2) - max(x1, x2) < 0: return False
             avg_w = (w1 + w2) / 2.0
-            threshold_x = max(2, min(12, avg_w * 0.15))
-            threshold_y = max(10, min(45, avg_w * 0.45))
+            threshold_x = max(2, min(8, avg_w * 0.10))
+            threshold_y = max(6, min(20, avg_w * 0.20))
             
         # Check intersection with expansion
         ex1, ey1 = x1 - threshold_x, y1 - threshold_y

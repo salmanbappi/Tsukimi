@@ -57,7 +57,7 @@
     <string name="page_saved">Lagret</string>
     <string name="read">Les</string>
     <string name="nothing_found">Resultatløst</string>
-    <string name="remote_sources">Manga-kilder</string>
+    <string name="remote_sources">Kilder</string>
     <string name="read_more">Les mer</string>
     <string name="backup_saved">Sikkerhetskopi lagret</string>
     <string name="welcome">Velkommen</string>
@@ -262,7 +262,7 @@
     <string name="manage">Håndter</string>
     <string name="no_bookmarks_yet">Ingen bokmerker enda</string>
     <string name="bookmarks_removed">Bokmerker fjernet</string>
-    <string name="no_manga_sources">Ingen manga-kilder</string>
+    <string name="no_manga_sources">Ingen kilder</string>
     <string name="random">Tilfeldig</string>
     <string name="empty">Tom</string>
     <string name="saved_manga">Lagret manga</string>
@@ -289,4 +289,236 @@
     <string name="enable_logging">Skru på loggføring</string>
     <string name="storage_usage">Lagringsbruk</string>
     <string name="sync_auth_hint">Du kan logge med en eksisterende konto, eller opprette en ny</string>
+
+    <string name="manage_downloaded_content">Administrer nedlastet innhold</string>
+    <string name="manage_downloaded_content_summary">Bla gjennom, sorter og rydd opp i nedlastet manga, bøker og romaner</string>
+    <string name="manage_downloads_scanning">Søker gjennom nedlastet innhold…</string>
+    <string name="manage_downloads_empty_title">Ingen nedlastet innhold</string>
+    <string name="manage_downloads_empty_summary">Nedlastet manga, bøker og romaner vises her, slik at du kan se hva som tar plass og frigjøre den.</string>
+    <string name="manage_downloads_hero_label">Nedlastet på denne enheten</string>
+    <string name="manage_downloads_type_manga">Manga</string>
+    <string name="manage_downloads_type_books">Bøker og romaner</string>
+    <string name="manage_downloads_type_novel">Roman</string>
+    <string name="manage_downloads_type_book">Bok</string>
+    <string name="manage_downloads_type_book_format">%1$s-bok</string>
+    <string name="manage_downloads_storage_split">Lagringsplass brukt av manga og av bøker og romaner</string>
+    <string name="manage_downloads_clean_read">Rydd leste kapitler</string>
+    <string name="manage_downloads_clean_read_parts">Rydd leste kapitler og deler</string>
+    <string name="manage_downloads_delete_all">Slett alle</string>
+    <string name="manage_downloads_search_hint">Søk i nedlastinger</string>
+    <string name="manage_downloads_filter_all">Alle</string>
+    <string name="manage_downloads_sort_oldest">Eldste først</string>
+    <string name="manage_downloads_sort_largest">Største</string>
+    <string name="manage_downloads_sort_title">A–Å</string>
+    <string name="manage_downloads_select">Velg</string>
+    <string name="manage_downloads_select_all">Velg alle</string>
+    <string name="manage_downloads_deselect_all">Fjern alle valg</string>
+    <string name="manage_downloads_select_item">Velg %1$s</string>
+    <string name="manage_downloads_delete_item">Slett %1$s</string>
+    <string name="manage_downloads_no_match_title">Ingen samsvarende nedlastinger</string>
+    <string name="manage_downloads_no_match_summary">Prøv et annet søk eller en annen type.</string>
+    <string name="manage_downloads_show_everything">Vis alle nedlastinger</string>
+    <string name="manage_downloads_full_book_file">Fullstendig bokfil</string>
+    <string name="manage_downloads_read_suffix">%1$s · %2$d lest</string>
+    <string name="manage_downloads_manage_chapters">Administrer kapitler</string>
+    <string name="manage_downloads_manage_parts">Administrer deler</string>
+    <string name="manage_downloads_show_book_file">Vis bokfil</string>
+    <string name="manage_downloads_to_free">%1$s kan frigjøres</string>
+    <string name="manage_downloads_clear_selection">Tøm utvalg</string>
+    <string name="manage_downloads_delete_manga_title">Slett manga?</string>
+    <string name="manage_downloads_delete_novel_title">Slett roman?</string>
+    <string name="manage_downloads_delete_book_title">Slett bok?</string>
+    <string name="manage_downloads_delete_item_message">«%1$s» fjernes fra denne enheten og frigjør %2$s. Dette kan ikke angres.</string>
+    <string name="manage_downloads_delete_all_title">Slett alle nedlastinger?</string>
+    <string name="manage_downloads_delete_all_manga_title">Slett all nedlastet manga?</string>
+    <string name="manage_downloads_delete_all_books_title">Slett alle nedlastede bøker og romaner?</string>
+    <string name="manage_downloads_select_read">Velg leste</string>
+    <string name="manage_downloads_oldest_half">Eldste halvdel</string>
+    <string name="manage_downloads_selected_of">%1$d av %2$d valgt</string>
+    <string name="manage_downloads_no_chapters">Ingen separate kapitler ble funnet i denne nedlastingen.</string>
+    <string name="manage_downloads_no_parts">Ingen separate deler ble funnet i denne nedlastingen.</string>
+    <string name="manage_downloads_single_file_summary">Denne boken er lagret som én fil, så den kan bare slettes i sin helhet.</string>
+    <string name="manage_downloads_delete_entire_manga">Slett hele mangaen</string>
+    <string name="manage_downloads_delete_entire_novel">Slett hele romanen</string>
+    <string name="manage_downloads_pick_chapters">Velg kapitler å slette</string>
+    <string name="manage_downloads_pick_parts">Velg deler å slette</string>
+    <string name="manage_downloads_deleting">Sletter…</string>
+    <string name="manage_downloads_delete_failed">Kunne ikke slette de valgte nedlastingene</string>
+    <string name="manage_downloads_deleted_item">Slettet «%1$s» · %2$s frigjort</string>
+    <string name="manage_downloads_delete_item_failed">Kunne ikke slette «%1$s»</string>
+    <string name="manage_downloads_nothing_to_clean">Ingenting lest å rydde opp i</string>
+    <string name="manage_downloads_clean_failed">Kunne ikke rydde leste kapitler</string>
+    <string name="manage_downloads_delete_chapters_failed">Kunne ikke slette de valgte kapitlene</string>
+    <string name="manage_downloads_delete_parts_failed">Kunne ikke slette de valgte delene</string>
+    <string name="book_parts">Deler</string>
+    <string name="book_format">Bok</string>
+    <string name="single_book_file">Hele boken</string>
+    <string name="part_d_of_d">Del %1$d av %2$d</string>
+    <string name="no_book_parts">Ingen deler</string>
+    <string name="book_parts_all">Alle deler</string>
+    <string name="delete_book">Slett bok</string>
+    <string name="save_book">Lagre bok / roman</string>
+    <string name="saved_book">Lagret bok</string>
+    <string name="this_book">Denne boken</string>
+    <string name="download_option_whole_book">Hele boken / romanen</string>
+    <string name="download_option_all_parts">Alle deler (%s)</string>
+    <string name="book_parts_selection_hint">Hold inne på en del i listen for å velge bestemte deler for nedlasting</string>
+    <string name="delete_read_parts">Slett leste deler</string>
+    <string name="no_parts_deleted">Ingen deler slettet</string>
+    <string name="parts_will_removed_background">Valgte deler vil bli fjernet i bakgrunnen</string>
+    <plurals name="manage_downloads_item_count">
+        <item quantity="one">%1$d nedlasting</item>
+        <item quantity="other">%1$d nedlastinger</item>
+    </plurals>
+    <plurals name="manage_downloads_selected_count">
+        <item quantity="one">%1$d valgt</item>
+        <item quantity="other">%1$d valgt</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_manga_count_title">
+        <item quantity="one">Slett %1$d manga?</item>
+        <item quantity="other">Slett %1$d mangaer?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_books_count_title">
+        <item quantity="one">Slett %1$d bok eller roman?</item>
+        <item quantity="other">Slett %1$d bøker og romaner?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_mixed_count_title">
+        <item quantity="one">Slett %1$d nedlasting?</item>
+        <item quantity="other">Slett %1$d nedlastinger?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_message">
+        <item quantity="one">%1$d nedlasting fjernes fra denne enheten og frigjør %2$s. Dette kan ikke angres.</item>
+        <item quantity="other">%1$d nedlastinger fjernes fra denne enheten og frigjør %2$s. Dette kan ikke angres.</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_chapters">
+        <item quantity="one">Slett %1$d kapittel</item>
+        <item quantity="other">Slett %1$d kapitler</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_parts">
+        <item quantity="one">Slett %1$d del</item>
+        <item quantity="other">Slett %1$d deler</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_manga">
+        <item quantity="one">Slettet %1$d manga · %2$s frigjort</item>
+        <item quantity="other">Slettet %1$d mangaer · %2$s frigjort</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_books">
+        <item quantity="one">Slettet %1$d bok eller roman · %2$s frigjort</item>
+        <item quantity="other">Slettet %1$d bøker og romaner · %2$s frigjort</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_mixed">
+        <item quantity="one">Slettet %1$d nedlasting · %2$s frigjort</item>
+        <item quantity="other">Slettet %1$d nedlastinger · %2$s frigjort</item>
+    </plurals>
+    <plurals name="manage_downloads_some_failed">
+        <item quantity="one">%1$d kunne ikke slettes</item>
+        <item quantity="other">%1$d kunne ikke slettes</item>
+    </plurals>
+    <plurals name="manage_downloads_cleaned_chapters">
+        <item quantity="one">Ryddet %1$d lest kapittel</item>
+        <item quantity="other">Ryddet %1$d leste kapitler</item>
+    </plurals>
+    <plurals name="manage_downloads_cleaned_chapters_parts">
+        <item quantity="one">Ryddet %1$d lest kapittel eller del</item>
+        <item quantity="other">Ryddet %1$d leste kapitler og deler</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_chapters">
+        <item quantity="one">Slettet %1$d kapittel · %2$s frigjort</item>
+        <item quantity="other">Slettet %1$d kapitler · %2$s frigjort</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_parts">
+        <item quantity="one">Slettet %1$d del · %2$s frigjort</item>
+        <item quantity="other">Slettet %1$d deler · %2$s frigjort</item>
+    </plurals>
+    <plurals name="book_parts">
+        <item quantity="one">%1$d del</item>
+        <item quantity="other">%1$d deler</item>
+    </plurals>
+
+    <string name="no_manga_sources_text">Aktiver kilder for å lese manga, romaner og bøker på nett</string>
+    <string name="search_hint">Skriv inn tittel, sjanger, type eller kilde</string>
+    <string name="community_avatar">Profilbilde</string>
+    <string name="community_avatar_summary">Tilpass avataren din i kommentarer</string>
+    <string name="community_avatar_pending">Lagret på denne enheten — synkroniseres automatisk når serveren er klar</string>
+    <string name="community_avatar_pending_summary">%1$s — venter på synkronisering</string>
+    <string name="community_avatar_title">Profilbilde</string>
+    <string name="community_avatar_onboarding_title">Velg profilbildet ditt</string>
+    <string name="community_avatar_onboarding_body">Tilpass en avatar som vises ved siden av kommentarene dine. Du kan endre den når som helst i Fellesskap-innstillingene.</string>
+    <string name="community_avatar_prompt_title">Nytt: Egendefinerte profilbilder</string>
+    <string name="community_avatar_prompt_body">Tilpass hvordan du vises i kommentarer med Kototoro, katter, fantasifigurer og følgesvenner.</string>
+    <string name="community_avatar_shuffle">Tilfeldig</string>
+    <string name="community_avatar_presets">Forhåndsvalg</string>
+    <string name="community_avatar_preview_comment">Ble nettopp ferdig med dette kapittelet!</string>
+    <string name="community_avatar_supporter_collection">Støttespillersamling</string>
+    <string name="community_avatar_supporter_colors">Støttespillerfarger</string>
+    <string name="community_avatar_crown">Krone</string>
+    <string name="community_avatar_crown_off">Av</string>
+    <string name="community_avatar_crown_on">Hodekrone</string>
+    <string name="community_avatar_frame">Ramme</string>
+    <string name="community_avatar_supporter_title">En liten takk til støttespillere.</string>
+    <string name="community_avatar_supporter_body">Forhåndsvis fritt, eller støtt prosjektet for å bruke denne avataren.</string>
+    <string name="community_avatar_use_free">Bruk gratisversjon</string>
+    <string name="community_avatar_support_action">Støtt prosjektet</string>
+    <string name="community_avatar_supporter_removed">Dette designet er tilgjengelig for støttespillere. Gratisavataren din er fortsatt klar til bruk.</string>
+    <string name="community_sponsor_perk">Som en liten takk får støttespillere eksklusive avatarrammer, hodekroner, farger og tilbehør.</string>
+    <string name="community_donation_reminder">Kotatsu-Redo er gratis og uten annonser. Alle donasjoner går til prosjektet. Som en liten takk kan støttespillere tilpasse avatarene sine med eksklusive design.</string>
+    <string name="no_manga_sources_found">Fant ingen tilgjengelige kilder for søket ditt</string>
+    <string name="opds_catalogues_short">OPDS</string>
+    <string name="tracked_series">Alle sporede serier</string>
+    <string name="tracked_series_summary">Vis alle synkroniserte oppføringer på tvers av sporerne dine</string>
+    <string name="all">Alle</string>
+    <string name="books_and_novels">Bøker og romaner</string>
+    <string name="comics_and_manga">Manga og tegneserier</string>
+    <string name="content_type_novels_plural">Romaner</string>
+    <string name="content_type_books_plural">Bøker</string>
+    <string name="sources_catalog_show_all_languages">Vis alle språk</string>
+    <string name="opds_browse_online_sources">Bla gjennom nettbaserte bok- og romankilder</string>
+    <string name="cover_background_style">Bakgrunnsstil for omslag</string>
+    <string name="cover_bg_style_balanced_bleed">Balansert uttoning</string>
+    <string name="cover_bg_style_framed_glow">Innrammet glød</string>
+    <string name="cover_bg_style_classic_header">Klassisk toppfelt</string>
+    <string name="cover_background_blur">Bakgrunnsuskarphet for omslag</string>
+    <string name="cover_background_brightness">Bakgrunnslysstyrke for omslag</string>
+    <string name="cover_background_bottom_bleed">Uttoning i nedre del</string>
+    <string name="cover_background_bottom_bleed_summary">La en diskré fargetone fra omslaget stige opp bak det nedre panelet</string>
+    <string name="community_my_comments">Mine kommentarer</string>
+    <string name="community_my_comments_overflow_unread">Mine kommentarer · %1$d nye</string>
+    <string name="community_segment_posted">Publisert</string>
+    <string name="community_mark_all_replies_read">Merk alle svar som lest</string>
+    <string name="community_mark_as_read">Merk som lest</string>
+    <string name="community_all_caught_up">Alt er lest</string>
+    <string name="community_author_you">Du</string>
+    <string name="community_your_reply">Ditt svar</string>
+    <string name="community_replied_to_you">Svarte deg</string>
+    <string name="community_new_badge">Ny</string>
+    <string name="community_unread_reply_state">Ulest svar</string>
+    <string name="community_open_thread">Åpne tråd</string>
+    <string name="community_unknown_series">Ukjent serie</string>
+    <string name="community_chapter_short">Kap. %1$s</string>
+    <string name="community_chapter_generic">Kapittel</string>
+    <string name="community_show_more">Vis mer</string>
+    <string name="community_show_less">Vis mindre</string>
+    <string name="community_spoiler_hide">Skjul</string>
+    <string name="community_show_reply_preview">Vis forhåndsvisning av svar</string>
+    <string name="community_open_thread_to_read">Åpne tråd for å lese</string>
+    <string name="community_comment_deleted_snackbar">Kommentar slettet</string>
+    <string name="community_comment_delete_failed">Kunne ikke slette kommentaren. Prøv igjen.</string>
+    <string name="community_comment_not_found">Fant ikke denne kommentaren i tråden.</string>
+    <string name="community_offline_banner">Du er frakoblet. Viser lagrede kommentarer.</string>
+    <string name="community_offline_thread_unavailable">Du er frakoblet. Koble til igjen for å åpne denne tråden.</string>
+    <string name="community_empty_all_title">Samtalene dine vises her</string>
+    <string name="community_empty_all_body">Denne enheten lagrer nå kommentarene og svarene dine. Eldre kommentarer kan vises når du besøker trådene på nytt.</string>
+    <string name="community_empty_posted_title">Ingen lagrede kommentarer ennå</string>
+    <string name="community_empty_posted_body">Kommentarer og svar du legger ut vises her.</string>
+    <string name="community_empty_replies_title">Ingen svar ennå</string>
+    <string name="community_empty_replies_body">Når noen svarer deg, finner du meldingen deres her.</string>
+    <string name="community_back_to_library">Tilbake til biblioteket</string>
+    <plurals name="community_my_comments_unread_desc">
+        <item quantity="one">Mine kommentarer, %1$d ulest svar</item>
+        <item quantity="other">Mine kommentarer, %1$d uleste svar</item>
+    </plurals>
+    <plurals name="community_replies_segment_unread_desc">
+        <item quantity="one">Svar, %1$d ulest</item>
+        <item quantity="other">Svar, %1$d uleste</item>
+    </plurals>
 </resources>

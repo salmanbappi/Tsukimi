@@ -7,12 +7,16 @@ import coil3.request.ImageResult
 import org.koitharu.kotatsu.bookmarks.domain.Bookmark
 import org.koitharu.kotatsu.bookmarks.domain.BookmarksRepository
 import org.koitharu.kotatsu.core.model.isLocal
+import org.koitharu.kotatsu.core.model.isTextContent
+import org.koitharu.kotatsu.core.model.isTextPage
 import org.koitharu.kotatsu.core.parser.MangaDataRepository
 import org.koitharu.kotatsu.core.parser.MangaRepository
 import org.koitharu.kotatsu.core.util.ext.bookmarkKey
 import org.koitharu.kotatsu.core.util.ext.mangaKey
 import org.koitharu.kotatsu.core.util.ext.printStackTraceDebug
 import org.koitharu.kotatsu.parsers.model.Manga
+import org.koitharu.kotatsu.parsers.model.MangaListFilter
+import org.koitharu.kotatsu.parsers.model.SortOrder
 import org.koitharu.kotatsu.parsers.util.findById
 import org.koitharu.kotatsu.parsers.util.ifNullOrEmpty
 import org.koitharu.kotatsu.parsers.util.runCatchingCancellable
@@ -70,7 +74,17 @@ class CoverRestoreInterceptor @Inject constructor(
 			return false
 		}
 		val repo = repositoryFactory.create(manga.source)
-		val fixed = repo.find(manga) ?: return false
+		val list = repo.getList(0, SortOrder.RELEVANCE, MangaListFilter(query = manga.title))
+		val fixed = list.find { it.id == manga.id }
+		if (fixed == null) {
+			// Ids come from urls, so a site that moved lists the same manga under another id. Stored is the one to keep.
+			val moved = list.singleOrNull { it.title == manga.title } ?: return false
+			if (moved.coverUrl.isNullOrEmpty() || moved.coverUrl == manga.coverUrl) {
+				return false
+			}
+			dataRepository.updateCover(manga.copy(coverUrl = moved.coverUrl, largeCoverUrl = moved.largeCoverUrl))
+			return true
+		}
 		return if (fixed != manga) {
 			dataRepository.storeManga(fixed, replaceExisting = true)
 			fixed.coverUrl != manga.coverUrl
@@ -96,12 +110,16 @@ class CoverRestoreInterceptor @Inject constructor(
 	}
 
 	private suspend fun restoreBookmarkImpl(bookmark: Bookmark): Boolean {
-		if (bookmark.manga.isLocal) {
+		// A novel has no pages to restore a picture from
+		if (bookmark.manga.isLocal || bookmark.manga.isTextContent()) {
 			return false
 		}
 		val repo = repositoryFactory.create(bookmark.manga.source)
 		val chapter = repo.getDetails(bookmark.manga).chapters?.findById(bookmark.chapterId) ?: return false
-		val page = repo.getPages(chapter)[bookmark.page]
+		val page = repo.getPages(chapter).getOrNull(bookmark.page) ?: return false
+		if (page.isTextPage()) {
+			return false
+		}
 		val imageUrl = page.preview.ifNullOrEmpty { page.url }
 		return if (imageUrl != bookmark.imageUrl) {
 			bookmarksRepository.updateBookmark(bookmark, imageUrl)

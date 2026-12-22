@@ -10,6 +10,22 @@
 	tools:ignore="ViewBindingType"
 	tools:viewBindingType="android.view.ViewGroup">
 
+	<ImageView
+		android:id="@+id/imageView_cover_bg"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:alpha="0.38"
+		android:layout_gravity="top"
+		android:scaleType="matrix"
+		android:visibility="gone"
+		tools:ignore="ContentDescription" />
+
+	<View
+		android:id="@+id/view_cover_bg_overlay"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:visibility="gone" />
+
 	<com.google.android.material.appbar.AppBarLayout
 		android:id="@+id/appbar"
 		android:layout_width="match_parent"
@@ -102,8 +118,9 @@
 					android:layout_marginTop="16dp"
 					android:layout_marginEnd="16dp"
 					android:ellipsize="end"
+					android:includeFontPadding="false"
 					android:maxLines="@integer/details_title_lines"
-					android:textAppearance="?attr/textAppearanceHeadlineSmall"
+					android:textAppearance="?attr/detailsTitleTextAppearance"
 					android:textIsSelectable="true"
 					app:layout_constraintEnd_toEndOf="parent"
 					app:layout_constraintStart_toEndOf="@id/imageView_cover"
@@ -128,7 +145,7 @@
 
 				<com.google.android.material.chip.Chip
 					android:id="@+id/chip_favorite"
-					style="@style/Widget.Kotatsu.Chip.Dropdown"
+					style="?attr/detailsFavoriteChipStyle"
 					android:layout_width="wrap_content"
 					android:layout_height="wrap_content"
 					android:layout_marginStart="16dp"
@@ -138,13 +155,192 @@
 					app:layout_constraintTop_toBottomOf="@id/textView_subtitle"
 					tools:text="@string/add_to_favourites" />
 
+				<!--
+					Reader rating: this app's own users rating for themselves. Sits with the favourite
+					chip because it is the other thing you do *to* a manga, and deliberately far from
+					the tracker scores further down so the two are never mistaken for each other.
+				-->
+				<!--
+					One compact row: the score, and a way into the comments. Five full-size star
+					buttons lived here before and ate the width of the screen for something you touch
+					once - the stars now live behind the score and only appear when you go to rate.
+				-->
+				<com.google.android.material.button.MaterialButton
+					android:id="@+id/button_community_rating"
+					style="@style/Widget.Material3.Button.OutlinedButton"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_marginStart="12dp"
+					android:layout_marginTop="6dp"
+					android:contentDescription="@string/community_rating"
+					android:insetTop="0dp"
+					android:insetBottom="0dp"
+					android:minWidth="0dp"
+					android:minHeight="48dp"
+					android:paddingStart="14dp"
+					android:paddingEnd="16dp"
+					app:icon="@drawable/ic_star_rate"
+					app:iconSize="18dp"
+					app:layout_constraintStart_toEndOf="@id/imageView_cover"
+					app:layout_constraintTop_toBottomOf="@id/chip_favorite"
+					tools:text="4.2" />
+
+				<com.google.android.material.button.MaterialButton
+					android:id="@+id/button_community_comments"
+					style="@style/Widget.Material3.Button.IconButton.Outlined"
+					android:layout_width="48dp"
+					android:layout_height="48dp"
+					android:layout_marginStart="8dp"
+					android:contentDescription="@string/community_comments"
+					android:insetTop="0dp"
+					android:insetBottom="0dp"
+					android:minWidth="0dp"
+					android:minHeight="0dp"
+					android:paddingStart="0dp"
+					android:paddingEnd="0dp"
+					app:icon="@drawable/ic_comment"
+					app:iconGravity="textStart"
+					app:iconPadding="0dp"
+					app:iconSize="20dp"
+					app:layout_constraintBottom_toBottomOf="@id/button_community_rating"
+					app:layout_constraintStart_toEndOf="@id/button_community_rating"
+					app:layout_constraintTop_toTopOf="@id/button_community_rating" />
+
+				<!-- Hidden until a rating is being loaded: with the community features off, none ever is. -->
+				<com.google.android.material.loadingindicator.LoadingIndicator
+					android:id="@+id/loadingIndicator_community"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_marginStart="12dp"
+					android:layout_marginTop="6dp"
+					android:visibility="gone"
+					app:indicatorSize="24dp"
+					app:layout_constraintStart_toEndOf="@id/imageView_cover"
+					app:layout_constraintTop_toBottomOf="@id/chip_favorite" />
+
+				<!--
+					Revealed by the score button. Small icon buttons, so five of them read as one
+					control rather than as a row of tiles.
+				-->
+				<LinearLayout
+					android:id="@+id/group_community_stars"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_marginStart="12dp"
+					android:layout_marginTop="4dp"
+					android:orientation="horizontal"
+					android:visibility="gone"
+					app:layout_constraintStart_toEndOf="@id/imageView_cover"
+					app:layout_constraintTop_toBottomOf="@id/button_community_rating"
+					tools:visibility="visible">
+
+					<com.google.android.material.button.MaterialButton
+						android:id="@+id/button_star_1"
+						style="@style/Widget.Material3.Button.IconButton"
+						android:layout_width="48dp"
+						android:layout_height="48dp"
+						android:contentDescription="@string/community_rating"
+						android:insetTop="0dp"
+						android:insetBottom="0dp"
+						android:minWidth="0dp"
+						android:minHeight="0dp"
+						android:paddingStart="0dp"
+						android:paddingEnd="0dp"
+						app:icon="@drawable/ic_star_rate_outline"
+						app:iconGravity="textStart"
+						app:iconPadding="0dp"
+						app:iconSize="20dp"
+						app:iconTint="?attr/colorOnSurfaceVariant" />
+
+					<com.google.android.material.button.MaterialButton
+						android:id="@+id/button_star_2"
+						style="@style/Widget.Material3.Button.IconButton"
+						android:layout_width="48dp"
+						android:layout_height="48dp"
+						android:contentDescription="@string/community_rating"
+						android:insetTop="0dp"
+						android:insetBottom="0dp"
+						android:minWidth="0dp"
+						android:minHeight="0dp"
+						android:paddingStart="0dp"
+						android:paddingEnd="0dp"
+						app:icon="@drawable/ic_star_rate_outline"
+						app:iconGravity="textStart"
+						app:iconPadding="0dp"
+						app:iconSize="20dp"
+						app:iconTint="?attr/colorOnSurfaceVariant" />
+
+					<com.google.android.material.button.MaterialButton
+						android:id="@+id/button_star_3"
+						style="@style/Widget.Material3.Button.IconButton"
+						android:layout_width="48dp"
+						android:layout_height="48dp"
+						android:contentDescription="@string/community_rating"
+						android:insetTop="0dp"
+						android:insetBottom="0dp"
+						android:minWidth="0dp"
+						android:minHeight="0dp"
+						android:paddingStart="0dp"
+						android:paddingEnd="0dp"
+						app:icon="@drawable/ic_star_rate_outline"
+						app:iconGravity="textStart"
+						app:iconPadding="0dp"
+						app:iconSize="20dp"
+						app:iconTint="?attr/colorOnSurfaceVariant" />
+
+					<com.google.android.material.button.MaterialButton
+						android:id="@+id/button_star_4"
+						style="@style/Widget.Material3.Button.IconButton"
+						android:layout_width="48dp"
+						android:layout_height="48dp"
+						android:contentDescription="@string/community_rating"
+						android:insetTop="0dp"
+						android:insetBottom="0dp"
+						android:minWidth="0dp"
+						android:minHeight="0dp"
+						android:paddingStart="0dp"
+						android:paddingEnd="0dp"
+						app:icon="@drawable/ic_star_rate_outline"
+						app:iconGravity="textStart"
+						app:iconPadding="0dp"
+						app:iconSize="20dp"
+						app:iconTint="?attr/colorOnSurfaceVariant" />
+
+					<com.google.android.material.button.MaterialButton
+						android:id="@+id/button_star_5"
+						style="@style/Widget.Material3.Button.IconButton"
+						android:layout_width="48dp"
+						android:layout_height="48dp"
+						android:contentDescription="@string/community_rating"
+						android:insetTop="0dp"
+						android:insetBottom="0dp"
+						android:minWidth="0dp"
+						android:minHeight="0dp"
+						android:paddingStart="0dp"
+						android:paddingEnd="0dp"
+						app:icon="@drawable/ic_star_rate_outline"
+						app:iconGravity="textStart"
+						app:iconPadding="0dp"
+						app:iconSize="20dp"
+						app:iconTint="?attr/colorOnSurfaceVariant" />
+				</LinearLayout>
+
+				<androidx.constraintlayout.widget.Group
+					android:id="@+id/group_community_rating"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:visibility="gone"
+					app:constraint_referenced_ids="button_community_rating,button_community_comments"
+					tools:visibility="visible" />
+
 				<androidx.constraintlayout.widget.Barrier
 					android:id="@+id/barrier_header"
 					android:layout_width="0dp"
 					android:layout_height="wrap_content"
 					app:barrierDirection="bottom"
 					app:barrierMargin="@dimen/margin_normal"
-					app:constraint_referenced_ids="imageView_cover,chip_favorite" />
+					app:barrierAllowsGoneWidgets="false"
+					app:constraint_referenced_ids="imageView_cover,chip_favorite,button_community_rating,group_community_stars,button_community_comments" />
 
 				<include layout="@layout/layout_details_table" />
 
@@ -200,6 +396,7 @@
 					android:layout_marginTop="@dimen/margin_normal"
 					app:chipSpacingHorizontal="6dp"
 					app:chipSpacingVertical="6dp"
+					app:chipStyle="?attr/detailsTagChipStyle"
 					app:layout_constraintEnd_toEndOf="parent"
 					app:layout_constraintStart_toStartOf="parent"
 					app:layout_constraintTop_toBottomOf="@+id/textView_description" />

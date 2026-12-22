@@ -4,12 +4,6 @@
 	xmlns:app="http://schemas.android.com/apk/res-auto">
 
 	<item
-		android:id="@+id/action_ai_upscale"
-		android:icon="@drawable/ic_auto_fix"
-		android:title="@string/ai_upscaling"
-		app:showAsAction="ifRoom|withText" />
-
-	<item
 		android:id="@+id/action_save"
 		android:icon="@drawable/ic_save"
 		android:title="@string/save"
@@ -23,27 +17,9 @@
 
 	<item
 		android:id="@+id/action_mark_current"
-		android:icon="@drawable/ic_check"
+		android:icon="@drawable/ic_eye_check"
 		android:title="@string/mark_as_current"
 		app:showAsAction="ifRoom|withText" />
-
-	<item
-		android:id="@+id/action_mark_up_to"
-		android:icon="@drawable/ic_updated"
-		android:title="@string/mark_up_to_here"
-		app:showAsAction="ifRoom|withText" />
-
-	<item
-		android:id="@+id/action_mark_read"
-		android:icon="@drawable/ic_eye_check"
-		android:title="@string/mark_read"
-		app:showAsAction="always" />
-
-	<item
-		android:id="@+id/action_mark_unread"
-		android:icon="@drawable/ic_eye_off"
-		android:title="@string/mark_unread"
-		app:showAsAction="always" />
 
 	<item
 		android:id="@+id/action_select_range"

@@ -35,6 +35,14 @@ enum class ColorScheme(
 				DEFAULT
 			}
 
+		/** Previous default before Expressive became the default for fresh installs. */
+		val legacyDefault: ColorScheme
+			get() = if (DynamicColors.isDynamicColorAvailable()) {
+				MONET
+			} else {
+				DEFAULT
+			}
+
 		fun getAvailableList(): List<ColorScheme> {
 			val list = ColorScheme.entries.toMutableList()
 			if (!DynamicColors.isDynamicColorAvailable()) {

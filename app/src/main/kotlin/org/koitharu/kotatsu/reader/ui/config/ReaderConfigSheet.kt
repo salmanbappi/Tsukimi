@@ -93,14 +93,11 @@ class ReaderConfigSheet :
         binding.switchDoubleReader.isEnabled = mode == ReaderMode.STANDARD || mode == ReaderMode.REVERSED
         binding.switchDoubleFoldable.isChecked = settings.isReaderDoubleOnFoldable
         binding.switchDoubleFoldable.isEnabled = binding.switchDoubleReader.isEnabled
-        binding.switchZenMode.isChecked = settings.isReaderZenModeEnabled
+        binding.switchDoubleCoverPage.isChecked = settings.isReaderDoubleCoverPage
+        binding.switchDoubleCoverPage.isEnabled = binding.switchDoubleReader.isEnabled
         binding.sliderDoubleSensitivity.setValueRounded(settings.readerDoublePagesSensitivity * 100f)
         binding.sliderDoubleSensitivity.setLabelFormatter(IntPercentLabelFormatter(binding.root.context))
         binding.adjustSensitivitySlider(withAnimation = false)
-        
-        binding.switchAiTranslation.isChecked = settings.isAiTranslationEnabled
-        binding.switchAutoAiTranslation.isChecked = settings.isAiAutoTranslationEnabled
-        binding.switchAutoAiTranslation.isVisible = settings.isAiTranslationEnabled
 
         binding.checkableGroup.addOnButtonCheckedListener(this)
         binding.buttonSavePage.setOnClickListener(this)
@@ -112,9 +109,7 @@ class ReaderConfigSheet :
         binding.buttonBookmark.setOnClickListener(this)
         binding.switchDoubleReader.setOnCheckedChangeListener(this)
         binding.switchDoubleFoldable.setOnCheckedChangeListener(this)
-        binding.switchZenMode.setOnCheckedChangeListener(this)
-        binding.switchAiTranslation.setOnCheckedChangeListener(this)
-        binding.switchAutoAiTranslation.setOnCheckedChangeListener(this)
+        binding.switchDoubleCoverPage.setOnCheckedChangeListener(this)
         binding.sliderDoubleSensitivity.addOnChangeListener(this)
 
         viewModel.isBookmarkAdded.observe(viewLifecycleOwner) {
@@ -196,22 +191,13 @@ class ReaderConfigSheet :
 
             R.id.switch_double_foldable -> {
                 settings.isReaderDoubleOnFoldable = isChecked
+                // Re-evaluate double-page considering foldable state and current manual toggle
                 findParentCallback(Callback::class.java)?.onDoubleModeChanged(settings.isReaderDoubleOnLandscape)
             }
 
-            R.id.switch_zen_mode -> {
-                settings.isReaderZenModeEnabled = isChecked
-            }
-
-            R.id.switch_ai_translation -> {
-                settings.isAiTranslationEnabled = isChecked
-                viewBinding?.switchAutoAiTranslation?.isVisible = isChecked
-                findParentCallback(Callback::class.java)?.onAiTranslationChanged(isChecked)
-            }
-
-            R.id.switch_auto_ai_translation -> {
-                settings.isAiAutoTranslationEnabled = isChecked
-                findParentCallback(Callback::class.java)?.onAiTranslationChanged(settings.isAiTranslationEnabled)
+            R.id.switch_double_cover_page -> {
+                settings.isReaderDoubleCoverPage = isChecked
+                findParentCallback(Callback::class.java)?.onDoubleModeChanged(settings.isReaderDoubleOnLandscape)
             }
         }
     }
@@ -278,7 +264,8 @@ class ReaderConfigSheet :
         val needTransition = withAnimation && (
             (isSubOptionsVisible != sliderDoubleSensitivity.isVisible) ||
                 (isSubOptionsVisible != textDoubleSensitivity.isVisible) ||
-                (isSubOptionsVisible != switchDoubleFoldable.isVisible)
+                (isSubOptionsVisible != switchDoubleFoldable.isVisible) ||
+                (isSubOptionsVisible != switchDoubleCoverPage.isVisible)
             )
         if (needTransition) {
             TransitionManager.beginDelayedTransition(layoutMain)
@@ -286,14 +273,19 @@ class ReaderConfigSheet :
         sliderDoubleSensitivity.isVisible = isSubOptionsVisible
         textDoubleSensitivity.isVisible = isSubOptionsVisible
         switchDoubleFoldable.isVisible = isSubOptionsVisible
+        switchDoubleCoverPage.isVisible = isSubOptionsVisible
     }
 
     interface Callback {
+
         fun onReaderModeChanged(mode: ReaderMode)
+
         fun onDoubleModeChanged(isEnabled: Boolean)
-        fun onAiTranslationChanged(isEnabled: Boolean)
+
         fun onSavePageClick()
+
         fun onScrollTimerClick(isLongClick: Boolean)
+
         fun onBookmarkClick()
     }
 }

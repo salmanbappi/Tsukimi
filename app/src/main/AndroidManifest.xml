@@ -3,6 +3,8 @@
 	xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:tools="http://schemas.android.com/tools">
 
+	<uses-sdk tools:overrideLibrary="ai.onnxruntime" />
+
 	<uses-permission android:name="android.permission.INTERNET" />
 	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 	<uses-permission
@@ -21,6 +23,7 @@
 	<uses-permission android:name="android.permission.WRITE_SYNC_SETTINGS" />
 	<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 	<uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+	<uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
 	<uses-permission
 		android:name="android.permission.REQUEST_INSTALL_PACKAGES"
 		tools:ignore="RequestInstallPackagesPolicy" />
@@ -43,14 +46,10 @@
 		<intent>
 			<action android:name="android.speech.action.RECOGNIZE_SPEECH" />
 		</intent>
+		<!-- The Discord app must be visible to bind to its Rich Presence service (Android 11+) -->
+		<package android:name="com.discord" />
 		<intent>
-			<action android:name="app.kotatsu.parser.PROVIDE_MANGA" />
-		</intent>
-		<package android:name="com.android.vending" />
-		<!-- Tachiyomi/Mihon extensions -->
-		<intent>
-			<action android:name="android.intent.action.MAIN" />
-			<category android:name="android.intent.category.LAUNCHER" />
+			<action android:name="com.discord.socialsdk.rpc.IDiscordRpcService" />
 		</intent>
 	</queries>
 
@@ -76,9 +75,31 @@
 		android:theme="@style/Theme.Kotatsu"
 		tools:ignore="UnusedAttribute">
 
+		<!--
+			Sentry is initialised by hand in SentryReportSender, inside ACRA's sender process, so that
+			nothing is captured or sent without the user agreeing to it in ACRA's dialog. Its
+			ContentProvider would otherwise auto-init at startup from a manifest DSN that is not there
+			and throw "DSN is required", taking the whole app down before it draws a frame.
+		-->
+		<meta-data
+			android:name="io.sentry.auto-init"
+			android:value="false" />
+
+		<!--
+			Must run in ACRA's :acra process like ACRA's own dialog does: the app process has just crashed,
+			so it is not around to host this.
+		-->
+		<activity
+			android:name="org.koitharu.kotatsu.core.ui.CrashReportActivity"
+			android:excludeFromRecents="true"
+			android:exported="false"
+			android:finishOnTaskLaunch="true"
+			android:launchMode="singleInstance"
+			android:process=":acra"
+			android:theme="@style/Theme.Kotatsu.CrashDialog" />
+
 		<activity
 			android:name="org.koitharu.kotatsu.main.ui.MainActivity"
-			android:theme="@style/Theme.Kotatsu.SplashScreen"
 			android:exported="true">
 			<intent-filter>
 				<action android:name="android.intent.action.MAIN" />
@@ -94,7 +115,22 @@
 			<intent-filter>
 				<action android:name="${applicationId}.action.VIEW_MANGA" />
 			</intent-filter>
+			<!--
+				Two separate filters on purpose: autoVerify applies to the whole filter, so putting our
+				own host next to kotatsu.app would make verification of ours depend on a domain this
+				fork does not control. Only the first can ever verify.
+			-->
 			<intent-filter android:autoVerify="true">
+				<action android:name="android.intent.action.VIEW" />
+
+				<category android:name="android.intent.category.DEFAULT" />
+				<category android:name="android.intent.category.BROWSABLE" />
+
+				<data android:scheme="https" />
+				<data android:host="${appLinkHost}" />
+				<data android:path="/manga" />
+			</intent-filter>
+			<intent-filter>
 				<action android:name="android.intent.action.VIEW" />
 
 				<category android:name="android.intent.category.DEFAULT" />
@@ -111,7 +147,7 @@
 				<category android:name="android.intent.category.DEFAULT" />
 				<category android:name="android.intent.category.BROWSABLE" />
 
-				<data android:scheme="tsukimi" />
+				<data android:scheme="kotatsu" />
 				<data android:host="manga" />
 				<data android:host="kotatsu.app" />
 			</intent-filter>
@@ -130,6 +166,16 @@
 				android:name="com.samsung.android.support.REMOTE_ACTION"
 				android:resource="@xml/remote_action" />
 		</activity>
+		<!-- Not exported: books reach it through the image reader, which hands them over -->
+		<activity
+			android:name="org.koitharu.kotatsu.reader.text.TextReaderActivity"
+			android:exported="false"
+			android:launchMode="singleTop" />
+
+		<service
+			android:name="org.koitharu.kotatsu.reader.text.TextSpeechService"
+			android:exported="false"
+			android:foregroundServiceType="mediaPlayback" />
 		<activity
 			android:name="org.koitharu.kotatsu.search.ui.MangaListActivity"
 			android:exported="true"
@@ -154,6 +200,9 @@
 			android:name="org.koitharu.kotatsu.suggestions.ui.SuggestionsActivity"
 			android:label="@string/suggestions" />
 		<activity
+			android:name="org.koitharu.kotatsu.explore.ui.SourcesActivity"
+			android:label="@string/by_source" />
+		<activity
 			android:name="org.koitharu.kotatsu.details.ui.related.RelatedMangaActivity"
 			android:label="@string/related_manga" />
 		<activity
@@ -166,7 +215,7 @@
 				<category android:name="android.intent.category.DEFAULT" />
 				<category android:name="android.intent.category.BROWSABLE" />
 
-				<data android:scheme="tsukimi" />
+				<data android:scheme="kotatsu" />
 				<data android:host="about" />
 				<data android:host="sync-settings" />
 			</intent-filter>
@@ -186,6 +235,13 @@
 			android:autoRemoveFromRecents="true"
 			android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
 			android:windowSoftInputMode="adjustResize" />
+		<activity
+			android:name="org.koitharu.kotatsu.browser.cloudflare.CloudFlareHiddenActivity"
+			android:autoRemoveFromRecents="true"
+			android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+			android:excludeFromRecents="true"
+			android:theme="@style/Theme.Kotatsu.CloudFlareHidden"
+			android:windowSoftInputMode="adjustNothing" />
 		<activity
 			android:name="org.koitharu.kotatsu.settings.sources.auth.SourceAuthActivity"
 			android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
@@ -224,7 +280,21 @@
 			android:label="@string/downloads"
 			android:launchMode="singleTop" />
 		<activity android:name="org.koitharu.kotatsu.image.ui.ImageActivity" />
+		<activity
+			android:name="org.koitharu.kotatsu.opds.ui.OpdsCataloguesActivity"
+			android:label="@string/opds_catalogues" />
+		<activity
+			android:name="org.koitharu.kotatsu.opds.ui.OpdsBrowseActivity"
+			android:label="@string/opds_catalogues" />
 		<activity android:name="org.koitharu.kotatsu.favourites.ui.categories.edit.FavouritesCategoryEditActivity" />
+		<activity android:name="org.koitharu.kotatsu.explore.ui.preset.SourcePresetEditActivity" />
+		<activity
+			android:name="org.koitharu.kotatsu.explore.ui.preset.SourcePresetListActivity"
+			android:label="@string/source_presets" />
+		<activity
+			android:name="org.koitharu.kotatsu.alternatives.ui.covers.AlternativeCoversActivity"
+			android:label="@string/alternative_covers" />
+
 		<activity
 			android:name="org.koitharu.kotatsu.settings.override.OverrideConfigActivity"
 			android:label="@string/edit" />
@@ -232,6 +302,22 @@
 			android:name="org.koitharu.kotatsu.sync.ui.SyncAuthActivity"
 			android:exported="true"
 			android:label="@string/sync" />
+		<activity
+			android:name="org.koitharu.kotatsu.sync.ui.SyncAuthResetActivity"
+			android:exported="true"
+			android:label="@string/sync"
+			android:launchMode="singleTop">
+
+			<intent-filter>
+				<action android:name="android.intent.action.VIEW" />
+
+				<category android:name="android.intent.category.DEFAULT" />
+				<category android:name="android.intent.category.BROWSABLE" />
+
+				<data android:scheme="kotatsu" />
+				<data android:host="reset-password" />
+			</intent-filter>
+		</activity>
 		<activity
 			android:name="org.koitharu.kotatsu.reader.ui.colorfilter.ColorFilterConfigActivity"
 			android:label="@string/color_correction" />
@@ -247,20 +333,27 @@
 				<category android:name="android.intent.category.DEFAULT" />
 				<category android:name="android.intent.category.BROWSABLE" />
 
-				<data android:scheme="tsukimi" />
+				<data android:scheme="kotatsu" />
 				<data android:host="shikimori-auth" />
 				<data android:host="anilist-auth" />
 				<data android:host="mal-auth" />
 				<data android:host="kitsu-auth" />
+				<data android:host="mangabaka-auth" />
+				<data android:host="hardcover-auth" />
+			</intent-filter>
+			<intent-filter>
+				<action android:name="android.intent.action.VIEW" />
+
+				<category android:name="android.intent.category.DEFAULT" />
+				<category android:name="android.intent.category.BROWSABLE" />
+
+				<data android:scheme="app.kotatsuredo" />
 			</intent-filter>
 
 		</activity>
 		<activity
 			android:name="org.koitharu.kotatsu.settings.sources.catalog.SourcesCatalogActivity"
 			android:label="@string/sources_catalog" />
-		<activity
-			android:name="org.koitharu.kotatsu.settings.extension.catalog.ExtensionCatalogActivity"
-			android:label="Extension Catalog" />
 		<activity
 			android:name="org.koitharu.kotatsu.scrobbling.kitsu.ui.KitsuAuthActivity"
 			android:exported="false"
@@ -273,11 +366,43 @@
 			</intent-filter>
 		</activity>
 		<activity
+			android:name="org.koitharu.kotatsu.scrobbling.hardcover.ui.HardcoverAuthActivity"
+			android:exported="false"
+			android:label="@string/hardcover" />
+		<activity
 			android:name="org.koitharu.kotatsu.stats.ui.StatsActivity"
 			android:label="@string/reading_stats" />
 		<activity
+			android:name="org.koitharu.kotatsu.scrobbling.common.ui.unified.UnifiedScrobblingActivity"
+			android:exported="false"
+			android:label="@string/tracked_series" />
+		<activity
+			android:name="org.koitharu.kotatsu.scrobbling.common.ui.backfill.TrackerBackfillActivity"
+			android:exported="false"
+			android:label="@string/tracker_backfill" />
+		<activity
+			android:name="org.koitharu.kotatsu.scrobbling.common.ui.importer.TrackerImportActivity"
+			android:exported="false"
+			android:label="@string/tracker_import" />
+		<activity
+			android:name="org.koitharu.kotatsu.settings.userdata.storage.ManageDownloadsActivity"
+			android:exported="false"
+			android:label="@string/manage_downloaded_content" />
+		<activity
+			android:name="org.koitharu.kotatsu.sourcescore.ui.history.MyCommentsActivity"
+			android:exported="false"
+			android:label="@string/community_my_comments" />
+		<activity
+			android:name="org.koitharu.kotatsu.wrap.ui.WrapActivity"
+			android:exported="false"
+			android:label="@string/wrap"
+			android:theme="@style/Theme.Kotatsu.Wrap" />
+		<activity
 			android:name="org.koitharu.kotatsu.alternatives.ui.AlternativesActivity"
 			android:label="@string/alternatives" />
+		<activity
+			android:name="org.koitharu.kotatsu.alternatives.ui.SourceReplacementActivity"
+			android:label="@string/replace_source" />
 		<activity
 			android:name="org.koitharu.kotatsu.settings.about.AppUpdateActivity"
 			android:label="@string/app_update_available" />
@@ -302,10 +427,6 @@
 				<data android:mimeType="image/*" />
 			</intent-filter>
 		</activity>
-		<activity
-			android:name="org.koitharu.kotatsu.scrobbling.discord.ui.DiscordAuthActivity"
-			android:label="@string/discord" />
-
 		<service
 			android:name="androidx.work.impl.foreground.SystemForegroundService"
 			android:foregroundServiceType="dataSync"
@@ -382,10 +503,6 @@
 			android:name="org.koitharu.kotatsu.details.service.MangaPrefetchService"
 			android:exported="false"
 			android:label="@string/prefetch_content" />
-		<service
-			android:name="org.koitharu.kotatsu.browser.AdListUpdateService"
-			android:exported="false" />
-
 		<provider
 			android:name="org.koitharu.kotatsu.search.ui.MangaSuggestionsProvider"
 			android:authorities="${applicationId}.MangaSuggestionsProvider"
@@ -1467,6 +1584,10 @@
 				<data android:host="zenithscans.com" />
 				<data android:host="mangaworld.ac" />
 				<data android:host="mangaworldadult.net" />
+				<data android:host="mangaworld.me" />
+				<data android:host="www.mangaworld.me" />
+				<data android:host="mangaworldadult.org" />
+				<data android:host="www.mangaworldadult.org" />
 				<data android:host="onma.me" />
 				<data android:host="bananascans.com" />
 				<data android:host="readcomicsonline.ru" />

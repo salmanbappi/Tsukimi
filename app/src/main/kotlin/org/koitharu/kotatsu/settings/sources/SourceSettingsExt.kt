@@ -103,21 +103,18 @@ private fun PreferenceFragmentCompat.addPreferencesFromParserRepository(reposito
 			}
 
 			is ConfigKey.DisableUpdateChecking -> {
-				SwitchPreferenceCompat(screen.context).apply {
-					setDefaultValue(key.defaultValue)
-					setTitle("Disable chapter update checking")
-				}
+				// No UI - this is parser-controlled only
+				continue
 			}
 
-			is ConfigKey.InterceptCloudflare -> {
-				SwitchPreferenceCompat(screen.context).apply {
-					setDefaultValue(key.defaultValue)
-					setTitle("Intercept Cloudflare automatically")
-				}
-			}
+            is ConfigKey.InterceptCloudflare -> {
+                // No UI - this is parser-controlled only
+                continue
+            }
 		}
+		preference.isIconSpaceReserved = false
 		preference.key = key.key
-		preference.isPersistent = true
+		preference.order = 10
 		screen.addPreference(preference)
 	}
 }

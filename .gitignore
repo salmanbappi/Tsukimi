@@ -28,3 +28,5 @@
 /.idea/deviceManager.xml
 /.kotlin/
 /.idea/AndroidProjectSystem.xml
+/.idea
+/app/release

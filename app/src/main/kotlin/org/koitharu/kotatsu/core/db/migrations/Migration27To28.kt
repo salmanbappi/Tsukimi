@@ -6,8 +6,16 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 class Migration27To28 : Migration(27, 28) {
 
 	override fun migrate(db: SupportSQLiteDatabase) {
-		db.execSQL("ALTER TABLE history ADD COLUMN max_percent REAL NOT NULL DEFAULT 0")
-		// Initialize max_percent with current percent for existing entries
-		db.execSQL("UPDATE history SET max_percent = percent")
+		db.execSQL(
+			"""CREATE TABLE IF NOT EXISTS source_presets (
+				preset_id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+				title TEXT NOT NULL,
+				languages TEXT NOT NULL,
+				sources TEXT NOT NULL,
+				created_at INTEGER NOT NULL,
+				sort_key INTEGER NOT NULL,
+				deleted_at INTEGER NOT NULL DEFAULT 0
+			)""",
+		)
 	}
 }

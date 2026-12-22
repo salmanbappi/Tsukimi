@@ -18,13 +18,12 @@
 	<color name="dim2">#C8FFFFFF</color>
 	<color name="dim_lite">#66000000</color>
 	<color name="warning">#E65100</color>
-	<color name="launcher_background">#FFFFFF</color>
+	<color name="launcher_background">#0C0F18</color>
 	<color name="common_green">#388E3C</color>
 	<color name="common_red">#D32F2F</color>
 	<color name="common_yellow">#FBC02D</color>
 	<color name="nsfw_18">#FF8A65</color>
 	<color name="nsfw_16">#FFD54F</color>
-	<color name="upscaled_tint">#4CAF50</color>
 
 	<!-- Color schemes colors -->
 	<color name="background_miku">#F7FAF8</color>
@@ -34,4 +33,6 @@
 	<color name="background_sakura">#FFF8F8</color>
 	<color name="background_mamimi">#FFF8F7</color>
 	<color name="background_kanade">#F3F3F3</color>
+	<!-- The popular-source flame: fire orange in both themes, readable on light and dark surfaces. -->
+	<color name="hot_source_flame">#FF6D00</color>
 </resources>

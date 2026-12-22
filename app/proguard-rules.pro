@@ -1,4 +1,4 @@
--optimizationpasses 8
+    -optimizationpasses 8
 -dontobfuscate
 -assumenosideeffects class kotlin.jvm.internal.Intrinsics {
 	public static void checkExpressionValueIsNotNull(...);
@@ -29,40 +29,16 @@
 -keep class org.acra.config.DefaultRetryPolicy { *; }
 -keep class org.acra.attachment.DefaultAttachmentProvider { *; }
 -keep class org.acra.sender.JobSenderService
-
-# TensorFlow Lite
--keep class org.tensorflow.lite.** { *; }
+# TensorFlow Lite & ML Kit
 -dontwarn org.tensorflow.lite.**
--dontwarn org.tensorflow.lite.gpu.**
-
-# ML Kit - Specific keeping
--keep class com.google.mlkit.vision.text.** { *; }
--keep class com.google.mlkit.nl.languageid.** { *; }
--keep class com.google.android.gms.internal.mlkit_vision_text.zz* { *; }
+-keep class org.tensorflow.lite.** { *; }
 -dontwarn com.google.mlkit.**
+-keep class com.google.mlkit.** { *; }
 
-# AI Upscaler
--keepclassmembers class org.koitharu.kotatsu.reader.domain.NcnnUpscaler {
-    native <methods>;
-}
+# Loaded by ACRA through ServiceLoader (META-INF/services), so nothing references it directly.
+-keep class org.koitharu.kotatsu.core.util.SentryReportSenderFactory { *; }
 
-# Data models - strictly keep serialized fields
--keepattributes *Annotation*, InnerClasses
--keepclassmembers class * {
-    @kotlinx.serialization.Serializable *;
-}
--keep class org.koitharu.kotatsu.reader.ui.ai.TranslatedBlock { 
-    <fields>; 
-}
--keep class org.koitharu.kotatsu.core.model.TranslationEngine { *; }
--keep class org.koitharu.kotatsu.core.prefs.AppSettings { *; }
-
-# Injekt
--keepattributes Signature, *Annotation*, InnerClasses, EnclosingMethod
--keep class uy.kohesive.injekt.** { *; }
--keep interface uy.kohesive.injekt.** { *; }
--keep class uy.kohesive.injekt.api.InjektRegistrar { *; }
--keep class * extends uy.kohesive.injekt.api.TypeReference { *; }
--keep class * extends uy.kohesive.injekt.api.FullTypeReference { *; }
--dontwarn uy.kohesive.injekt.**
-
+# Native JNI bindings used by ONNX Runtime Android (Supertonic 3 offline neural TTS)
+-keep class ai.onnxruntime.** { *; }
+-dontwarn ai.onnxruntime.**
+-dontwarn org.apache.commons.compress.**

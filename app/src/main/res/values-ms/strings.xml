@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="enter_password">Masukkan kata laluan</string>
-    <string name="protect_application_summary">Minta kata laluan ketika memulakan Tsukimi</string>
+    <string name="protect_application_summary">Minta kata laluan ketika memulakan Kotatsu</string>
     <string name="repeat_password">Ulang kata laluan</string>
     <string name="zoom_mode_fit_center">Muat di tengah</string>
     <string name="create_category">Kategori baharu</string>
@@ -17,7 +17,7 @@
     <string name="grid">Grid</string>
     <string name="list_mode">Mod senarai</string>
     <string name="settings">Tetapan</string>
-    <string name="remote_sources">Sumber Manga</string>
+    <string name="remote_sources">Sumber</string>
     <string name="loading_">Memuat…</string>
     <string name="computing_">Mengira…</string>
     <string name="chapter_d_of_d">Bab %1$d daripada %2$d</string>
@@ -212,8 +212,8 @@
     <string name="manage">Urus</string>
     <string name="no_bookmarks_yet">Tiada penanda lagi</string>
     <string name="no_bookmarks_summary">Anda boleh membuat penanda ketika membaca manga</string>
-    <string name="no_manga_sources">Tiada sumber manga</string>
-    <string name="no_manga_sources_text">Bolehkan sumber manga untuk membaca manga di dalam talian</string>
+    <string name="no_manga_sources">Tiada sumber</string>
+    <string name="no_manga_sources_text">Dayakan sumber untuk membaca manga, novel dan buku dalam talian</string>
     <string name="random">Rawak</string>
     <string name="categories_delete_confirm">Adakah anda pasti anda mahu membuang kategori kegemaran yang dipilih? \nSemua manga di dalamnya akan hilang dan ini tidak boleh diundur semula.</string>
     <string name="reorder">Susun semula</string>
@@ -226,7 +226,7 @@
     <string name="other_cache">Cache lain-lain</string>
     <string name="storage_usage">Penggunaan storan</string>
     <string name="available">Tersedia</string>
-    <string name="memory_usage_pattern">%1$s - %2$s</string>
+    <string name="memory_usage_pattern">%s - %s</string>
     <string name="removed_from_favourites">Dibuang daripada kegemaran</string>
     <string name="options">Pilihan</string>
     <string name="local_storage">Storan tempatan</string>
@@ -328,7 +328,7 @@
     <string name="importing_manga">Mengimport komik</string>
     <string name="import_will_start_soon">Import akan bermula tidak lama lagi</string>
     <string name="feed">Suapan</string>
-    <string name="manga_error_description_pattern">Butiran ralat:&lt;br&gt;&lt;tt&gt;%1$s&lt;/tt&gt;&lt;br&gt;&lt;br&gt;1. Cuba &lt;a href=%2$s&gt;buka manga dalam pelayar web&lt;/a&gt; untuk memastikan ia tersedia pada sumbernya&lt;br&gt;2. Pastikan anda menggunakan &lt;a href=tsukimi://about&gt;versi terbaharu Tsukimi&lt;/a&gt;&lt;br&gt;3. Jika tersedia, hantar laporan ralat kepada pembangun.</string>
+    <string name="manga_error_description_pattern">Butiran ralat:&lt;br&gt;&lt;tt&gt;%1$s&lt;/tt&gt;&lt;br&gt;&lt;br&gt;1. Cuba &lt;a href=%2$s&gt;buka manga dalam pelayar web&lt;/a&gt; untuk memastikan ia tersedia pada sumbernya&lt;br&gt;2. Pastikan anda menggunakan &lt;a href=kotatsu://about&gt;versi terbaharu Kotatsu&lt;/a&gt;&lt;br&gt;3. Jika tersedia, hantar laporan ralat kepada pembangun.</string>
     <string name="color_correction">Pembetulan warna</string>
     <string name="brightness">Kecerahan</string>
     <string name="contrast">Berbeza</string>
@@ -456,7 +456,7 @@
     <string name="manage_categories">Menguruskan kategori</string>
     <string name="suggestions_wifi_only_summary">Jangan mengemas kini cadangan menggunakan sambungan rangkaian meter</string>
     <string name="tracker_wifi_only_summary">Jangan periksa bab baru menggunakan sambungan rangkaian meter</string>
-    <string name="search_hint">Masukkan tajuk manga, genre atau nama sumber</string>
+    <string name="search_hint">Masukkan tajuk, genre, jenis atau sumber</string>
     <string name="progress">Kemajuan</string>
     <string name="order_added">Ditambah</string>
     <string name="show">Tunjukkan</string>
@@ -506,7 +506,7 @@
     <string name="sources_catalog">Sumber Katalog</string>
     <string name="source_enabled">Sumber didayakan</string>
     <string name="no_manga_sources_catalog_text">Tidak ada sumber yang terdapat di bahagian ini, atau semuanya mungkin telah ditambah.\nTinggal</string>
-    <string name="no_manga_sources_found">Tiada sumber manga yang ada yang dijumpai oleh pertanyaan anda</string>
+    <string name="no_manga_sources_found">Tiada sumber tersedia ditemui untuk carian anda</string>
     <string name="catalog">Katalog</string>
     <string name="manage_sources">Menguruskan sumber</string>
     <string name="manual">Manual</string>
@@ -618,7 +618,7 @@
     <string name="show_pages_thumbs">Tunjukkan Halaman Thumbnails</string>
     <string name="show_pages_thumbs_summary">Dayakan tab \"Halaman\" pada skrin Butiran</string>
     <string name="error_no_data_received">Tiada data diterima dari pelayan</string>
-    <string name="unsupported_backup_message">Sila pilih fail sandaran Tsukimi yang betul</string>
+    <string name="unsupported_backup_message">Sila pilih fail sandaran Kotatsu yang betul</string>
     <string name="hours_short">%d j</string>
     <string name="minutes_short">%d m</string>
     <string name="seconds_short">%d s</string>
@@ -727,7 +727,7 @@
     <string name="debug">Awakutu</string>
     <string name="source_code">Kod sumber</string>
     <string name="user_manual">Manual Pengguna</string>
-    <string name="telegram_group">Kumpulan Telegram</string>
+    <string name="telegram_group">Kumpulan Discord</string>
     <string name="error_image_format">Format imej yang tidak disokong: %s</string>
     <string name="error_not_image">Format tidak sah: Imej yang diharapkan tetapi mendapat %s</string>
     <string name="start_download">Mula muat turun</string>
@@ -771,7 +771,7 @@
     <string name="send_backups_telegram">Hantar sandaran di Telegram</string>
     <string name="test_connection">Sambungan ujian</string>
     <string name="telegram_chat_id_summary">Masukkan ID sembang di mana sandaran harus dihantar</string>
-    <string name="open_telegram_bot_summary">Tekan untuk membuka sembang dengan bot sandaran Tsukimi</string>
+    <string name="open_telegram_bot_summary">Tekan untuk membuka sembang dengan bot sandaran Kotatsu</string>
     <string name="clear_database">Pangkalan data yang jelas</string>
     <string name="clear_database_summary">Padamkan maklumat mengenai manga yang tidak digunakan</string>
     <string name="enable_all_sources">Dayakan semua sumber manga</string>
@@ -797,18 +797,16 @@
     <string name="search_disabled_sources">Cari melalui sumber kurang upaya</string>
     <string name="error_details">Butiran ralat</string>
     <string name="error_disclaimer_manga">Cuba buka manga dalam pelayar web untuk memastikan ia tersedia di sumbernya.</string>
-    <string name="error_disclaimer_app_outdated">Ia kelihatan seperti versi Tsukimi anda sudah lapuk. Sila pasang versi terkini untuk mendapatkan semua pembetulan yang tersedia.</string>
+    <string name="error_disclaimer_app_outdated">Ia kelihatan seperti versi Kotatsu anda sudah lapuk. Sila pasang versi terkini untuk mendapatkan semua pembetulan yang tersedia.</string>
     <string name="error_disclaimer_report">Anda boleh menghantar laporan pepijat kepada pemaju. Ini akan membantu kami menyiasat dan membetulkan isu ini.</string>
     <string name="link_to_manga_on_s">Pautan ke manga %s</string>
-    <string name="link_to_manga_in_app">Tsukimi, pekerja manga</string>
+    <string name="link_to_manga_in_app">Kotatsu, pekerja manga</string>
     <string name="clear_browser_data">Data penyemak imbas yang jelas</string>
     <string name="clear_browser_data_summary">Data penyemak imbas yang jelas seperti cache dan kuki. Amaran: Kebenaran dalam sumber manga mungkin tidak sah</string>
     <string name="no_write_permission_to_file">Tidak mempunyai kebenaran untuk menulis fail</string>
     <string name="exclude_nsfw_from_suggestions_summary">Manga dewasa tidak akan ditunjukkan dalam cadangan. Pilihan ini mungkin tidak tepat dengan beberapa sumber</string>
     <string name="include_disabled_sources">Termasuk sumber kurang upaya</string>
     <string name="suggestions_disabled_sources_summary">Tunjukkan cadangan dari semua sumber manga, termasuk orang kurang upaya</string>
-    <string name="tags_warnings">Sorot genre berbahaya</string>
-    <string name="tags_warnings_summary">Sorot genre yang mungkin tidak sesuai untuk kebanyakan pengguna</string>
     <string name="error_non_file_uri">Laluan yang dipilih tidak dapat digunakan kerana ia tidak menandakan fail atau direktori</string>
     <string name="manga_override_hint">Perubahan ini akan mempengaruhi bagaimana manga dipaparkan dalam aplikasinya</string>
     <string name="use_default_cover">Gunakan penutup lalai</string>
@@ -825,8 +823,6 @@
     <string name="changelog_summary">Perubahan sejarah untuk versi yang dikeluarkan baru -baru ini</string>
     <string name="collapse">Runtuh</string>
     <string name="expand">Berkembang</string>
-    <string name="adblock">Blok iklan dalam penyemak imbas</string>
-    <string name="adblock_summary">Blok Iklan di Pelayar Terbina (Beta)</string>
     <string name="collapse_long_description">Kejutan panjang runtuh</string>
     <string name="creating_backup">Membuat sandaran</string>
     <string name="share_backup">Kongsi sandaran</string>
@@ -848,7 +844,7 @@
     <string name="discord_token_hint">Tampalkan token Discord anda di sini</string>
     <string name="discord_rpc_summary">Tunjukkan status bacaan anda pada Discord</string>
     <string name="obtain">Memperoleh</string>
-    <string name="discord_rpc_description">Membaca Manga di Tsukimi - Aplikasi Pembaca Manga</string>
+    <string name="discord_rpc_description">Membaca Manga di Kotatsu - Aplikasi Pembaca Manga</string>
     <string name="reading_s">Membaca %s</string>
     <string name="read_on_s">Baca terus %s</string>
     <string name="rpc_skip_nsfw_summary">Jangan gunakan RPC untuk kandungan dewasa</string>
@@ -860,4 +856,233 @@
     <string name="chapters_load_failed">Gagal memuatkan senarai bab</string>
     <string name="telegram_integration">Telegram integrasi</string>
     <string name="test_parser">Ujian manga sumber</string>
+
+    <string name="manage_downloaded_content">Urus kandungan dimuat turun</string>
+    <string name="manage_downloaded_content_summary">Semak imbas, isih dan bersihkan manga, buku dan novel yang dimuat turun</string>
+    <string name="manage_downloads_scanning">Mengimbas kandungan dimuat turun…</string>
+    <string name="manage_downloads_empty_title">Tiada kandungan dimuat turun</string>
+    <string name="manage_downloads_empty_summary">Manga, buku dan novel yang dimuat turun akan dipaparkan di sini supaya anda dapat melihat apa yang menggunakan ruang dan membebaskannya.</string>
+    <string name="manage_downloads_hero_label">Dimuat turun pada peranti ini</string>
+    <string name="manage_downloads_type_manga">Manga</string>
+    <string name="manage_downloads_type_books">Buku &amp; novel</string>
+    <string name="manage_downloads_type_novel">Novel</string>
+    <string name="manage_downloads_type_book">Buku</string>
+    <string name="manage_downloads_type_book_format">Buku %1$s</string>
+    <string name="manage_downloads_storage_split">Storan digunakan oleh manga dan oleh buku &amp; novel</string>
+    <string name="manage_downloads_clean_read">Bersihkan bab sudah dibaca</string>
+    <string name="manage_downloads_clean_read_parts">Bersihkan bab &amp; bahagian sudah dibaca</string>
+    <string name="manage_downloads_delete_all">Padam semua</string>
+    <string name="manage_downloads_search_hint">Cari muat turun</string>
+    <string name="manage_downloads_filter_all">Semua</string>
+    <string name="manage_downloads_sort_oldest">Paling lama dahulu</string>
+    <string name="manage_downloads_sort_largest">Terbesar</string>
+    <string name="manage_downloads_sort_title">A–Z</string>
+    <string name="manage_downloads_select">Pilih</string>
+    <string name="manage_downloads_select_all">Pilih semua</string>
+    <string name="manage_downloads_deselect_all">Nyahpilih semua</string>
+    <string name="manage_downloads_select_item">Pilih %1$s</string>
+    <string name="manage_downloads_delete_item">Padam %1$s</string>
+    <string name="manage_downloads_no_match_title">Tiada muat turun yang sepadan</string>
+    <string name="manage_downloads_no_match_summary">Cuba carian atau jenis lain.</string>
+    <string name="manage_downloads_show_everything">Tunjuk semua muat turun</string>
+    <string name="manage_downloads_full_book_file">Fail buku penuh</string>
+    <string name="manage_downloads_read_suffix">%1$s · %2$d dibaca</string>
+    <string name="manage_downloads_manage_chapters">Urus bab</string>
+    <string name="manage_downloads_manage_parts">Urus bahagian</string>
+    <string name="manage_downloads_show_book_file">Tunjuk fail buku</string>
+    <string name="manage_downloads_to_free">%1$s untuk dibebaskan</string>
+    <string name="manage_downloads_clear_selection">Kosongkan pilihan</string>
+    <string name="manage_downloads_delete_manga_title">Padam manga?</string>
+    <string name="manage_downloads_delete_novel_title">Padam novel?</string>
+    <string name="manage_downloads_delete_book_title">Padam buku?</string>
+    <string name="manage_downloads_delete_item_message">“%1$s” akan dibuang daripada peranti ini, membebaskan %2$s. Tindakan ini tidak boleh dibuat asal.</string>
+    <string name="manage_downloads_delete_all_title">Padam semua muat turun?</string>
+    <string name="manage_downloads_delete_all_manga_title">Padam semua manga yang dimuat turun?</string>
+    <string name="manage_downloads_delete_all_books_title">Padam semua buku &amp; novel yang dimuat turun?</string>
+    <string name="manage_downloads_select_read">Pilih sudah dibaca</string>
+    <string name="manage_downloads_oldest_half">Separuh paling lama</string>
+    <string name="manage_downloads_selected_of">%1$d daripada %2$d dipilih</string>
+    <string name="manage_downloads_no_chapters">Tiada bab berasingan ditemui dalam muat turun ini.</string>
+    <string name="manage_downloads_no_parts">Tiada bahagian berasingan ditemui dalam muat turun ini.</string>
+    <string name="manage_downloads_single_file_summary">Buku ini disimpan sebagai satu fail, jadi ia hanya boleh dipadamkan secara keseluruhan.</string>
+    <string name="manage_downloads_delete_entire_manga">Padam seluruh manga</string>
+    <string name="manage_downloads_delete_entire_novel">Padam seluruh novel</string>
+    <string name="manage_downloads_pick_chapters">Pilih bab untuk dipadam</string>
+    <string name="manage_downloads_pick_parts">Pilih bahagian untuk dipadam</string>
+    <string name="manage_downloads_deleting">Memadam…</string>
+    <string name="manage_downloads_delete_failed">Tidak dapat memadamkan muat turun yang dipilih</string>
+    <string name="manage_downloads_deleted_item">“%1$s” dipadam · %2$s dibebaskan</string>
+    <string name="manage_downloads_delete_item_failed">Tidak dapat memadamkan “%1$s”</string>
+    <string name="manage_downloads_nothing_to_clean">Tiada yang sudah dibaca untuk dibersihkan</string>
+    <string name="manage_downloads_clean_failed">Tidak dapat membersihkan bab yang sudah dibaca</string>
+    <string name="manage_downloads_delete_chapters_failed">Tidak dapat memadamkan bab yang dipilih</string>
+    <string name="manage_downloads_delete_parts_failed">Tidak dapat memadamkan bahagian yang dipilih</string>
+    <string name="book_parts">Bahagian</string>
+    <string name="book_format">Buku</string>
+    <string name="single_book_file">Buku penuh</string>
+    <string name="part_d_of_d">Bahagian %1$d daripada %2$d</string>
+    <string name="no_book_parts">Tiada bahagian</string>
+    <string name="book_parts_all">Semua bahagian</string>
+    <string name="delete_book">Padam buku</string>
+    <string name="save_book">Simpan buku / novel</string>
+    <string name="saved_book">Buku disimpan</string>
+    <string name="this_book">Buku ini</string>
+    <string name="download_option_whole_book">Seluruh buku / novel</string>
+    <string name="download_option_all_parts">Semua bahagian (%s)</string>
+    <string name="book_parts_selection_hint">Tekan lama bahagian dalam senarai untuk memilih bahagian tertentu untuk dimuat turun</string>
+    <string name="delete_read_parts">Padam bahagian sudah dibaca</string>
+    <string name="no_parts_deleted">Tiada bahagian dipadam</string>
+    <string name="parts_will_removed_background">Bahagian yang dipilih akan dibuang di latar belakang</string>
+    <plurals name="manage_downloads_item_count">
+        <item quantity="one">%1$d muat turun</item>
+        <item quantity="other">%1$d muat turun</item>
+    </plurals>
+    <plurals name="manage_downloads_selected_count">
+        <item quantity="one">%1$d dipilih</item>
+        <item quantity="other">%1$d dipilih</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_manga_count_title">
+        <item quantity="one">Padam %1$d manga?</item>
+        <item quantity="other">Padam %1$d manga?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_books_count_title">
+        <item quantity="one">Padam %1$d buku atau novel?</item>
+        <item quantity="other">Padam %1$d buku &amp; novel?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_mixed_count_title">
+        <item quantity="one">Padam %1$d muat turun?</item>
+        <item quantity="other">Padam %1$d muat turun?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_message">
+        <item quantity="one">%1$d muat turun akan dibuang daripada peranti ini, membebaskan %2$s. Tindakan ini tidak boleh dibuat asal.</item>
+        <item quantity="other">%1$d muat turun akan dibuang daripada peranti ini, membebaskan %2$s. Tindakan ini tidak boleh dibuat asal.</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_chapters">
+        <item quantity="one">Padam %1$d bab</item>
+        <item quantity="other">Padam %1$d bab</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_parts">
+        <item quantity="one">Padam %1$d bahagian</item>
+        <item quantity="other">Padam %1$d bahagian</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_manga">
+        <item quantity="one">%1$d manga dipadam · %2$s dibebaskan</item>
+        <item quantity="other">%1$d manga dipadam · %2$s dibebaskan</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_books">
+        <item quantity="one">%1$d buku atau novel dipadam · %2$s dibebaskan</item>
+        <item quantity="other">%1$d buku &amp; novel dipadam · %2$s dibebaskan</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_mixed">
+        <item quantity="one">%1$d muat turun dipadam · %2$s dibebaskan</item>
+        <item quantity="other">%1$d muat turun dipadam · %2$s dibebaskan</item>
+    </plurals>
+    <plurals name="manage_downloads_some_failed">
+        <item quantity="one">%1$d tidak dapat dipadamkan</item>
+        <item quantity="other">%1$d tidak dapat dipadamkan</item>
+    </plurals>
+    <plurals name="manage_downloads_cleaned_chapters">
+        <item quantity="one">%1$d bab sudah dibaca dibersihkan</item>
+        <item quantity="other">%1$d bab sudah dibaca dibersihkan</item>
+    </plurals>
+    <plurals name="manage_downloads_cleaned_chapters_parts">
+        <item quantity="one">%1$d bab atau bahagian sudah dibaca dibersihkan</item>
+        <item quantity="other">%1$d bab &amp; bahagian sudah dibaca dibersihkan</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_chapters">
+        <item quantity="one">%1$d bab dipadam · %2$s dibebaskan</item>
+        <item quantity="other">%1$d bab dipadam · %2$s dibebaskan</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_parts">
+        <item quantity="one">%1$d bahagian dipadam · %2$s dibebaskan</item>
+        <item quantity="other">%1$d bahagian dipadam · %2$s dibebaskan</item>
+    </plurals>
+    <plurals name="book_parts">
+        <item quantity="one">%1$d bahagian</item>
+        <item quantity="other">%1$d bahagian</item>
+    </plurals>
+
+    <string name="community_avatar">Gambar profil</string>
+    <string name="community_avatar_summary">Suaikan avatar anda pada komen</string>
+    <string name="community_avatar_pending">Disimpan pada peranti ini — akan disegerakkan secara automatik apabila pelayan bersedia</string>
+    <string name="community_avatar_pending_summary">%1$s — menunggu penyegerakan</string>
+    <string name="community_avatar_title">Gambar profil</string>
+    <string name="community_avatar_onboarding_title">Pilih gambar profil anda</string>
+    <string name="community_avatar_onboarding_body">Suaikan avatar yang dipaparkan di sebelah komen anda. Anda boleh menukarnya bila-bila masa dalam tetapan Komuniti.</string>
+    <string name="community_avatar_prompt_title">Baharu: Gambar profil tersuai</string>
+    <string name="community_avatar_prompt_body">Peribadikan penampilan anda dalam komen komuniti dengan Kototoro, kucing, watak fantasi dan haiwan pendamping.</string>
+    <string name="community_avatar_shuffle">Rambang</string>
+    <string name="community_avatar_presets">Pratetap</string>
+    <string name="community_avatar_preview_comment">Baru habis baca bab ini!</string>
+    <string name="community_avatar_supporter_collection">Koleksi penyokong</string>
+    <string name="community_avatar_supporter_colors">Warna penyokong</string>
+    <string name="community_avatar_crown">Mahkota</string>
+    <string name="community_avatar_crown_off">Mati</string>
+    <string name="community_avatar_crown_on">Mahkota kepala</string>
+    <string name="community_avatar_frame">Bingkai</string>
+    <string name="community_avatar_supporter_title">Ucapan terima kasih buat para penyokong.</string>
+    <string name="community_avatar_supporter_body">Pratonton secara bebas, atau sokong projek ini untuk menggunakan avatar ini.</string>
+    <string name="community_avatar_use_free">Guna versi percuma</string>
+    <string name="community_avatar_support_action">Sokong projek</string>
+    <string name="community_avatar_supporter_removed">Reka bentuk ini tersedia untuk penyokong. Avatar percuma anda masih sedia digunakan.</string>
+    <string name="community_sponsor_perk">Sebagai tanda penghargaan, penyokong mendapat bingkai avatar, mahkota kepala, warna dan aksesori eksklusif.</string>
+    <string name="community_donation_reminder">Kotatsu-Redo adalah percuma dan tiada iklan. Semua sumbangan disalurkan kepada projek ini. Sebagai tanda penghargaan, penyokong boleh memperibadikan avatar mereka dengan reka bentuk eksklusif.</string>
+    <string name="opds_catalogues_short">OPDS</string>
+    <string name="tracked_series">Semua siri dijejaki</string>
+    <string name="tracked_series_summary">Lihat semua entri disegerakkan merentas penjejak anda</string>
+    <string name="all">Semua</string>
+    <string name="books_and_novels">Buku &amp; novel</string>
+    <string name="comics_and_manga">Manga &amp; komik</string>
+    <string name="content_type_novels_plural">Novel</string>
+    <string name="content_type_books_plural">Buku</string>
+    <string name="sources_catalog_show_all_languages">Tunjukkan semua bahasa</string>
+    <string name="opds_browse_online_sources">Layari sumber buku &amp; novel dalam talian</string>
+    <string name="cover_background_style">Gaya latar belakang kulit</string>
+    <string name="cover_bg_style_balanced_bleed">Limpahan seimbang</string>
+    <string name="cover_bg_style_framed_glow">Cahaya berbingkai</string>
+    <string name="cover_bg_style_classic_header">Pengepala klasik</string>
+    <string name="cover_background_blur">Kabur latar belakang kulit</string>
+    <string name="cover_background_brightness">Kecerahan latar belakang kulit</string>
+    <string name="cover_background_bottom_bleed">Limpahan bahagian bawah</string>
+    <string name="cover_background_bottom_bleed_summary">Biarkan rona halus daripada kulit naik di belakang helaian bawah</string>
+    <string name="community_my_comments">Komen saya</string>
+    <string name="community_my_comments_overflow_unread">Komen saya · %1$d baharu</string>
+    <string name="community_segment_posted">Dihantar</string>
+    <string name="community_mark_all_replies_read">Tandakan semua balasan sebagai dibaca</string>
+    <string name="community_mark_as_read">Tandakan sebagai dibaca</string>
+    <string name="community_all_caught_up">Semua telah dibaca</string>
+    <string name="community_author_you">Anda</string>
+    <string name="community_your_reply">Balasan anda</string>
+    <string name="community_replied_to_you">Membalas kepada anda</string>
+    <string name="community_new_badge">Baharu</string>
+    <string name="community_unread_reply_state">Balasan belum dibaca</string>
+    <string name="community_open_thread">Buka bebenang</string>
+    <string name="community_unknown_series">Siri tidak diketahui</string>
+    <string name="community_chapter_short">Bab %1$s</string>
+    <string name="community_chapter_generic">Bab</string>
+    <string name="community_show_more">Tunjukkan lagi</string>
+    <string name="community_show_less">Tunjukkan kurang</string>
+    <string name="community_spoiler_hide">Sembunyikan</string>
+    <string name="community_show_reply_preview">Tunjukkan pratonton balasan</string>
+    <string name="community_open_thread_to_read">Buka bebenang untuk membaca</string>
+    <string name="community_comment_deleted_snackbar">Komen dipadamkan</string>
+    <string name="community_comment_delete_failed">Tidak dapat memadamkan komen. Cuba lagi.</string>
+    <string name="community_comment_not_found">Komen ini tidak ditemui dalam bebenang.</string>
+    <string name="community_offline_banner">Anda di luar talian. Memaparkan komen disimpan.</string>
+    <string name="community_offline_thread_unavailable">Anda di luar talian. Sambung semula untuk membuka bebenang ini.</string>
+    <string name="community_empty_all_title">Perbualan anda akan dipaparkan di sini</string>
+    <string name="community_empty_all_body">Peranti ini kini menyimpan komen dan balasan anda. Komen lama boleh muncul apabila anda melawati semula bebenangnya.</string>
+    <string name="community_empty_posted_title">Belum ada komen disimpan</string>
+    <string name="community_empty_posted_body">Komen dan balasan yang anda hantar akan dipaparkan di sini.</string>
+    <string name="community_empty_replies_title">Belum ada balasan</string>
+    <string name="community_empty_replies_body">Apabila seseorang membalas anda, mesej mereka akan dipaparkan di sini.</string>
+    <string name="community_back_to_library">Kembali ke pustaka</string>
+    <plurals name="community_my_comments_unread_desc">
+        <item quantity="one">Komen saya, %1$d balasan belum dibaca</item>
+        <item quantity="other">Komen saya, %1$d balasan belum dibaca</item>
+    </plurals>
+    <plurals name="community_replies_segment_unread_desc">
+        <item quantity="one">Balasan, %1$d belum dibaca</item>
+        <item quantity="other">Balasan, %1$d belum dibaca</item>
+    </plurals>
 </resources>

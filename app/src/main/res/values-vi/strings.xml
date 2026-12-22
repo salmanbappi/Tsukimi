@@ -8,7 +8,7 @@
     <string name="chapters">Chương</string>
     <string name="list">Danh sách</string>
     <string name="settings">Cài đặt</string>
-    <string name="remote_sources">Nguồn truyện</string>
+    <string name="remote_sources">Nguồn</string>
     <string name="list_mode">Chế độ hiển thị</string>
     <string name="chapter_d_of_d">Chương %1$d / %2$d</string>
     <string name="close">Đóng</string>
@@ -78,7 +78,7 @@
     <string name="track_sources">Kiểm tra tập / chương truyện mới</string>
     <string name="dont_check">Không kiểm tra</string>
     <string name="enter_password">Nhập mật khẩu</string>
-    <string name="protect_application_summary">Hỏi mật khẩu khi khởi động Tsukimi</string>
+    <string name="protect_application_summary">Hỏi mật khẩu khi khởi động Kotatsu</string>
     <string name="repeat_password">Nhập lại mật khẩu</string>
     <string name="about">Giới thiệu</string>
     <string name="app_version">Phiên bản %s</string>
@@ -153,7 +153,7 @@
     <string name="no_bookmarks_yet">Chưa có đánh dấu nào</string>
     <string name="categories_delete_confirm">Bạn có chắc muốn xoá danh mục yêu thích đã chọn không? \nToàn bộ truyện trong mục sẽ bị mất và không thể khôi phục.</string>
     <string name="bookmarks_removed">Đã xóa dấu trang</string>
-    <string name="no_manga_sources">Không có nguồn truyện nào</string>
+    <string name="no_manga_sources">Không có nguồn</string>
     <string name="exit_confirmation">Xác nhận thoát</string>
     <string name="reorder">Sắp xếp lại</string>
     <string name="explore">Khám phá</string>
@@ -284,7 +284,7 @@
     <string name="last_2_hours">2 giờ qua</string>
     <string name="history_cleared">Lịch sử đã được xoá</string>
     <string name="no_bookmarks_summary">Bạn có thể tạo đánh dấu khi đang đọc truyện</string>
-    <string name="no_manga_sources_text">Bật các nguồn truyện để đọc truyện trực tuyến</string>
+    <string name="no_manga_sources_text">Bật nguồn để đọc manga, tiểu thuyết và sách trực tuyến</string>
     <string name="random">Ngẫu nhiên</string>
     <string name="status_re_reading">Đọc lại</string>
     <string name="no_chapters">Không có chương nào</string>
@@ -404,9 +404,9 @@
     <string name="local_manga_directories">Thư mục truyện tên thiết bị</string>
     <string name="pick_custom_directory">Chọn thư mục tuỳ chỉnh</string>
     <string name="reader_info_pattern">Chương %1$d/%2$d - Trang %3$d/%4$d</string>
-    <string name="memory_usage_pattern">%1$s - %2$s</string>
+    <string name="memory_usage_pattern">%s - %s</string>
     <string name="web_view_unavailable">WebView hiện không có sẵn: Kiểm tra xem ứng dụng WebView được cài chưa</string>
-    <string name="manga_error_description_pattern">Chi tiết lỗi: &lt;br&gt;&lt;tt&gt;%1$s&lt;/tt&gt;&lt;br&gt;&lt;br&gt;1. Hãy thử &lt;a href=%2$s&gt;mở manga trong trình duyệt web&lt;/a&gt; để đảm bảo rằng manga này có trong nguồn&lt;br&gt;2. Hãy chắc chắn rằng bạn đang dùng &lt;a href=tsukimi://about&gt;bản mới nhất của Tsukimi&lt;/a&gt;&lt;br&gt;3. Nếu đã đáp ứng các yêu cầu trên, gửi báo cáo lỗi lên nhà phát triển.</string>
+    <string name="manga_error_description_pattern">Chi tiết lỗi: &lt;br&gt;&lt;tt&gt;%1$s&lt;/tt&gt;&lt;br&gt;&lt;br&gt;1. Hãy thử &lt;a href=%2$s&gt;mở manga trong trình duyệt web&lt;/a&gt; để đảm bảo rằng manga này có trong nguồn&lt;br&gt;2. Hãy chắc chắn rằng bạn đang dùng &lt;a href=kotatsu://about&gt;bản mới nhất của Kotatsu&lt;/a&gt;&lt;br&gt;3. Nếu đã đáp ứng các yêu cầu trên, gửi báo cáo lỗi lên nhà phát triển.</string>
     <string name="text_history_holder_secondary">Tìm truyện để đọc trong phần «Khám phá»</string>
     <string name="this_month">Tháng này</string>
     <string name="tracker_wifi_only_summary">Không kiểm tra các chương mới bằng kết nối mạng có đo lường</string>
@@ -441,7 +441,7 @@
     <string name="vertical">Hướng dọc</string>
     <string name="chapters_grid_view">Chế độ xem lưới</string>
     <string name="remove_completed">Xoá hoàn tất</string>
-    <string name="search_hint">Nhập tên manga, thể loại hoặc tên nguồn</string>
+    <string name="search_hint">Nhập tên, thể loại, loại hoặc nguồn</string>
     <string name="clear_network_cache">Xoá cache (Cache của mạng)</string>
     <string name="type">Thể loại</string>
     <string name="suggest_new_sources">Gợi ý nguồn mới sau khi cập nhật ứng dụng</string>
@@ -582,7 +582,7 @@
     <string name="progress">Tiến trình</string>
     <string name="order_added">Đã thêm</string>
     <string name="frequency_once_per_month">Một lần mỗi tháng</string>
-    <string name="no_manga_sources_found">Không tìm được yêu cầu của bạn từ bất kì nguồn manga nào</string>
+    <string name="no_manga_sources_found">Không tìm thấy nguồn khả dụng nào theo truy vấn của bạn</string>
     <string name="skip">Bỏ qua</string>
     <string name="apply">Áp dụng</string>
     <string name="genres_exclude">Ngoại trừ các thể loại</string>
@@ -599,7 +599,7 @@
     <string name="split_by_translations_summary">Hiển thị chương với các bản dịch tách riêng ra, không gộp lại thành một danh sách</string>
     <string name="order_oldest">Cũ nhất</string>
     <string name="unread">Chưa đọc</string>
-    <string name="unsupported_backup_message">Vui lòng chọn một tệp sao lưu Tsukimi / Tsukimi hợp lệ</string>
+    <string name="unsupported_backup_message">Vui lòng chọn một tệp sao lưu Kotatsu hợp lệ</string>
     <string name="remaining_time_pattern">Còn %1$s %2$s</string>
     <string name="fix">Sửa lỗi</string>
     <string name="missing_storage_permission">Không có quyền để truy cập manga trên bộ nhớ ngoài</string>
@@ -655,7 +655,7 @@
     <string name="chapters_read">Chương đã đọc</string>
     <string name="chapters_left">Chương còn lại</string>
     <string name="external_source">Nguồn / Plugin bên ngoài</string>
-    <string name="plugin_incompatible">Plugin bị lỗi hoặc không phù hợp. Hãy đảm bảo rằng bạn đang sử dụng phiên bản mới nhất của Tsukimi hoặc của Plugin đó</string>
+    <string name="plugin_incompatible">Plugin bị lỗi hoặc không phù hợp. Hãy đảm bảo rằng bạn đang sử dụng phiên bản mới nhất của Kotatsu hoặc của Plugin đó</string>
     <string name="text_empty_holder_secondary_filtered">Không có bộ truyện nào phù hợp với bộ lọc của bạn ở đây ¯\\_(ツ)_/¯</string>
     <string name="connection_ok">Kết nối rất OK ¯\\_(ツ)_/¯</string>
     <string name="invalid_proxy_configuration">Cài đặt Proxy này của bạn không hợp lệ</string>
@@ -718,7 +718,7 @@
     <string name="content_type_artist_cg">Họa sĩ CG</string>
     <string name="source_code">Mã nguồn</string>
     <string name="user_manual">Hướng dẫn sử dụng</string>
-    <string name="telegram_group">Nhóm Telegram</string>
+    <string name="telegram_group">Nhóm Discord</string>
     <string name="debug">Gỡ lỗi</string>
     <string name="error_image_format">Định dạng hình ảnh không được hỗ trợ: %s</string>
     <string name="save_manga">Lưu manga</string>
@@ -739,7 +739,7 @@
     <string name="portrait">Dọc</string>
     <string name="landscape">Ngang</string>
     <string name="screen_orientation">Xoay hướng màn hình</string>
-    <string name="plugin_incompatible_with_cause">Lỗi Plugin: %s\nHãy đảm bảo rằng bạn đang sử dụng phiên bản mới nhất của Tsukimi / Đã cập nhật Plugin đó</string>
+    <string name="plugin_incompatible_with_cause">Lỗi Plugin: %s\nHãy đảm bảo rằng bạn đang sử dụng phiên bản mới nhất của Kotatsu / Đã cập nhật Plugin đó</string>
     <string name="error_not_image">Định dạng không hợp lệ: Hình ảnh nhận được là %s</string>
     <string name="max_backups_count">Tối đa số lượng các bản sao lưu</string>
     <string name="access_denied_403">Truy cập bị từ chối (Lỗi 403)</string>
@@ -765,7 +765,7 @@
     <string name="telegram_chat_id_summary">Nhập Chat ID từ Telegram của bạn, nơi mà Bot sẽ gửi bản sao lưu dữ liệu của ứng dụng cho bạn</string>
     <string name="test_connection">Kiểm tra kết nối</string>
     <string name="send_backups_telegram">Gửi bản sao lưu dữ liệu vào Telegram</string>
-    <string name="open_telegram_bot_summary">Ấn vào đây để mở đoạn Chat với Tsukimi Backup Bot (cần cài đặt Telegram)</string>
+    <string name="open_telegram_bot_summary">Ấn vào đây để mở đoạn Chat với Kotatsu Backup Bot (cần cài đặt Telegram)</string>
     <string name="clear_database">Xóa database</string>
     <string name="clear_database_summary">Xoá thông tin dữ liệu về manga chưa từng được sử dụng (cache)</string>
     <string name="all_sources_enabled">Toàn bộ nguồn đọc đã được bật</string>
@@ -786,14 +786,14 @@
     <string name="disable_captcha_notifications">Tắt thông báo về Captcha</string>
     <string name="disable_captcha_notifications_summary">Bạn sẽ không nhận được thông báo về việc giải CAPTCHA cho nguồn này nhưng điều này cũng có thể dẫn đến việc phá vỡ quá trình hoạt động nền đối với nguồn này (như kiểm tra chương / tập truyện mới, đưa ra gợi ý,...)</string>
     <string name="error_details">Chi tiết lỗi</string>
-    <string name="error_disclaimer_report">Bạn có thể báo cáo lỗi cho các nhà phát triển của Tsukimi. Nó sẽ rất hữu ích để các nhà phát triển có thể tìm ra và xử lý lỗi đó ở các phiên bản kế tiếp.</string>
-    <string name="error_disclaimer_app_outdated">Có vẻ như bạn đang sử dụng một phiên bản \"siêu cấp cổ đại\" của Tsukimi. Hãy cập nhật / cài đặt phiên bản mới nhất để nhận được các bản vá lỗi cho Tsukimi.</string>
+    <string name="error_disclaimer_report">Bạn có thể báo cáo lỗi cho các nhà phát triển của Kotatsu. Nó sẽ rất hữu ích để các nhà phát triển có thể tìm ra và xử lý lỗi đó ở các phiên bản kế tiếp.</string>
+    <string name="error_disclaimer_app_outdated">Có vẻ như bạn đang sử dụng một phiên bản \"siêu cấp cổ đại\" của Kotatsu. Hãy cập nhật / cài đặt phiên bản mới nhất để nhận được các bản vá lỗi cho Kotatsu.</string>
     <string name="error_disclaimer_manga">Hãy đảm bảo rằng truyện này vẫn xuất hiện ở nguồn đọc đó bằng cách tìm và mở nó trên trình duyệt Web của bạn ¯\\_(ツ)_/¯.</string>
     <string name="search_disabled_sources">Tìm kiếm với những nguồn đang bị vô hiệu hóa</string>
     <string name="chapter_volume_number">Vol %1$s Chương %2$s</string>
     <string name="chapter_number">Chương %s</string>
     <string name="unnamed_chapter">Chương không có tên</string>
-    <string name="link_to_manga_in_app">Liên kết manga trên Tsukimi</string>
+    <string name="link_to_manga_in_app">Liên kết manga trên Kotatsu</string>
     <string name="link_to_manga_on_s">Liên kết manga với nguồn %s</string>
     <string name="clear_browser_data">Xóa dữ liệu của trình duyệt</string>
     <string name="clear_browser_data_summary">Điều này sẽ xóa những dữ liệu như cache và cookies. Lưu ý: Xác thực (đăng nhập) đối với nguồn đọc có thể sẽ không còn hợp lệ nữa</string>
@@ -802,8 +802,6 @@
     <string name="include_disabled_sources">Bao gồm các nguồn đã bị vô hiệu hoá</string>
     <string name="suggestions_disabled_sources_summary">Hiện gợi ý từ tất cả các nguồn đọc, bao gồm cả những nguồn đã bị vô hiệu hoá</string>
     <string name="nsfw_16">16+</string>
-    <string name="tags_warnings">Highlight những thể loại không an toàn</string>
-    <string name="tags_warnings_summary">Highlight những thể loại mà nó không thực sự phù hợp với hầu hết người đọc (mọi lứa tuổi)</string>
     <string name="manga_override_hint">Những thay đổi này sẽ ảnh hưởng đến cách bạn trang trí / trình bày truyện trong ứng dụng</string>
     <string name="pick_manga_page">Chọn trang có trong manga làm ảnh bìa của truyện</string>
     <string name="change_cover">Sửa ảnh bìa truyện</string>
@@ -821,8 +819,6 @@
     <string name="changelog_summary">Xem lại các bản ghi về các tính năng đã được sửa đổi / thêm vào trong các phiên bản trước đây</string>
     <string name="expand">Mở rộng</string>
     <string name="collapse">Thu gọn</string>
-    <string name="adblock">Chặn quảng cáo trong trình duyệt (Webview)</string>
-    <string name="adblock_summary">Chặn những quảng cáo xuất hiện trong trình duyệt Webview của hệ thống khi duyệt (Beta)</string>
     <string name="collapse_long_description">Thu gọn đoạn mô tả dài</string>
     <string name="creating_backup">Sao lưu dữ liệu</string>
     <string name="share_backup">Chia sẻ dữ liệu đã sao lưu</string>
@@ -842,11 +838,11 @@
     <string name="discord_rpc">Tích hợp Discord Rich Presence (Discord RPC)</string>
     <string name="discord_token">Token của Discord</string>
     <string name="discord_token_summary">Nhập Token vào để kích hoạt Discord Rich Presence</string>
-    <string name="discord_token_description">Nhập Token do Discord gán hoặc %s tại đây để Tsukimi tự động trích xuất Token của bạn từ trình duyệt</string>
+    <string name="discord_token_description">Nhập Token do Discord gán hoặc %s tại đây để Kotatsu tự động trích xuất Token của bạn từ trình duyệt</string>
     <string name="discord_token_hint">Dán Token của bạn tại đây</string>
     <string name="discord_rpc_summary">Hiển thị tiến trình đọc truyện của bạn trên Discord</string>
     <string name="obtain">Đã nhận được</string>
-    <string name="discord_rpc_description">Đang đọc trên Tsukimi - Ứng dụng đọc truyện mã nguồn mở miễn phí</string>
+    <string name="discord_rpc_description">Đang đọc trên Kotatsu - Ứng dụng đọc truyện mã nguồn mở miễn phí</string>
     <string name="reading_s">Hiện đang đọc: %s</string>
     <string name="read_on_s">Đọc trên %s</string>
     <string name="rpc_skip_nsfw_summary">Không tự động kích hoạt Discord Rich Presence đối với truyện người lớn</string>
@@ -880,6 +876,235 @@
     <string name="source_broken_warning">Nguồn đọc này đã được gắn là \"Không còn sử dụng được\". Một vài tính năng có thể sẽ không hoạt động</string>
     <string name="frequency_every_6_hours">6 tiếng một lần</string>
     <string name="download_default_directory">Đường dẫn mặc định để tải truyện về thiết bị</string>
-    <string name="private_app_directory_warning">Đường dẫn này với tất cả dữ liệu của ứng dụng sẽ bị xóa nếu bạn gỡ ứng dụng Tsukimi</string>
+    <string name="private_app_directory_warning">Đường dẫn này với tất cả dữ liệu của ứng dụng sẽ bị xóa nếu bạn gỡ ứng dụng Kotatsu</string>
     <string name="available_pattern">Hiện có sẵn %1$s</string>
+
+    <string name="manage_downloaded_content">Quản lý nội dung đã tải xuống</string>
+    <string name="manage_downloaded_content_summary">Duyệt, sắp xếp và dọn dẹp manga, sách và tiểu thuyết đã tải xuống</string>
+    <string name="manage_downloads_scanning">Đang quét nội dung đã tải xuống…</string>
+    <string name="manage_downloads_empty_title">Không có nội dung đã tải xuống</string>
+    <string name="manage_downloads_empty_summary">Manga, sách và tiểu thuyết đã tải xuống sẽ xuất hiện tại đây để bạn biết mục nào đang chiếm dung lượng và giải phóng bộ nhớ.</string>
+    <string name="manage_downloads_hero_label">Đã tải xuống trên thiết bị này</string>
+    <string name="manage_downloads_type_manga">Manga</string>
+    <string name="manage_downloads_type_books">Sách &amp; tiểu thuyết</string>
+    <string name="manage_downloads_type_novel">Tiểu thuyết</string>
+    <string name="manage_downloads_type_book">Sách</string>
+    <string name="manage_downloads_type_book_format">Sách %1$s</string>
+    <string name="manage_downloads_storage_split">Dung lượng do manga và sách &amp; tiểu thuyết sử dụng</string>
+    <string name="manage_downloads_clean_read">Dọn các chương đã đọc</string>
+    <string name="manage_downloads_clean_read_parts">Dọn các chương &amp; phần đã đọc</string>
+    <string name="manage_downloads_delete_all">Xoá tất cả</string>
+    <string name="manage_downloads_search_hint">Tìm trong mục tải xuống</string>
+    <string name="manage_downloads_filter_all">Tất cả</string>
+    <string name="manage_downloads_sort_oldest">Cũ nhất trước</string>
+    <string name="manage_downloads_sort_largest">Lớn nhất</string>
+    <string name="manage_downloads_sort_title">A–Z</string>
+    <string name="manage_downloads_select">Chọn</string>
+    <string name="manage_downloads_select_all">Chọn tất cả</string>
+    <string name="manage_downloads_deselect_all">Bỏ chọn tất cả</string>
+    <string name="manage_downloads_select_item">Chọn %1$s</string>
+    <string name="manage_downloads_delete_item">Xoá %1$s</string>
+    <string name="manage_downloads_no_match_title">Không có mục tải xuống phù hợp</string>
+    <string name="manage_downloads_no_match_summary">Hãy thử từ khoá hoặc loại khác.</string>
+    <string name="manage_downloads_show_everything">Hiển thị tất cả mục tải xuống</string>
+    <string name="manage_downloads_full_book_file">Tệp sách đầy đủ</string>
+    <string name="manage_downloads_read_suffix">%1$s · đã đọc %2$d</string>
+    <string name="manage_downloads_manage_chapters">Quản lý chương</string>
+    <string name="manage_downloads_manage_parts">Quản lý phần</string>
+    <string name="manage_downloads_show_book_file">Hiển thị tệp sách</string>
+    <string name="manage_downloads_to_free">Sẽ giải phóng %1$s</string>
+    <string name="manage_downloads_clear_selection">Xoá lựa chọn</string>
+    <string name="manage_downloads_delete_manga_title">Xoá manga?</string>
+    <string name="manage_downloads_delete_novel_title">Xoá tiểu thuyết?</string>
+    <string name="manage_downloads_delete_book_title">Xoá sách?</string>
+    <string name="manage_downloads_delete_item_message">“%1$s” sẽ bị xoá khỏi thiết bị này, giải phóng %2$s. Không thể hoàn tác thao tác này.</string>
+    <string name="manage_downloads_delete_all_title">Xoá tất cả mục tải xuống?</string>
+    <string name="manage_downloads_delete_all_manga_title">Xoá tất cả manga đã tải xuống?</string>
+    <string name="manage_downloads_delete_all_books_title">Xoá tất cả sách &amp; tiểu thuyết đã tải xuống?</string>
+    <string name="manage_downloads_select_read">Chọn mục đã đọc</string>
+    <string name="manage_downloads_oldest_half">Nửa cũ nhất</string>
+    <string name="manage_downloads_selected_of">Đã chọn %1$d / %2$d</string>
+    <string name="manage_downloads_no_chapters">Không tìm thấy chương riêng lẻ trong mục tải xuống này.</string>
+    <string name="manage_downloads_no_parts">Không tìm thấy phần riêng lẻ trong mục tải xuống này.</string>
+    <string name="manage_downloads_single_file_summary">Cuốn sách này được lưu dưới dạng một tệp duy nhất nên chỉ có thể xoá toàn bộ.</string>
+    <string name="manage_downloads_delete_entire_manga">Xoá toàn bộ manga</string>
+    <string name="manage_downloads_delete_entire_novel">Xoá toàn bộ tiểu thuyết</string>
+    <string name="manage_downloads_pick_chapters">Chọn chương để xoá</string>
+    <string name="manage_downloads_pick_parts">Chọn phần để xoá</string>
+    <string name="manage_downloads_deleting">Đang xoá…</string>
+    <string name="manage_downloads_delete_failed">Không thể xoá các mục tải xuống đã chọn</string>
+    <string name="manage_downloads_deleted_item">Đã xoá “%1$s” · giải phóng %2$s</string>
+    <string name="manage_downloads_delete_item_failed">Không thể xoá “%1$s”</string>
+    <string name="manage_downloads_nothing_to_clean">Không có mục đã đọc nào để dọn dẹp</string>
+    <string name="manage_downloads_clean_failed">Không thể dọn các chương đã đọc</string>
+    <string name="manage_downloads_delete_chapters_failed">Không thể xoá các chương đã chọn</string>
+    <string name="manage_downloads_delete_parts_failed">Không thể xoá các phần đã chọn</string>
+    <string name="book_parts">Các phần</string>
+    <string name="book_format">Sách</string>
+    <string name="single_book_file">Toàn bộ sách</string>
+    <string name="part_d_of_d">Phần %1$d / %2$d</string>
+    <string name="no_book_parts">Không có phần nào</string>
+    <string name="book_parts_all">Tất cả các phần</string>
+    <string name="delete_book">Xoá sách</string>
+    <string name="save_book">Lưu sách / tiểu thuyết</string>
+    <string name="saved_book">Sách đã lưu</string>
+    <string name="this_book">Cuốn sách này</string>
+    <string name="download_option_whole_book">Toàn bộ sách / tiểu thuyết</string>
+    <string name="download_option_all_parts">Tất cả các phần (%s)</string>
+    <string name="book_parts_selection_hint">Nhấn giữ một phần trong danh sách để chọn các phần cụ thể cần tải xuống</string>
+    <string name="delete_read_parts">Xoá các phần đã đọc</string>
+    <string name="no_parts_deleted">Không có phần nào bị xoá</string>
+    <string name="parts_will_removed_background">Các phần đã chọn sẽ bị xoá dưới nền</string>
+    <plurals name="manage_downloads_item_count">
+        <item quantity="one">%1$d mục tải xuống</item>
+        <item quantity="other">%1$d mục tải xuống</item>
+    </plurals>
+    <plurals name="manage_downloads_selected_count">
+        <item quantity="one">Đã chọn %1$d</item>
+        <item quantity="other">Đã chọn %1$d</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_manga_count_title">
+        <item quantity="one">Xoá %1$d manga?</item>
+        <item quantity="other">Xoá %1$d manga?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_books_count_title">
+        <item quantity="one">Xoá %1$d sách hoặc tiểu thuyết?</item>
+        <item quantity="other">Xoá %1$d sách &amp; tiểu thuyết?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_mixed_count_title">
+        <item quantity="one">Xoá %1$d mục tải xuống?</item>
+        <item quantity="other">Xoá %1$d mục tải xuống?</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_message">
+        <item quantity="one">%1$d mục tải xuống sẽ bị xoá khỏi thiết bị này, giải phóng %2$s. Không thể hoàn tác thao tác này.</item>
+        <item quantity="other">%1$d mục tải xuống sẽ bị xoá khỏi thiết bị này, giải phóng %2$s. Không thể hoàn tác thao tác này.</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_chapters">
+        <item quantity="one">Xoá %1$d chương</item>
+        <item quantity="other">Xoá %1$d chương</item>
+    </plurals>
+    <plurals name="manage_downloads_delete_parts">
+        <item quantity="one">Xoá %1$d phần</item>
+        <item quantity="other">Xoá %1$d phần</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_manga">
+        <item quantity="one">Đã xoá %1$d manga · giải phóng %2$s</item>
+        <item quantity="other">Đã xoá %1$d manga · giải phóng %2$s</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_books">
+        <item quantity="one">Đã xoá %1$d sách hoặc tiểu thuyết · giải phóng %2$s</item>
+        <item quantity="other">Đã xoá %1$d sách &amp; tiểu thuyết · giải phóng %2$s</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_mixed">
+        <item quantity="one">Đã xoá %1$d mục tải xuống · giải phóng %2$s</item>
+        <item quantity="other">Đã xoá %1$d mục tải xuống · giải phóng %2$s</item>
+    </plurals>
+    <plurals name="manage_downloads_some_failed">
+        <item quantity="one">Không thể xoá %1$d mục</item>
+        <item quantity="other">Không thể xoá %1$d mục</item>
+    </plurals>
+    <plurals name="manage_downloads_cleaned_chapters">
+        <item quantity="one">Đã dọn %1$d chương đã đọc</item>
+        <item quantity="other">Đã dọn %1$d chương đã đọc</item>
+    </plurals>
+    <plurals name="manage_downloads_cleaned_chapters_parts">
+        <item quantity="one">Đã dọn %1$d chương hoặc phần đã đọc</item>
+        <item quantity="other">Đã dọn %1$d chương &amp; phần đã đọc</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_chapters">
+        <item quantity="one">Đã xoá %1$d chương · giải phóng %2$s</item>
+        <item quantity="other">Đã xoá %1$d chương · giải phóng %2$s</item>
+    </plurals>
+    <plurals name="manage_downloads_deleted_parts">
+        <item quantity="one">Đã xoá %1$d phần · giải phóng %2$s</item>
+        <item quantity="other">Đã xoá %1$d phần · giải phóng %2$s</item>
+    </plurals>
+    <plurals name="book_parts">
+        <item quantity="one">%1$d phần</item>
+        <item quantity="other">%1$d phần</item>
+    </plurals>
+
+    <string name="community_avatar">Ảnh đại diện</string>
+    <string name="community_avatar_summary">Tùy chỉnh ảnh đại diện của bạn trong bình luận</string>
+    <string name="community_avatar_pending">Đã lưu trên thiết bị này — sẽ tự động đồng bộ khi máy chủ sẵn sàng</string>
+    <string name="community_avatar_pending_summary">%1$s — đang chờ đồng bộ</string>
+    <string name="community_avatar_title">Ảnh đại diện</string>
+    <string name="community_avatar_onboarding_title">Chọn ảnh đại diện của bạn</string>
+    <string name="community_avatar_onboarding_body">Tùy chỉnh ảnh đại diện hiển thị cạnh bình luận của bạn. Bạn có thể đổi bất cứ lúc nào trong cài đặt Cộng đồng.</string>
+    <string name="community_avatar_prompt_title">Mới: Ảnh đại diện tùy chỉnh</string>
+    <string name="community_avatar_prompt_body">Cá nhân hóa diện mạo của bạn trong bình luận cộng đồng với Kototoro, mèo, nhân vật giả tưởng và linh thú.</string>
+    <string name="community_avatar_shuffle">Ngẫu nhiên</string>
+    <string name="community_avatar_presets">Mẫu sẵn</string>
+    <string name="community_avatar_preview_comment">Vừa đọc xong chương này!</string>
+    <string name="community_avatar_supporter_collection">Bộ sưu tập người ủng hộ</string>
+    <string name="community_avatar_supporter_colors">Màu dành cho người ủng hộ</string>
+    <string name="community_avatar_crown">Vương miện</string>
+    <string name="community_avatar_crown_off">Tắt</string>
+    <string name="community_avatar_crown_on">Vương miện đội đầu</string>
+    <string name="community_avatar_frame">Khung</string>
+    <string name="community_avatar_supporter_title">Một lời cảm ơn nhỏ dành cho người ủng hộ.</string>
+    <string name="community_avatar_supporter_body">Xem trước thoải mái, hoặc ủng hộ dự án để sử dụng ảnh đại diện này.</string>
+    <string name="community_avatar_use_free">Dùng bản miễn phí</string>
+    <string name="community_avatar_support_action">Ủng hộ dự án</string>
+    <string name="community_avatar_supporter_removed">Thiết kế này chỉ dành cho người ủng hộ. Ảnh đại diện miễn phí của bạn vẫn sẵn sàng để sử dụng.</string>
+    <string name="community_sponsor_perk">Như một lời cảm ơn nhỏ, người ủng hộ sẽ nhận được khung ảnh đại diện, vương miện, màu sắc và phụ kiện độc quyền.</string>
+    <string name="community_donation_reminder">Kotatsu-Redo hoàn toàn miễn phí và không có quảng cáo. Mọi khoản đóng góp đều dành cho dự án. Như một lời cảm ơn nhỏ, người ủng hộ có thể cá nhân hóa ảnh đại diện bằng các thiết kế độc quyền.</string>
+    <string name="opds_catalogues_short">OPDS</string>
+    <string name="tracked_series">Tất cả bộ đang theo dõi</string>
+    <string name="tracked_series_summary">Xem tất cả mục đã đồng bộ trên các trình theo dõi của bạn</string>
+    <string name="all">Tất cả</string>
+    <string name="books_and_novels">Sách &amp; tiểu thuyết</string>
+    <string name="comics_and_manga">Manga &amp; truyện tranh</string>
+    <string name="content_type_novels_plural">Tiểu thuyết</string>
+    <string name="content_type_books_plural">Sách</string>
+    <string name="sources_catalog_show_all_languages">Hiện tất cả ngôn ngữ</string>
+    <string name="opds_browse_online_sources">Duyệt nguồn sách &amp; tiểu thuyết trực tuyến</string>
+    <string name="cover_background_style">Kiểu nền ảnh bìa</string>
+    <string name="cover_bg_style_balanced_bleed">Tràn nền cân đối</string>
+    <string name="cover_bg_style_framed_glow">Khung phát sáng</string>
+    <string name="cover_bg_style_classic_header">Đầu trang cổ điển</string>
+    <string name="cover_background_blur">Độ mờ nền ảnh bìa</string>
+    <string name="cover_background_brightness">Độ sáng nền ảnh bìa</string>
+    <string name="cover_background_bottom_bleed">Tràn nền phần dưới</string>
+    <string name="cover_background_bottom_bleed_summary">Để sắc màu nhẹ từ ảnh bìa lan lên phía sau bảng dưới</string>
+    <string name="community_my_comments">Bình luận của tôi</string>
+    <string name="community_my_comments_overflow_unread">Bình luận của tôi · %1$d mới</string>
+    <string name="community_segment_posted">Đã đăng</string>
+    <string name="community_mark_all_replies_read">Đánh dấu tất cả phản hồi là đã đọc</string>
+    <string name="community_mark_as_read">Đánh dấu đã đọc</string>
+    <string name="community_all_caught_up">Đã xem hết</string>
+    <string name="community_author_you">Bạn</string>
+    <string name="community_your_reply">Phản hồi của bạn</string>
+    <string name="community_replied_to_you">Đã phản hồi bạn</string>
+    <string name="community_new_badge">Mới</string>
+    <string name="community_unread_reply_state">Phản hồi chưa đọc</string>
+    <string name="community_open_thread">Mở chuỗi bình luận</string>
+    <string name="community_unknown_series">Bộ không xác định</string>
+    <string name="community_chapter_short">Ch. %1$s</string>
+    <string name="community_chapter_generic">Chương</string>
+    <string name="community_show_more">Hiện thêm</string>
+    <string name="community_show_less">Thu gọn</string>
+    <string name="community_spoiler_hide">Ẩn</string>
+    <string name="community_show_reply_preview">Hiện xem trước phản hồi</string>
+    <string name="community_open_thread_to_read">Mở chuỗi bình luận để đọc</string>
+    <string name="community_comment_deleted_snackbar">Đã xóa bình luận</string>
+    <string name="community_comment_delete_failed">Không thể xóa bình luận. Hãy thử lại.</string>
+    <string name="community_comment_not_found">Không tìm thấy bình luận này trong chuỗi bình luận.</string>
+    <string name="community_offline_banner">Bạn đang ngoại tuyến. Đang hiển thị các bình luận đã lưu.</string>
+    <string name="community_offline_thread_unavailable">Bạn đang ngoại tuyến. Kết nối lại để mở chuỗi bình luận này.</string>
+    <string name="community_empty_all_title">Các cuộc trò chuyện của bạn sẽ xuất hiện tại đây</string>
+    <string name="community_empty_all_body">Thiết bị này hiện đã lưu các bình luận và phản hồi của bạn. Các bình luận cũ hơn có thể xuất hiện khi bạn truy cập lại chuỗi bình luận của chúng.</string>
+    <string name="community_empty_posted_title">Chưa có bình luận nào được lưu</string>
+    <string name="community_empty_posted_body">Các bình luận và phản hồi bạn đăng sẽ xuất hiện tại đây.</string>
+    <string name="community_empty_replies_title">Chưa có phản hồi nào</string>
+    <string name="community_empty_replies_body">Khi có ai đó phản hồi bạn, bạn sẽ thấy tin nhắn của họ tại đây.</string>
+    <string name="community_back_to_library">Quay lại thư viện</string>
+    <plurals name="community_my_comments_unread_desc">
+        <item quantity="one">Bình luận của tôi, %1$d phản hồi chưa đọc</item>
+        <item quantity="other">Bình luận của tôi, %1$d phản hồi chưa đọc</item>
+    </plurals>
+    <plurals name="community_replies_segment_unread_desc">
+        <item quantity="one">Phản hồi, %1$d chưa đọc</item>
+        <item quantity="other">Phản hồi, %1$d chưa đọc</item>
+    </plurals>
 </resources>

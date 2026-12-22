@@ -33,9 +33,12 @@ import okhttp3.OkHttpClient
 import org.koitharu.kotatsu.BuildConfig
 import org.koitharu.kotatsu.backups.domain.BackupObserver
 import org.koitharu.kotatsu.core.db.MangaDatabase
+import org.koitharu.kotatsu.core.exceptions.resolve.CaptchaAutoResolveCoordinator
 import org.koitharu.kotatsu.core.exceptions.resolve.CaptchaHandler
 import org.koitharu.kotatsu.core.image.AvifImageDecoder
 import org.koitharu.kotatsu.core.image.CbzFetcher
+import org.koitharu.kotatsu.core.image.PdfPageFetcher
+import org.koitharu.kotatsu.core.image.JxlImageDecoder
 import org.koitharu.kotatsu.core.image.MangaSourceHeaderInterceptor
 import org.koitharu.kotatsu.core.network.MangaHttpClient
 import org.koitharu.kotatsu.core.network.imageproxy.ImageProxyInterceptor
@@ -46,6 +49,7 @@ import org.koitharu.kotatsu.core.parser.favicon.FaviconFetcher
 import org.koitharu.kotatsu.core.prefs.AppSettings
 import org.koitharu.kotatsu.core.ui.image.CoilImageGetter
 import org.koitharu.kotatsu.core.ui.util.ActivityRecreationHandle
+import org.koitharu.kotatsu.core.ui.util.ForegroundActivityHolder
 import org.koitharu.kotatsu.core.util.AcraScreenLogger
 import org.koitharu.kotatsu.core.util.FileSize
 import org.koitharu.kotatsu.core.util.ext.connectivityManager
@@ -57,12 +61,14 @@ import org.koitharu.kotatsu.local.data.FaviconCache
 import org.koitharu.kotatsu.local.data.LocalStorageCache
 import org.koitharu.kotatsu.local.data.LocalStorageChanges
 import org.koitharu.kotatsu.local.data.PageCache
-import org.koitharu.kotatsu.local.data.ProcessedPageCache
 import org.koitharu.kotatsu.local.domain.model.LocalManga
 import org.koitharu.kotatsu.main.domain.CoverRestoreInterceptor
 import org.koitharu.kotatsu.main.ui.protect.AppProtectHelper
 import org.koitharu.kotatsu.main.ui.protect.ScreenshotPolicyHelper
 import org.koitharu.kotatsu.parsers.MangaLoaderContext
+import org.koitharu.kotatsu.reader.text.RemoteChapterCache
+import org.koitharu.kotatsu.reader.text.RemoteText
+import org.koitharu.kotatsu.scrobbling.discord.ui.DiscordAppStatus
 import org.koitharu.kotatsu.search.ui.MangaSuggestionsProvider
 import org.koitharu.kotatsu.sync.domain.SyncController
 import org.koitharu.kotatsu.widget.WidgetUpdater
@@ -108,6 +114,7 @@ interface AppModule {
 			faviconFetcherFactory: FaviconFetcher.Factory,
 			imageProxyInterceptor: ImageProxyInterceptor,
 			pageFetcherFactory: MangaPageFetcher.Factory,
+			pdfPageFetcherFactory: PdfPageFetcher.Factory,
 			coverRestoreInterceptor: CoverRestoreInterceptor,
 			networkStateProvider: Provider<NetworkState>,
 			captchaHandler: CaptchaHandler,
@@ -141,7 +148,9 @@ interface AppModule {
 					}
 					add(SvgDecoder.Factory())
 					add(CbzFetcher.Factory())
+					add(pdfPageFetcherFactory)
 					add(AvifImageDecoder.Factory())
+					add(JxlImageDecoder.Factory())
 					add(faviconFetcherFactory)
 					add(MangaPageKeyer())
 					add(pageFetcherFactory)
@@ -177,11 +186,17 @@ interface AppModule {
 			activityRecreationHandle: ActivityRecreationHandle,
 			acraScreenLogger: AcraScreenLogger,
 			screenshotPolicyHelper: ScreenshotPolicyHelper,
+			foregroundActivityHolder: ForegroundActivityHolder,
+			captchaAutoResolveCoordinator: CaptchaAutoResolveCoordinator,
+			discordAppStatus: DiscordAppStatus,
 		): Set<@JvmSuppressWildcards Application.ActivityLifecycleCallbacks> = arraySetOf(
 			appProtectHelper,
 			activityRecreationHandle,
 			acraScreenLogger,
 			screenshotPolicyHelper,
+			foregroundActivityHolder,
+			captchaAutoResolveCoordinator,
+			discordAppStatus,
 		)
 
 		@Provides
@@ -223,16 +238,22 @@ interface AppModule {
 			defaultSize = FileSize.MEGABYTES.convert(8, FileSize.BYTES),
 			minSize = FileSize.MEGABYTES.convert(2, FileSize.BYTES),
 		)
+
 		@Provides
 		@Singleton
-		@ProcessedPageCache
-		fun provideProcessedPageCache(
+		fun provideRemoteChapterCache(
 			@ApplicationContext context: Context,
-		) = LocalStorageCache(
-			context = context,
-			dir = CacheDir.PROCESSED_PAGES,
-			defaultSize = FileSize.MEGABYTES.convert(300, FileSize.BYTES),
-			minSize = FileSize.MEGABYTES.convert(50, FileSize.BYTES),
-		)
+			settings: AppSettings,
+		): RemoteChapterCache {
+			val dir = java.io.File(context.cacheDir, CacheDir.TEXT.dir)
+			return RemoteChapterCache(dir) { currentBytes ->
+				val probe = if (dir.exists()) dir else context.cacheDir
+				RemoteText.storagePercentBudget(
+					freeBytes = probe.usableSpace,
+					currentCacheBytes = currentBytes,
+					percent = settings.textCachePercent,
+				)
+			}
+		}
 	}
 }

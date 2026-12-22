@@ -11,14 +11,12 @@ import kotlin.experimental.and
 data class ChapterListItem(
 	val chapter: MangaChapter,
 	val flags: Byte,
-	val timeAgo: org.koitharu.kotatsu.core.ui.model.DateTimeAgo? = null,
-	val readPage: Int = -1,
-	val downloadProgress: Float = -1f,
 ) : ListModel {
 
 	private var cachedTitle: String? = null
 
 	var description: String? = null
+		private set
 		get() {
 			if (field != null) return field
 			field = buildDescription()
@@ -55,12 +53,6 @@ data class ChapterListItem(
 
 	val isGrid: Boolean
 		get() = hasFlag(FLAG_GRID)
-
-	val isDeletionConfirmation: Boolean
-		get() = hasFlag(FLAG_DELETION_CONFIRMATION)
-
-	val isUpscaled: Boolean
-		get() = hasFlag(FLAG_UPSCALED)
 
 	operator fun contains(query: String): Boolean = with(chapter) {
 		title?.contains(query, ignoreCase = true) == true
@@ -120,7 +112,5 @@ data class ChapterListItem(
 		const val FLAG_BOOKMARKED: Byte = 16
 		const val FLAG_DOWNLOADED: Byte = 32
 		const val FLAG_GRID: Byte = 64
-		const val FLAG_DELETION_CONFIRMATION: Byte = -128
-		const val FLAG_UPSCALED: Byte = 1
 	}
 }

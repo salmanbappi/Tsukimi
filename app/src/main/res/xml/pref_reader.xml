@@ -3,242 +3,411 @@
 	xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:app="http://schemas.android.com/apk/res-auto"
 	android:title="@string/reader_settings">
+	<PreferenceCategory android:title="@string/pages">
 
-	<ListPreference
-		android:entries="@array/reader_modes"
-		android:key="reader_mode"
-		android:title="@string/default_mode"
-		app:useSimpleSummaryProvider="true" />
+		<ListPreference
+			android:entries="@array/reader_modes"
+			android:icon="@drawable/ic_reader_ltr"
+			android:key="reader_mode"
+			android:title="@string/default_mode"
+			app:useSimpleSummaryProvider="true" />
 
-	<SwitchPreferenceCompat
-		android:defaultValue="true"
-		android:key="reader_mode_detect"
-		android:summary="@string/detect_reader_mode_summary"
-		android:title="@string/detect_reader_mode" />
+		<SwitchPreferenceCompat
+			android:defaultValue="true"
+			android:icon="@drawable/ic_auto_fix"
+			android:key="reader_mode_detect"
+			android:summary="@string/detect_reader_mode_summary"
+			android:title="@string/detect_reader_mode" />
 
-	<ListPreference
-		android:entries="@array/zoom_modes"
-		android:key="zoom_mode"
-		android:title="@string/scale_mode"
-		app:allowDividerAbove="true"
-		app:useSimpleSummaryProvider="true" />
+		<ListPreference
+			android:entries="@array/zoom_modes"
+			android:icon="@drawable/ic_zoom_in"
+			android:key="zoom_mode"
+			android:title="@string/scale_mode"
+			app:useSimpleSummaryProvider="true" />
 
-	<SwitchPreferenceCompat
-		android:defaultValue="false"
-		android:key="reader_zoom_buttons"
-		android:summary="@string/reader_zoom_buttons_summary"
-		android:title="@string/reader_zoom_buttons" />
+		<ListPreference
+			android:entries="@array/reader_animation"
+			android:icon="@drawable/ic_auto_fix"
+			android:key="reader_animation2"
+			android:title="@string/pages_animation"
+			app:useSimpleSummaryProvider="true" />
 
-	<SwitchPreferenceCompat
-		android:defaultValue="true"
-		android:key="webtoon_zoom"
-		android:summary="@string/webtoon_zoom_summary"
-		android:title="@string/webtoon_zoom" />
+		<MultiSelectListPreference
+			android:entries="@array/reader_crop"
+			android:entryValues="@array/values_reader_crop"
+			android:icon="@drawable/ic_crop"
+			android:key="reader_crop"
+			android:title="@string/crop_pages" />
 
-	<org.koitharu.kotatsu.settings.utils.SliderPreference
-		android:dependency="webtoon_zoom"
-		android:key="webtoon_zoom_out"
-		android:stepSize="10"
-		android:title="@string/default_webtoon_zoom_out"
-		android:valueFrom="0"
-		android:valueTo="50"
-		app:defaultValue="0"
-		app:tickVisible="true" />
-
-	<SwitchPreferenceCompat
-		android:defaultValue="false"
-		android:key="webtoon_gaps"
-		android:summary="@string/webtoon_gaps_summary"
-		android:title="@string/webtoon_gaps" />
-
-	<MultiSelectListPreference
-		android:entries="@array/reader_controls"
-		android:key="reader_controls"
-		android:title="@string/reader_controls_in_bottom_bar"
-		app:allowDividerAbove="true" />
-
-	<Preference
-		android:key="reader_tap_actions"
-		android:persistent="false"
-		android:summary="@string/reader_actions_summary"
-		android:title="@string/reader_actions" />
-
-	<SwitchPreferenceCompat
-		android:defaultValue="false"
-		android:key="reader_taps_ltr"
-		android:summary="@string/reader_control_ltr_summary"
-		android:title="@string/reader_control_ltr" />
-
-	<SwitchPreferenceCompat
-		android:defaultValue="false"
-		android:key="reader_volume_buttons"
-		android:summary="@string/switch_pages_volume_buttons_summary"
-		android:title="@string/switch_pages_volume_buttons" />
-
-	<SwitchPreferenceCompat
-		android:defaultValue="false"
-		android:key="reader_navigation_inverted"
-		android:summary="@string/reader_navigation_inverted_summary"
-		android:title="@string/reader_navigation_inverted" />
-
-	<ListPreference
-		android:entries="@array/reader_animation"
-		android:key="reader_animation2"
-		android:title="@string/pages_animation"
-		app:useSimpleSummaryProvider="true" />
-
-    <SwitchPreferenceCompat
-        android:defaultValue="false"
-        android:key="webtoon_pull_gesture"
-        android:summary="@string/enable_pull_gesture_summary"
-        android:title="@string/enable_pull_gesture_title" />
-
-	<SwitchPreferenceCompat
-		android:defaultValue="false"
-		android:key="enhanced_colors"
-		android:summary="@string/enhanced_colors_summary"
-		android:title="@string/enhanced_colors"
-		app:allowDividerAbove="true" />
-
-	<SwitchPreferenceCompat
-		android:defaultValue="false"
-		android:key="reader_optimize"
-		android:summary="@string/reader_optimize_summary"
-		android:title="@string/reader_optimize" />
-
-	<MultiSelectListPreference
-		android:entries="@array/reader_crop"
-		android:entryValues="@array/values_reader_crop"
-		android:key="reader_crop"
-		android:title="@string/crop_pages" />
-
-	<SwitchPreferenceCompat
-		android:defaultValue="true"
-		android:key="reader_fullscreen"
-		android:summary="@string/reader_fullscreen_summary"
-		android:title="@string/fullscreen_mode"
-		app:allowDividerAbove="true" />
-
-	<ListPreference
-		android:entries="@array/screen_orientations"
-		android:key="reader_orientation"
-		android:title="@string/screen_orientation"
-		app:useSimpleSummaryProvider="true" />
-
-	<SwitchPreferenceCompat
-		android:defaultValue="true"
-		android:key="reader_screen_on"
-		android:summary="@string/keep_screen_on_summary"
-		android:title="@string/keep_screen_on" />
-
-	<SwitchPreferenceCompat
-		android:defaultValue="false"
-		android:key="reader_multitask"
-		android:summary="@string/reader_multitask_summary"
-		android:title="@string/reader_multitask" />
-
-	<SwitchPreferenceCompat
-		android:defaultValue="false"
-		android:key="reader_zen_mode"
-		android:summary="@string/reader_zen_mode_summary"
-		android:title="@string/reader_zen_mode" />
-
-	<SwitchPreferenceCompat
-		android:defaultValue="true"
-		android:key="reader_haptics"
-		android:summary="@string/reader_haptics_summary"
-		android:title="@string/reader_haptics" />
-
-	<SwitchPreferenceCompat
-		android:defaultValue="true"
-		android:key="reader_bar"
-		android:summary="@string/reader_info_bar_summary"
-		android:title="@string/reader_info_bar"
-		app:allowDividerAbove="true" />
-
-	<PreferenceCategory
-		android:title="@string/ai_features"
-		app:allowDividerAbove="true">
+		<ListPreference
+			android:entries="@array/reader_backgrounds"
+			android:icon="@drawable/ic_appearance"
+			android:key="reader_background"
+			android:title="@string/background"
+			app:useSimpleSummaryProvider="true" />
 
 		<SwitchPreferenceCompat
 			android:defaultValue="false"
-			android:key="ai_upscale"
-			android:summary="@string/ai_upscaling_summary"
-			android:title="@string/ai_upscaling" />
+			android:icon="@drawable/ic_book_page"
+			android:key="pages_numbers"
+			android:summary="@string/show_pages_numbers_summary"
+			android:title="@string/show_pages_numbers" />
+
+	</PreferenceCategory>
+
+	<PreferenceCategory android:title="@string/webtoon">
+
+		<SwitchPreferenceCompat
+			android:defaultValue="true"
+			android:icon="@drawable/ic_reader_vertical"
+			android:key="webtoon_zoom"
+			android:summary="@string/webtoon_zoom_summary"
+			android:title="@string/webtoon_zoom" />
+
+		<org.koitharu.kotatsu.settings.utils.SliderPreference
+			android:dependency="webtoon_zoom"
+			android:icon="@drawable/ic_size_large"
+			android:key="webtoon_zoom_out"
+			android:stepSize="10"
+			android:title="@string/default_webtoon_zoom_out"
+			android:valueFrom="0"
+			android:valueTo="50"
+			app:defaultValue="0"
+			app:tickVisible="true" />
 
 		<SwitchPreferenceCompat
 			android:defaultValue="false"
-			android:key="ai_translation"
+			android:icon="@drawable/ic_split_horizontal"
+			android:key="webtoon_gaps"
+			android:summary="@string/webtoon_gaps_summary"
+			android:title="@string/webtoon_gaps" />
+
+		<SwitchPreferenceCompat
+			android:defaultValue="false"
+			android:icon="@drawable/ic_gesture_vertical"
+			android:key="webtoon_pull_gesture"
+			android:summary="@string/enable_pull_gesture_summary"
+			android:title="@string/enable_pull_gesture_title" />
+
+	</PreferenceCategory>
+
+	<PreferenceCategory android:title="@string/reader_group_controls">
+
+		<Preference
+			android:icon="@drawable/ic_tap_reorder"
+			android:key="reader_tap_actions"
+			android:persistent="false"
+			android:summary="@string/reader_actions_summary"
+			android:title="@string/reader_actions" />
+
+		<SwitchPreferenceCompat
+			android:defaultValue="false"
+			android:icon="@drawable/ic_reader_rtl"
+			android:key="reader_taps_ltr"
+			android:summary="@string/reader_control_ltr_summary"
+			android:title="@string/reader_control_ltr" />
+
+		<SwitchPreferenceCompat
+			android:defaultValue="false"
+			android:icon="@drawable/ic_gesture_vertical"
+			android:key="reader_volume_buttons"
+			android:summary="@string/switch_pages_volume_buttons_summary"
+			android:title="@string/switch_pages_volume_buttons" />
+
+		<SwitchPreferenceCompat
+			android:defaultValue="false"
+			android:icon="@drawable/ic_revert"
+			android:key="reader_navigation_inverted"
+			android:summary="@string/reader_navigation_inverted_summary"
+			android:title="@string/reader_navigation_inverted" />
+
+		<MultiSelectListPreference
+			android:entries="@array/reader_controls"
+			android:icon="@drawable/ic_tap"
+			android:key="reader_controls"
+			android:title="@string/reader_controls_in_bottom_bar" />
+
+		<SwitchPreferenceCompat
+			android:defaultValue="false"
+			android:icon="@drawable/ic_zoom_out"
+			android:key="reader_zoom_buttons"
+			android:summary="@string/reader_zoom_buttons_summary"
+			android:title="@string/reader_zoom_buttons" />
+
+	</PreferenceCategory>
+
+	<PreferenceCategory android:title="@string/reader_group_screen">
+
+		<SwitchPreferenceCompat
+			android:defaultValue="true"
+			android:icon="@drawable/ic_fullscreen"
+			android:key="reader_fullscreen"
+			android:summary="@string/reader_fullscreen_summary"
+			android:title="@string/fullscreen_mode" />
+
+		<ListPreference
+			android:entries="@array/screen_orientations"
+			android:icon="@drawable/ic_screen_rotation"
+			android:key="reader_orientation"
+			android:title="@string/screen_orientation"
+			app:useSimpleSummaryProvider="true" />
+
+		<SwitchPreferenceCompat
+			android:defaultValue="true"
+			android:icon="@drawable/ic_eye"
+			android:key="reader_screen_on"
+			android:summary="@string/keep_screen_on_summary"
+			android:title="@string/keep_screen_on" />
+
+		<SwitchPreferenceCompat
+			android:defaultValue="true"
+			android:icon="@drawable/ic_info_outline"
+			android:key="reader_bar"
+			android:summary="@string/reader_info_bar_summary"
+			android:title="@string/reader_info_bar" />
+
+		<SwitchPreferenceCompat
+			android:defaultValue="true"
+			android:dependency="reader_bar"
+			android:icon="@drawable/ic_eye_off"
+			android:key="reader_bar_transparent"
+			android:title="@string/reader_info_bar_transparent" />
+
+		<SwitchPreferenceCompat
+			android:defaultValue="true"
+			android:icon="@drawable/ic_notification"
+			android:key="reader_chapter_toast"
+			android:summary="@string/reader_chapter_toast_summary"
+			android:title="@string/reader_chapter_toast" />
+
+	</PreferenceCategory>
+
+	<PreferenceCategory android:title="@string/hidden_images">
+
+		<SwitchPreferenceCompat
+			android:defaultValue="true"
+			android:icon="@drawable/ic_delete"
+			android:key="reader_erase_gesture"
+			android:summary="@string/erase_gesture_summary"
+			android:title="@string/erase_gesture" />
+
+		<Preference
+			android:icon="@drawable/ic_info_outline"
+			android:key="erase_tutorial"
+			android:persistent="false"
+			android:summary="@string/erase_tutorial_again_summary"
+			android:title="@string/erase_tutorial_again" />
+
+		<PreferenceScreen
+			android:fragment="org.koitharu.kotatsu.reader.ui.erase.HiddenImagesFragment"
+			android:icon="@drawable/ic_eye_off"
+			android:key="hidden_images"
+			android:summary="@string/hidden_images_summary"
+			android:title="@string/hidden_images" />
+
+	</PreferenceCategory>
+
+	<PreferenceCategory android:title="@string/ai_translation">
+
+		<SwitchPreferenceCompat
+			android:defaultValue="false"
+			android:icon="@drawable/ic_text_translate"
+			android:key="ai_translation_enabled"
 			android:summary="@string/ai_translation_summary"
 			android:title="@string/ai_translation" />
 
 		<SwitchPreferenceCompat
 			android:defaultValue="false"
-			android:dependency="ai_translation"
-			android:key="ai_auto_translation"
-			android:summary="@string/auto_ai_translation_summary"
-			android:title="@string/auto_ai_translation" />
-
-		<SwitchPreferenceCompat
-			android:defaultValue="false"
-			android:dependency="ai_translation"
-			android:key="ai_seamless_translation"
-			android:summary="@string/ai_translation_seamless_summary"
-			android:title="@string/ai_translation_seamless" />
+			android:dependency="ai_translation_enabled"
+			android:icon="@drawable/ic_text_translate"
+			android:key="ai_auto_translate"
+			android:summary="@string/ai_auto_translate_summary"
+			android:title="@string/ai_auto_translate" />
 
 		<ListPreference
-			android:dependency="ai_translation"
-			android:entries="@array/ai_translation_engines"
-			android:entryValues="@array/values_ai_translation_engines"
+			android:defaultValue="ML_KIT"
+			android:dependency="ai_translation_enabled"
+			android:entries="@array/ai_engine_entries"
+			android:entryValues="@array/ai_engine_values"
+			android:icon="@drawable/ic_text_translate"
 			android:key="ai_translation_engine"
-			android:title="@string/ai_translation_engine"
+			android:title="@string/ai_engine"
 			app:useSimpleSummaryProvider="true" />
 
 		<EditTextPreference
-			android:dependency="ai_translation"
-			android:key="ai_translation_deepl_key"
-			android:summary="@string/deepl_api_key_summary"
-			android:title="@string/deepl_api_key" />
+			android:dependency="ai_translation_enabled"
+			android:icon="@drawable/ic_text_translate"
+			android:key="ai_translation_groq_key"
+			android:title="@string/ai_groq_api_key"
+			app:useSimpleSummaryProvider="true" />
 
 		<EditTextPreference
-			android:dependency="ai_translation"
-			android:key="ai_translation_groq_key"
-			android:summary="@string/groq_api_key_summary"
-			android:title="@string/groq_api_key" />
+			android:dependency="ai_translation_enabled"
+			android:icon="@drawable/ic_text_translate"
+			android:key="ai_translation_deepl_key"
+			android:title="@string/ai_deepl_api_key"
+			app:useSimpleSummaryProvider="true" />
+
+		<EditTextPreference
+			android:dependency="ai_translation_enabled"
+			android:icon="@drawable/ic_text_translate"
+			android:key="ai_translation_openai_key"
+			android:title="@string/ai_openai_api_key"
+			app:useSimpleSummaryProvider="true" />
+
+		<EditTextPreference
+			android:dependency="ai_translation_enabled"
+			android:icon="@drawable/ic_text_translate"
+			android:key="ai_translation_gemini_key"
+			android:title="@string/ai_gemini_api_key"
+			app:useSimpleSummaryProvider="true" />
+
+		<EditTextPreference
+			android:dependency="ai_translation_enabled"
+			android:icon="@drawable/ic_text_translate"
+			android:key="ai_translation_anthropic_key"
+			android:title="@string/ai_anthropic_api_key"
+			app:useSimpleSummaryProvider="true" />
+
+		<EditTextPreference
+			android:dependency="ai_translation_enabled"
+			android:icon="@drawable/ic_text_translate"
+			android:key="ai_translation_openrouter_key"
+			android:title="@string/ai_openrouter_api_key"
+			app:useSimpleSummaryProvider="true" />
+
+		<EditTextPreference
+			android:dependency="ai_translation_enabled"
+			android:icon="@drawable/ic_text_translate"
+			android:key="ai_translation_custom_url"
+			android:title="@string/ai_custom_api_url"
+			app:useSimpleSummaryProvider="true" />
+
+		<EditTextPreference
+			android:dependency="ai_translation_enabled"
+			android:icon="@drawable/ic_text_translate"
+			android:key="ai_translation_custom_key"
+			android:title="@string/ai_custom_api_key"
+			app:useSimpleSummaryProvider="true" />
+
+		<ListPreference
+			android:dependency="ai_translation_enabled"
+			android:icon="@drawable/ic_auto_fix"
+			android:key="ai_translation_model"
+			android:persistent="false"
+			android:summary="@string/ai_model_auto"
+			android:title="@string/ai_model" />
+
+		<Preference
+			android:dependency="ai_translation_enabled"
+			android:icon="@drawable/ic_sync"
+			android:key="ai_refresh_models"
+			android:persistent="false"
+			android:summary="@string/ai_model_refresh_summary"
+			android:title="@string/ai_model_refresh" />
+
+		<SwitchPreferenceCompat
+			android:defaultValue="true"
+			android:dependency="ai_translation_enabled"
+			android:icon="@drawable/ic_eye"
+			android:key="ai_vision_mode"
+			android:summary="@string/ai_vision_mode_summary"
+			android:title="@string/ai_vision_mode" />
+
+		<org.koitharu.kotatsu.settings.utils.SliderPreference
+			android:dependency="ai_translation_enabled"
+			android:icon="@drawable/ic_book_page"
+			android:key="ai_context_pages"
+			android:stepSize="1"
+			android:title="@string/ai_context_pages"
+			android:valueFrom="3"
+			android:valueTo="10"
+			app:defaultValue="5"
+			app:tickVisible="true" />
+
+		<ListPreference
+			android:defaultValue="ja"
+			android:dependency="ai_translation_enabled"
+			android:entries="@array/ai_source_lang_entries"
+			android:entryValues="@array/ai_source_lang_values"
+			android:icon="@drawable/ic_text_translate"
+			android:key="ai_source_lang"
+			android:title="@string/ai_source_lang"
+			app:useSimpleSummaryProvider="true" />
+
+		<ListPreference
+			android:defaultValue="en"
+			android:dependency="ai_translation_enabled"
+			android:entries="@array/ai_target_lang_entries"
+			android:entryValues="@array/ai_target_lang_values"
+			android:icon="@drawable/ic_text_translate"
+			android:key="ai_target_lang"
+			android:title="@string/ai_target_lang"
+			app:useSimpleSummaryProvider="true" />
+
+		<Preference
+			android:dependency="ai_translation_enabled"
+			android:icon="@drawable/ic_download"
+			android:key="ai_download_local_model"
+			android:persistent="false"
+			android:summary="@string/ai_download_model_summary"
+			android:title="@string/ai_download_model" />
+
+		<SwitchPreferenceCompat
+			android:defaultValue="false"
+			android:dependency="ai_translation_enabled"
+			android:icon="@drawable/ic_text_translate"
+			android:key="ai_seamless_translation"
+			android:title="@string/ai_seamless_mode" />
+
+		<SwitchPreferenceCompat
+			android:defaultValue="false"
+			android:icon="@drawable/ic_auto_fix"
+			android:key="ai_upscaling"
+			android:summary="@string/ai_upscale_summary"
+			android:title="@string/ai_upscale" />
 
 	</PreferenceCategory>
 
-	<SwitchPreferenceCompat
-		android:defaultValue="true"
-		android:dependency="reader_bar"
-		android:key="reader_bar_transparent"
-		android:title="@string/reader_info_bar_transparent" />
+	<PreferenceCategory android:title="@string/advanced">
 
-	<SwitchPreferenceCompat
-		android:defaultValue="true"
-		android:key="reader_chapter_toast"
-		android:summary="@string/reader_chapter_toast_summary"
-		android:title="@string/reader_chapter_toast" />
+		<ListPreference
+			android:defaultValue="2"
+			android:entries="@array/network_policy"
+			android:entryValues="@array/values_network_policy"
+			android:icon="@drawable/ic_download"
+			android:key="pages_preload"
+			android:title="@string/preload_pages"
+			app:useSimpleSummaryProvider="true" />
 
-	<ListPreference
-		android:entries="@array/reader_backgrounds"
-		android:key="reader_background"
-		android:title="@string/background"
-		app:allowDividerAbove="true"
-		app:useSimpleSummaryProvider="true" />
+		<SwitchPreferenceCompat
+			android:defaultValue="false"
+			android:icon="@drawable/ic_appearance"
+			android:key="enhanced_colors"
+			android:summary="@string/enhanced_colors_summary"
+			android:title="@string/enhanced_colors" />
 
-	<SwitchPreferenceCompat
-		android:defaultValue="false"
-		android:key="pages_numbers"
-		android:summary="@string/show_pages_numbers_summary"
-		android:title="@string/show_pages_numbers" />
+		<SwitchPreferenceCompat
+			android:defaultValue="false"
+			android:icon="@drawable/ic_auto_fix"
+			android:key="reader_optimize"
+			android:summary="@string/reader_optimize_summary"
+			android:title="@string/reader_optimize" />
 
-	<ListPreference
-		android:defaultValue="2"
-		android:entries="@array/network_policy"
-		android:entryValues="@array/values_network_policy"
-		android:key="pages_preload"
-		android:title="@string/preload_pages"
-		app:useSimpleSummaryProvider="true" />
+		<SwitchPreferenceCompat
+			android:defaultValue="false"
+			android:icon="@drawable/ic_split_horizontal"
+			android:key="reader_multitask"
+			android:summary="@string/reader_multitask_summary"
+			android:title="@string/reader_multitask" />
+
+		<PreferenceScreen
+			android:fragment="org.koitharu.kotatsu.settings.EInkSettingsFragment"
+			android:icon="@drawable/ic_flash"
+			android:key="eink"
+			android:title="@string/e_ink" />
+
+	</PreferenceCategory>
 
 </PreferenceScreen>

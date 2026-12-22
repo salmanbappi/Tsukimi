@@ -11,6 +11,7 @@ import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
+import android.widget.PopupMenu
 import androidx.appcompat.view.ActionMode
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.viewModels
@@ -38,12 +39,14 @@ import org.koitharu.kotatsu.core.util.ext.observeEvent
 import org.koitharu.kotatsu.core.util.ext.systemBarsInsets
 import org.koitharu.kotatsu.databinding.FragmentExploreBinding
 import org.koitharu.kotatsu.explore.ui.adapter.ExploreAdapter
+import org.koitharu.kotatsu.explore.ui.preset.SourcePresetListActivity
 import org.koitharu.kotatsu.explore.ui.adapter.ExploreListEventListener
 import org.koitharu.kotatsu.explore.ui.model.MangaSourceItem
 import org.koitharu.kotatsu.list.ui.adapter.TypedListSpacingDecoration
 import org.koitharu.kotatsu.list.ui.model.ListHeader
 import org.koitharu.kotatsu.parsers.model.Manga
-import org.koitharu.kotatsu.parsers.model.MangaParserSource
+import org.koitharu.kotatsu.parsers.model.ParserMangaSource
+import org.koitharu.kotatsu.settings.sources.catalog.SourcesCatalogSection
 
 @AndroidEntryPoint
 class ExploreFragment :
@@ -81,7 +84,7 @@ class ExploreFragment :
 			addItemDecoration(TypedListSpacingDecoration(context, false))
 			checkNotNull(sourceSelectionController).attachToRecyclerView(this)
 		}
-		addMenuProvider(ExploreMenuProvider(router))
+		addMenuProvider(ExploreMenuProvider(requireContext(), router))
 		viewModel.content.observe(viewLifecycleOwner, checkNotNull(exploreAdapter))
 		viewModel.onError.observeEvent(viewLifecycleOwner, SnackbarErrorObserver(binding.recyclerView, this))
 		viewModel.onOpenManga.observeEvent(viewLifecycleOwner, ::onOpenManga)
@@ -126,8 +129,39 @@ class ExploreFragment :
 			R.id.button_bookmarks -> router.openBookmarks()
 			R.id.button_more -> router.openSuggestions()
 			R.id.button_downloads -> router.openDownloads()
+			R.id.button_books_novels -> router.openSourcesCatalog(SourcesCatalogSection.BOOKS_NOVELS)
+			R.id.button_catalogues -> router.openOpdsCatalogues()
 			R.id.button_random -> viewModel.openRandom()
+			R.id.button_wrap -> router.showWrapAnnouncement()
+			R.id.button_presets -> startActivity(
+				Intent(requireContext(), SourcePresetListActivity::class.java),
+			)
+			R.id.button_presets_dropdown -> showPresetsPopup(v)
 		}
+	}
+
+	private fun showPresetsPopup(anchor: View) {
+		val presets = viewModel.presets.value
+		val popup = PopupMenu(requireContext(), anchor)
+		popup.menu.add(Menu.NONE, 0, 0, R.string.default_sources)
+		presets.forEachIndexed { index, preset ->
+			popup.menu.add(Menu.NONE, index + 1, index + 1, preset.title)
+		}
+		popup.setOnMenuItemClickListener { menuItem ->
+			val position = menuItem.itemId
+			if (position == 0) {
+				viewModel.setActivePreset(0L)
+			} else {
+				val preset = presets[position - 1]
+				if (viewModel.activePresetId == preset.id) {
+					viewModel.setActivePreset(0L)
+				} else {
+					viewModel.setActivePreset(preset.id)
+				}
+			}
+			true
+		}
+		popup.show()
 	}
 
 	override fun onItemClick(item: MangaSourceItem, view: View) {
@@ -170,7 +204,7 @@ class ExploreFragment :
 		menu.findItem(R.id.action_pin).isVisible = selectedSources.all { !it.isPinned }
 		menu.findItem(R.id.action_unpin).isVisible = selectedSources.all { it.isPinned }
 		menu.findItem(R.id.action_disable)?.isVisible = !viewModel.isAllSourcesEnabled.value &&
-			selectedSources.all { it.mangaSource is MangaParserSource }
+			selectedSources.all { it.mangaSource is ParserMangaSource }
 		menu.findItem(R.id.action_delete)?.isVisible = selectedSources.all { it.mangaSource is ExternalMangaSource }
 		return super.onPrepareActionMode(controller, mode, menu)
 	}

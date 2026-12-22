@@ -9,29 +9,20 @@ import org.koitharu.kotatsu.details.ui.model.toListItem
 import org.koitharu.kotatsu.list.ui.model.ListHeader
 import org.koitharu.kotatsu.list.ui.model.ListModel
 import org.koitharu.kotatsu.parsers.util.mapToSet
-import org.koitharu.kotatsu.core.util.ext.calculateTimeAgo
-import java.time.Instant
 
 fun MangaDetails.mapChapters(
 	currentChapterId: Long,
-	maxPercent: Float,
-	readChapters: List<org.koitharu.kotatsu.core.db.entity.ReadChapterEntity>,
 	newCount: Int,
 	branch: String?,
 	bookmarks: List<Bookmark>,
 	isGrid: Boolean,
 	isDownloadedOnly: Boolean,
-	deletionConfirmation: Set<Long> = emptySet(),
-	downloadingChapters: Map<Long, Float> = emptyMap(),
-	deletingChapters: Set<Long> = emptySet(),
-	upscaledChapters: Set<Long> = emptySet(),
 ): List<ChapterListItem> {
 	val remoteChapters = chapters[branch].orEmpty()
 	val localChapters = local?.manga?.getChapters(branch).orEmpty()
 	if (remoteChapters.isEmpty() && localChapters.isEmpty()) {
 		return emptyList()
 	}
-	val readMap = readChapters.associateBy { it.chapterId }
 	val bookmarked = bookmarks.mapToSet { it.chapterId }
 	val newFrom = if (newCount == 0 || remoteChapters.isEmpty()) Int.MAX_VALUE else remoteChapters.size - newCount
 	val ids = buildSet(maxOf(remoteChapters.size, localChapters.size)) {
@@ -44,44 +35,35 @@ fun MangaDetails.mapChapters(
 	} else {
 		null
 	}
+	var isUnread = currentChapterId !in ids
 	if (!isDownloadedOnly || local?.manga?.chapters == null) {
 		for (chapter in remoteChapters) {
 			val local = localMap?.remove(chapter.id)
-			val readEntity = readMap[chapter.id]
-			val isUnread = readEntity == null && chapter.id != currentChapterId
-			val timeAgo = readEntity?.readAt?.let { calculateTimeAgo(Instant.ofEpochMilli(it)) }
+			if (chapter.id == currentChapterId) {
+				isUnread = true
+			}
 			result += (local ?: chapter).toListItem(
 				isCurrent = chapter.id == currentChapterId,
 				isUnread = isUnread,
 				isNew = isUnread && result.size >= newFrom,
-				isDownloaded = (local != null || isLocal) && chapter.id !in deletingChapters,
+				isDownloaded = local != null,
 				isBookmarked = chapter.id in bookmarked,
 				isGrid = isGrid,
-				timeAgo = timeAgo,
-				readPage = readEntity?.page ?: -1,
-				isDeletionConfirmation = chapter.id in deletionConfirmation,
-				isUpscaled = chapter.id in upscaledChapters,
-				downloadProgress = downloadingChapters[chapter.id] ?: -1f
 			)
 		}
 	}
 	if (!localMap.isNullOrEmpty()) {
 		for (chapter in localMap.values) {
-			val readEntity = readMap[chapter.id]
-			val isUnread = readEntity == null && chapter.id != currentChapterId
-			val pageText = if (readEntity != null && readEntity.page > 0) "Page ${readEntity.page + 1}" else null
-			
+			if (chapter.id == currentChapterId) {
+				isUnread = true
+			}
 			result += chapter.toListItem(
 				isCurrent = chapter.id == currentChapterId,
 				isUnread = isUnread,
 				isNew = false,
-				isDownloaded = (localMap != null || isLocal) && chapter.id !in deletingChapters,
+				isDownloaded = !isLocal,
 				isBookmarked = chapter.id in bookmarked,
 				isGrid = isGrid,
-				descriptionOverride = pageText,
-				isDeletionConfirmation = chapter.id in deletionConfirmation,
-				isUpscaled = chapter.id in upscaledChapters,
-				downloadProgress = downloadingChapters[chapter.id] ?: -1f
 			)
 		}
 	}

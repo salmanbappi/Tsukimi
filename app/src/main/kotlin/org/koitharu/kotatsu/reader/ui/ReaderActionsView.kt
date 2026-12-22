@@ -39,7 +39,9 @@ class ReaderActionsView @JvmOverloads constructor(
 	@AttrRes defStyleAttr: Int = 0,
 ) : LinearLayout(context, attrs, defStyleAttr),
 	View.OnClickListener,
-	SharedPreferences.OnSharedPreferenceChangeListener, View.OnLongClickListener {
+	SharedPreferences.OnSharedPreferenceChangeListener,
+	Slider.OnChangeListener,
+	Slider.OnSliderTouchListener, View.OnLongClickListener {
 
 	@Inject
 	lateinit var settings: AppSettings
@@ -52,6 +54,27 @@ class ReaderActionsView @JvmOverloads constructor(
 			}
 		}
 	}
+	private var isSliderChanged = false
+	private var isSliderTracking = false
+
+	var isSliderEnabled: Boolean
+		get() = binding.slider.isEnabled
+		set(value) {
+			binding.slider.isEnabled = value
+			binding.slider.setThumbVisible(value)
+		}
+
+	var isNextEnabled: Boolean
+		get() = binding.buttonNext.isEnabled
+		set(value) {
+			binding.buttonNext.isEnabled = value
+		}
+
+	var isPrevEnabled: Boolean
+		get() = binding.buttonPrev.isEnabled
+		set(value) {
+			binding.buttonPrev.isEnabled = value
+		}
 
 	var isBookmarkAdded: Boolean = false
 		set(value) {
@@ -66,12 +89,18 @@ class ReaderActionsView @JvmOverloads constructor(
 	init {
 		orientation = HORIZONTAL
 		gravity = Gravity.CENTER_VERTICAL
+		binding.buttonNext.initAction()
+		binding.buttonPrev.initAction()
 		binding.buttonSave.initAction()
 		binding.buttonOptions.initAction()
 		binding.buttonScreenRotation.initAction()
 		binding.buttonPagesThumbs.initAction()
+		binding.buttonComments.initAction()
 		binding.buttonTimer.initAction()
 		binding.buttonBookmark.initAction()
+		binding.slider.setLabelFormatter(PageLabelFormatter())
+		binding.slider.addOnChangeListener(this)
+		binding.slider.addOnSliderTouchListener(this)
 		updateControlsVisibility()
 		updatePagesSheetButton()
 		updateRotationButton()
@@ -93,9 +122,12 @@ class ReaderActionsView @JvmOverloads constructor(
 
 	override fun onClick(v: View) {
 		when (v.id) {
+			R.id.button_prev -> listener?.switchChapterBy(-1)
+			R.id.button_next -> listener?.switchChapterBy(1)
 			R.id.button_save -> listener?.onSavePageClick()
 			R.id.button_timer -> listener?.onScrollTimerClick(isLongClick = false)
 			R.id.button_pages_thumbs -> AppRouter.from(this)?.showChapterPagesSheet()
+			R.id.button_comments -> listener?.onCommentsClick()
 			R.id.button_screen_rotation -> listener?.toggleScreenOrientation()
 			R.id.button_options -> listener?.openMenu()
 			R.id.button_bookmark -> listener?.onBookmarkClick()
@@ -111,6 +143,30 @@ class ReaderActionsView @JvmOverloads constructor(
 		else -> null
 	} != null
 
+	override fun onValueChange(slider: Slider, value: Float, fromUser: Boolean) {
+		if (fromUser) {
+			if (isSliderTracking) {
+				isSliderChanged = true
+			} else {
+				listener?.switchPageTo(value.toInt())
+			}
+		}
+	}
+
+	override fun onStartTrackingTouch(slider: Slider) {
+		if (!isSliderTracking) {
+			isSliderChanged = false
+			isSliderTracking = true
+		}
+	}
+
+	override fun onStopTrackingTouch(slider: Slider) {
+		isSliderTracking = false
+		if (isSliderChanged) {
+			listener?.switchPageTo(slider.value.toInt())
+		}
+	}
+
 	override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences?, key: String?) {
 		when (key) {
 			AppSettings.KEY_READER_CONTROLS -> updateControlsVisibility()
@@ -118,6 +174,15 @@ class ReaderActionsView @JvmOverloads constructor(
 			AppSettings.KEY_DETAILS_TAB,
 			AppSettings.KEY_DETAILS_LAST_TAB -> updatePagesSheetButton()
 		}
+	}
+
+	fun setSliderValue(value: Int, max: Int) {
+		binding.slider.valueTo = max.toFloat()
+		binding.slider.setValueRounded(value.toFloat())
+	}
+
+	fun setSliderReversed(reversed: Boolean) {
+		binding.slider.isRtl = reversed != isRtl
 	}
 
 	fun setTimerActive(isActive: Boolean) {
@@ -128,11 +193,15 @@ class ReaderActionsView @JvmOverloads constructor(
 
 	private fun updateControlsVisibility() {
 		val controls = settings.readerControls
+		binding.buttonPrev.isVisible = ReaderControl.PREV_CHAPTER in controls
+		binding.buttonNext.isVisible = ReaderControl.NEXT_CHAPTER in controls
 		binding.buttonPagesThumbs.isVisible = ReaderControl.PAGES_SHEET in controls
+		binding.buttonComments.isVisible = ReaderControl.COMMENTS in controls
 		binding.buttonScreenRotation.isVisible = ReaderControl.SCREEN_ROTATION in controls
 		binding.buttonSave.isVisible = ReaderControl.SAVE_PAGE in controls
 		binding.buttonTimer.isVisible = ReaderControl.TIMER in controls
 		binding.buttonBookmark.isVisible = ReaderControl.BOOKMARK in controls
+		binding.slider.isVisible = ReaderControl.SLIDER in controls
 		adjustLayoutParams()
 	}
 
@@ -158,13 +227,14 @@ class ReaderActionsView @JvmOverloads constructor(
 	}
 
 	private fun adjustLayoutParams() {
+		val isSliderVisible = binding.slider.isVisible
 		repeat(childCount) { i ->
 			val child = getChildAt(i)
 			if (child is FrameLayout) {
 				child.isVisible = child.hasVisibleChildren
 				child.updateLayoutParams<LayoutParams> {
-					width = 0
-					weight = 1f
+					width = if (isSliderVisible) LayoutParams.WRAP_CONTENT else 0
+					weight = if (isSliderVisible) 0f else 1f
 				}
 			}
 		}

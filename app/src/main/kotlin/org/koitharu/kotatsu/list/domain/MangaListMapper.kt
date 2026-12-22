@@ -4,8 +4,6 @@ import android.annotation.SuppressLint
 import android.content.Context
 import androidx.annotation.ColorRes
 import androidx.annotation.IntDef
-import androidx.collection.MutableScatterSet
-import androidx.collection.ScatterSet
 import dagger.Reusable
 import dagger.hilt.android.qualifiers.ApplicationContext
 import org.koitharu.kotatsu.R
@@ -39,7 +37,6 @@ class MangaListMapper @Inject constructor(
 	private val dataRepository: MangaDataRepository,
 ) {
 
-	private val dict by lazy { readTagsDict(context) }
 
 	suspend fun toListModelList(
 		manga: Collection<Manga>,
@@ -59,11 +56,12 @@ class MangaListMapper @Inject constructor(
 		manga: Collection<Manga>,
 		mode: ListMode,
 		@Flags flags: Int = DEFAULTS,
+		pinnedIds: Set<Long> = emptySet(),
 	) {
 		val options = getOptions(flags)
 		val overrides = dataRepository.getOverrides()
 		manga.mapTo(destination) {
-			toListModelImpl(it, mode, options, overrides[it.id])
+			toListModelImpl(it, mode, options, overrides[it.id], it.id in pinnedIds)
 		}
 	}
 
@@ -109,6 +107,7 @@ class MangaListMapper @Inject constructor(
 		manga: Manga,
 		@Options options: Int,
 		override: MangaOverride?,
+		isPinned: Boolean = false,
 	) = MangaDetailedListModel(
 		subtitle = manga.altTitles.firstOrNull(),
 		manga = manga,
@@ -118,12 +117,14 @@ class MangaListMapper @Inject constructor(
 		isFavorite = isFavorite(manga.id, options),
 		isSaved = isSaved(manga.id, options),
 		tags = mapTags(manga.tags),
+		isPinned = isPinned,
 	)
 
 	private suspend fun toGridModel(
 		manga: Manga,
 		@Options options: Int,
-		override: MangaOverride?
+		override: MangaOverride?,
+		isPinned: Boolean = false,
 	) = MangaGridModel(
 		manga = manga,
 		override = override,
@@ -131,6 +132,7 @@ class MangaListMapper @Inject constructor(
 		progress = getProgress(manga.id, options),
 		isFavorite = isFavorite(manga.id, options),
 		isSaved = isSaved(manga.id, options),
+		isPinned = isPinned,
 	)
 
 	private suspend fun toListModelImpl(
@@ -138,14 +140,15 @@ class MangaListMapper @Inject constructor(
 		mode: ListMode,
 		@Options options: Int,
 		override: MangaOverride?,
+		isPinned: Boolean = false,
 	): MangaListModel = when (mode) {
 		ListMode.LIST -> toCompactListModel(manga, options, override)
-		ListMode.DETAILED_LIST -> toDetailedListModel(manga, options, override)
-		ListMode.GRID -> toGridModel(manga, options, override)
+		ListMode.DETAILED_LIST -> toDetailedListModel(manga, options, override, isPinned)
+		ListMode.GRID -> toGridModel(manga, options, override, isPinned)
 	}
 
 	private suspend fun getCounter(mangaId: Long, @Options options: Int): Int {
-		return if (settings.isTrackerEnabled) {
+		return if (options.isBadgeEnabled(COUNTER) && settings.isTrackerEnabled) {
 			trackingRepository.getNewChaptersCount(mangaId)
 		} else {
 			0
@@ -170,41 +173,25 @@ class MangaListMapper @Inject constructor(
 
 	@ColorRes
 	private fun getTagTint(tag: MangaTag): Int {
-		return if (settings.isTagsWarningsEnabled && tag.title.lowercase() in dict) {
-			R.color.warning
-		} else {
-			0
-		}
+		return 0
 	}
 
-	private fun readTagsDict(context: Context): ScatterSet<String> =
-		context.resources.openRawResource(R.raw.tags_warnlist).use {
-			val set = MutableScatterSet<String>()
-			it.bufferedReader().forEachLine { x ->
-				val line = x.trim()
-				if (line.isNotEmpty()) {
-					set.add(line)
-				}
-			}
-			set.trim()
-			set
-		}
 
 	private fun Int.isBadgeEnabled(@Options badge: Int) = this and badge == badge
 
 	@Options
 	@SuppressLint("WrongConstant")
 	private fun getOptions(@Flags flags: Int): Int {
-		var options = settings.getMangaListBadges() or PROGRESS
+		var options = settings.getMangaListBadges() or PROGRESS or COUNTER
 		options = options and flags.inv()
 		return options
 	}
 
-	@IntDef(DEFAULTS, NO_SAVED, NO_PROGRESS, NO_FAVORITE, flag = true)
+	@IntDef(DEFAULTS, NO_SAVED, NO_PROGRESS, NO_FAVORITE, NO_BADGES, flag = true)
 	@Retention(AnnotationRetention.SOURCE)
 	annotation class Flags
 
-	@IntDef(NONE, SAVED, FAVORITE, PROGRESS)
+	@IntDef(NONE, SAVED, FAVORITE, PROGRESS, COUNTER)
 	@Retention(AnnotationRetention.SOURCE)
 	private annotation class Options
 
@@ -214,10 +201,14 @@ class MangaListMapper @Inject constructor(
 		private const val SAVED = 1
 		private const val PROGRESS = 2
 		private const val FAVORITE = 4
+		private const val COUNTER = 8
 
 		const val DEFAULTS = NONE
 		const val NO_SAVED = SAVED
 		const val NO_PROGRESS = PROGRESS
 		const val NO_FAVORITE = FAVORITE
+
+		/** For a list of what is not in the library: no badge could apply, so none of them gets looked up. */
+		const val NO_BADGES = SAVED or PROGRESS or FAVORITE or COUNTER
 	}
 }

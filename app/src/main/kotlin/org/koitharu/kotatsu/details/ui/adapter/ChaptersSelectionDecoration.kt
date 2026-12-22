@@ -20,33 +20,31 @@ import com.google.android.material.R as materialR
 
 class ChaptersSelectionDecoration(context: Context) : AbstractSelectionItemDecoration() {
 
+	private val density = context.resources.displayMetrics.density
 	private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-	private val radius = context.resources.getDimension(appcompatR.dimen.abc_control_corner_material)
+	private val pillRadius = 12f * density
+	private val insetH = 8f * density
+	private val insetV = 2f * density
+	private val pillBounds = RectF()
 	private val checkIcon = ContextCompat.getDrawable(context, materialR.drawable.ic_mtrl_checked_circle)
-	private val iconOffset = context.resources.getDimensionPixelOffset(R.dimen.chapter_check_offset)
-	private val iconSize = context.resources.getDimensionPixelOffset(R.dimen.chapter_check_size)
-	private val strokeColor = context.getThemeColor(appcompatR.attr.colorPrimary, Color.RED)
-	private val fillColor = ColorUtils.setAlphaComponent(
-		ColorUtils.blendARGB(strokeColor, context.getThemeColor(materialR.attr.colorSurface), 0.8f),
-		0x74,
-	)
+	private val iconSize = (22f * density).toInt()
+	private val iconEndMargin = (20f * density).toInt()
+	private val accentColor = context.getThemeColor(appcompatR.attr.colorPrimary, Color.RED)
+	// Pure Google Material tonal selection fill (no harsh cyan wireframe border)
+	private val fillColor = ColorUtils.setAlphaComponent(accentColor, 0x26)
+	private val gridFillColor = ColorUtils.setAlphaComponent(accentColor, 0x33)
 
 	init {
-		paint.color = ColorUtils.setAlphaComponent(
-			context.getThemeColor(appcompatR.attr.colorPrimary, Color.DKGRAY),
-			48, // Reduced alpha for more subtle selection (approx 18%)
-		)
+		paint.color = fillColor
 		paint.style = Paint.Style.FILL
 		hasBackground = true
 		hasForeground = true
 		isIncludeDecorAndMargins = false
-
-		paint.strokeWidth = context.resources.getDimension(R.dimen.selection_stroke_width)
-		checkIcon?.setTint(strokeColor)
+		checkIcon?.setTint(accentColor)
 	}
 
 	override fun getItemId(parent: RecyclerView, child: View): Long {
-		val holder = parent.findContainingViewHolder(child) ?: return RecyclerView.NO_ID
+		val holder = parent.getChildViewHolder(child) ?: return RecyclerView.NO_ID
 		val item = holder.getItem(ChapterListItem::class.java) ?: return RecyclerView.NO_ID
 		return item.chapter.id
 	}
@@ -58,9 +56,18 @@ class ChaptersSelectionDecoration(context: Context) : AbstractSelectionItemDecor
 		bounds: RectF,
 		state: RecyclerView.State,
 	) {
-		// Use a fixed alpha background for selection
+		if (child is CardView) {
+			return
+		}
+		pillBounds.set(
+			bounds.left + insetH,
+			bounds.top + insetV,
+			bounds.right - insetH,
+			bounds.bottom - insetV,
+		)
+		paint.color = fillColor
 		paint.style = Paint.Style.FILL
-		canvas.drawRoundRect(bounds, radius, radius, paint)
+		canvas.drawRoundRect(pillBounds, pillRadius, pillRadius, paint)
 	}
 
 	override fun onDrawForeground(
@@ -70,16 +77,45 @@ class ChaptersSelectionDecoration(context: Context) : AbstractSelectionItemDecor
 		bounds: RectF,
 		state: RecyclerView.State
 	) {
-		// Only draw check icon for list items (not grid)
-		val holder = parent.findContainingViewHolder(child)
-		val item = holder?.getItem(ChapterListItem::class.java)
-		if (item != null && !item.isGrid) {
+		if (child !is CardView) {
+			return
+		}
+		val isGridCard = bounds.width() < parent.width * 0.6f
+		if (isGridCard) {
+			val r = if (child.radius > 0f) child.radius else pillRadius
+			pillBounds.set(bounds.left + insetV, bounds.top + insetV, bounds.right - insetV, bounds.bottom - insetV)
+			paint.color = gridFillColor
+			paint.style = Paint.Style.FILL
+			canvas.drawRoundRect(pillBounds, r, r, paint)
 			checkIcon?.run {
+				val pad = (8f * density).toInt()
 				setBounds(
-					(bounds.right - iconSize - iconOffset).toInt(),
-					(bounds.top + iconOffset).toInt(),
-					(bounds.right - iconOffset).toInt(),
-					(bounds.top + iconOffset + iconSize).toInt(),
+					(pillBounds.right - iconSize - pad).toInt(),
+					(pillBounds.top + pad).toInt(),
+					(pillBounds.right - pad).toInt(),
+					(pillBounds.top + pad + iconSize).toInt(),
+				)
+				draw(canvas)
+			}
+		} else {
+			pillBounds.set(
+				bounds.left + insetH,
+				bounds.top + insetV,
+				bounds.right - insetH,
+				bounds.bottom - insetV,
+			)
+			val r = if (child.radius > 0f) child.radius else pillRadius
+			paint.color = fillColor
+			paint.style = Paint.Style.FILL
+			canvas.drawRoundRect(pillBounds, r, r, paint)
+			checkIcon?.run {
+				val cy = pillBounds.centerY().toInt()
+				val right = (bounds.right - iconEndMargin).toInt()
+				setBounds(
+					right - iconSize,
+					cy - iconSize / 2,
+					right,
+					cy + iconSize / 2,
 				)
 				draw(canvas)
 			}
