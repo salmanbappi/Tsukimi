@@ -18,8 +18,8 @@
 
 <p>
   <img src="https://img.shields.io/badge/Android-6.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 6.0+" />
-  <a href="https://discord.gg/sfPJSQNxfW">
-    <img src="https://img.shields.io/discord/898363402467045416?style=flat-square&color=5865f2&label=Discord&logo=discord&logoColor=white" alt="Discord" />
+  <a href="https://discord.gg/FZdAg85V5F">
+    <img src="https://img.shields.io/discord/1584852387724656844?style=flat-square&color=5865f2&label=Discord&logo=discord&logoColor=white" alt="Discord" />
   </a>
   <a href="#features">Features</a> &bull;
   <a href="#downloads">Downloads</a> &bull;
@@ -128,7 +128,7 @@ Pull requests, bug reports, and feature suggestions are warmly welcome. Please r
 
 - **Source code:** [salmanbappi/Tsukimi](https://github.com/salmanbappi/Tsukimi)
 - **Upstream lineage:** [Kotatsu-Redo](https://github.com/Kotatsu-Redo/Kotatsu-Redo) &bull; [kotatsu-parsers-redo](https://github.com/Kotatsu-Redo/kotatsu-parsers-redo)
-- **Community:** [Discord](https://discord.gg/sfPJSQNxfW)
+- **Community:** [Discord](https://discord.gg/FZdAg85V5F)
 
 ## License
 
