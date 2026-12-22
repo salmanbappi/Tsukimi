@@ -1813,4 +1813,6 @@ Optional — skip it and you appear as anon.</string>
     <string name="community_empty_replies_title">No replies yet</string>
     <string name="community_empty_replies_body">When someone replies to you, you\'ll find their message here.</string>
     <string name="community_back_to_library">Back to library</string>
+    <string name="adblock">Ad blocker</string>
+    <string name="adblock_summary">Block ads and trackers in built-in browser and requests</string>
 </resources>
