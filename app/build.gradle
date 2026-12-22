@@ -115,16 +115,6 @@ android {
             } else {
                 signingConfig signingConfigs.debug
             }
-
-            applicationVariants.all { variant ->
-                if (variant.buildType.name == 'nightly') {
-                    variant.outputs.all { output ->
-                        def now = java.time.LocalDateTime.now()
-                        output.versionCodeOverride = now.format(java.time.format.DateTimeFormatter.ofPattern("yyyyMMdd")).toInteger()
-                        output.versionNameOverride = 'N' + now.format(java.time.format.DateTimeFormatter.ofPattern("yyyyMMdd"))
-                    }
-                }
-            }
         }
     }
 
